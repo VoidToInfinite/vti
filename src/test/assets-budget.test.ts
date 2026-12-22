@@ -198,6 +198,9 @@ const BUDGET_MARGIN = 1.05;
  */
 const MEASURED_FOLDER_BYTES: Readonly<Record<string, number>> = {
   "contact/cosmic-guardian": 680776,
+  "e/claro": 751556,
+  "e/comun": 180412,
+  "e/oscuro": 823592,
   "features/celestial-orbital": 2774032,
   "figures": 1562352,
   "hero/aura": 444888,
