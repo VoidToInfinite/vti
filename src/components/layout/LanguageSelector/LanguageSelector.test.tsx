@@ -251,6 +251,7 @@ describe("LanguageSelector", () => {
       // Mismo stub que `Navbar.test.tsx`: sin él, el rAF de margen que
       // `useActiveSection` pide al primer suscriptor evalúa fuera de `act`.
       vi.stubGlobal("requestAnimationFrame", vi.fn().mockReturnValue(1));
+      vi.stubGlobal("scrollY", 1);
       mockScrollSections();
     });
 

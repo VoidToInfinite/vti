@@ -1260,6 +1260,11 @@ describe("Navbar", () => {
     }
 
     function setInView(id: string, inView: boolean): void {
+      Object.defineProperty(window, "scrollY", {
+        value: 1,
+        writable: true,
+        configurable: true,
+      });
       const el = document.getElementById(id);
       if (!el) throw new Error(`no existe la sección de prueba #${id}`);
       const top = inView ? 0 : 10_000;
@@ -1614,6 +1619,11 @@ describe("Navbar", () => {
      */
     describe("sección activa detrás del disclosure «Más» (crítica #17)", () => {
       function mockAbout(top: number, bottom: number): HTMLElement {
+        Object.defineProperty(window, "scrollY", {
+          value: 1,
+          writable: true,
+          configurable: true,
+        });
         const el = document.createElement("div");
         el.id = "about";
         el.getBoundingClientRect = (): DOMRect =>
@@ -3658,6 +3668,17 @@ describe("Navbar", () => {
         act(() => fuera?.focus());
         ancho.cruzarAMovil();
         expect(document.activeElement).toBe(fuera);
+      });
+
+      it("al ensancharse con el foco en la hamburguesa, pasa al primer enlace de la barra", () => {
+        const ancho = stubMatchMediaConAncho();
+        const { container } = renderNavbar();
+        act(() => getSheetTrigger().focus());
+        act(() => getSheetTrigger().blur());
+        ancho.cruzarAEscritorio();
+        expect(document.activeElement).toBe(
+          container.querySelector("[data-nav-links] a"),
+        );
       });
 
       it("el foco no se queda en un nodo inerte ni en <body>: pasa al disparador de escritorio", () => {

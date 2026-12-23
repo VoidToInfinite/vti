@@ -28,6 +28,7 @@ function moveTo(
 
 beforeEach(() => {
   vi.stubGlobal("innerHeight", VIEWPORT);
+  vi.stubGlobal("scrollY", 1);
 });
 
 afterEach(() => {
@@ -43,6 +44,13 @@ describe("useActiveSectionKey", () => {
 
     moveTo({ story: [450, 1200] });
     expect(result.current).toBe("story");
+  });
+
+  it("arriba del todo no marca nada aunque el hero sea bajo", () => {
+    vi.stubGlobal("scrollY", 0);
+    place({ story: [400, 1200] });
+    const { result } = renderHook(() => useActiveSectionKey());
+    expect(result.current).toBeNull();
   });
 
   it("gana la sección que contiene el centro, no la que asoma por abajo", () => {

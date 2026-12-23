@@ -132,6 +132,29 @@ describe("BackToTop", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
+  it("se marca como lectura al bajar y deja de estarlo al subir", () => {
+    setViewport(800, 3000);
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      value: 9000,
+      configurable: true,
+    });
+    renderWithMain();
+    const moveTo = (y: number): void =>
+      act(() => {
+        setViewport(800, y);
+        window.dispatchEvent(new Event("scroll"));
+      });
+    const reading = (): string | null =>
+      screen.getByRole("button").getAttribute("data-reading");
+
+    moveTo(3100);
+    expect(reading()).toBe("true");
+    moveTo(3000);
+    expect(reading()).toBe("false");
+    moveTo(8200);
+    expect(reading()).toBe("false");
+  });
+
   it("el umbral se ajusta al alto REAL del viewport, no a un pixel fijo", () => {
     // Viewport alto (movil): el mismo scrollY absoluto que antes activaba el
     // boton ya NO alcanza el umbral, porque el umbral tambien crecio.

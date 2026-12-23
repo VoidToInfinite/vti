@@ -110,6 +110,12 @@ const ScBackToTop = styled(IconButton)`
   &&:hover {
     background: color-mix(in oklch, ${materia.ink} 12%, ${materia.solid});
   }
+
+  @media not ${({ theme }) => theme.data.breakPoint.md} {
+    &[data-reading="true"]:not(:focus) {
+      visibility: hidden;
+    }
+  }
 `;
 
 /**
@@ -120,6 +126,27 @@ const ScBackToTop = styled(IconButton)`
  * no hay casilla de la escala de `space` para ese mínimo, y el sistema
  * sanciona el literal con nombre en vez de inventar un paso.
  */
+/**
+ * `true` mientras se baja leyendo. En pantalla estrecha el botón taparía el
+ * texto, así que ahí espera a que se suba o se llegue al final.
+ */
+function useReadingDown(): boolean {
+  const [readingDown, setReadingDown] = useState(false);
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const update = (): void => {
+      const y = window.scrollY;
+      const remaining =
+        document.documentElement.scrollHeight - window.innerHeight - y;
+      if (y !== previousY) setReadingDown(y > previousY && remaining > 8);
+      previousY = y;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return readingDown;
+}
+
 export const BACK_TO_TOP_SIDE_PX = 44;
 
 /**
@@ -160,6 +187,7 @@ export function BackToTop(): ReactElement | null {
   const { t } = useTranslation("common");
   const threshold = useBackToTopThreshold();
   const visible = useScrolled(threshold);
+  const readingDown = useReadingDown();
 
   /*
    * Identidad estable (deps `[]`): no depende de props/estado, solo mueve el
@@ -279,6 +307,7 @@ export function BackToTop(): ReactElement | null {
   return (
     <ScBackToTop
       data-back-to-top="true"
+      data-reading={readingDown}
       icon={<IconArrowUp />}
       aria-label={t("Common.BackToTop.label")}
       onClick={handleClick}

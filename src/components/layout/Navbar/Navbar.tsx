@@ -521,6 +521,10 @@ const ScNavSectionLink = styled(ScNavLink)`
     @container ${NAVBAR_WIDE_QUERY} {
       display: inline-flex;
     }
+
+    @media (scripting: none) {
+      display: inline-flex;
+    }
   }
 `;
 
@@ -1321,9 +1325,9 @@ export function Navbar(): ReactElement {
   }, [moreOpen]);
 
   /*
-   * Al estrecharse la ventana, el bloque de enlaces deja de pintarse. Si el
-   * foco estaba dentro caería en `<body>`: pasa a la hamburguesa. Se guarda
-   * el último foco porque el navegador ya lo ha soltado cuando avisa.
+   * Al cruzar el corte, la ventana estrecha esconde los enlaces y el idioma, y
+   * la ancha la hamburguesa. Si el foco estaba en lo que se esconde caería en
+   * `<body>`: pasa a la pieza que lo sustituye. Se guarda el último foco porque el navegador ya lo ha soltado cuando avisa.
    */
   const { desktopMediaQuery, triggerRef } = sheet;
   useEffect(() => {
@@ -1338,8 +1342,15 @@ export function Navbar(): ReactElement {
       lastFocused = event.target;
     };
     const handleChange = (event: MediaQueryListEvent): void => {
-      if (event.matches || !(lastFocused instanceof Node)) return;
-      if (!navLinksRef.current?.contains(lastFocused)) return;
+      if (!(lastFocused instanceof Element)) return;
+      if (event.matches) {
+        if (!triggerRef.current?.contains(lastFocused)) return;
+        navLinksRef.current
+          ?.querySelector<HTMLElement>("a[href]")
+          ?.focus({ preventScroll: true });
+        return;
+      }
+      if (!lastFocused.closest("[data-nav-links], [data-bar-language]")) return;
       setMoreOpen(false);
       triggerRef.current
         ?.querySelector("button")

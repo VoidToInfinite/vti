@@ -11,7 +11,8 @@ import { NAV_GROUPS } from "@/config/navigation";
  * asoma: con Viaje ocupando el 72 % de la pantalla se encendía Características
  * por un filo (crítica externa #10). Si el centro cae en un hueco, gana la que
  * más superficie enseña; en los empates, la de abajo, que es la que entra.
- * Mientras el centro sigue en el hero no hay ninguna activa.
+ * Mientras el centro sigue en el hero no hay ninguna activa, ni arriba del todo
+ * aunque el hero sea más bajo que media pantalla (móvil).
  *
  * Es un singleton de módulo: las tres superficies comparten un solo par de
  * listeners y siempre dicen lo mismo.
@@ -28,6 +29,7 @@ let activeKey: string | null = null;
 const listeners = new Set<() => void>();
 
 function resolveActiveKey(): string | null {
+  if (window.scrollY <= 0) return null;
   const viewport = window.innerHeight;
   const reference = viewport * VIEWPORT_REFERENCE_FRACTION;
   let containing: string | null = null;
