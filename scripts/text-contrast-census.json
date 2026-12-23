@@ -303,6 +303,26 @@
     },
     {
         "theme": "dark",
+        "zone": "otra",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.05619,
+        "width": 1440,
+        "text": "Del vacío al infinito: un proyec"
+    },
+    {
+        "theme": "dark",
+        "zone": "otra",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.87424,
+        "width": 1440,
+        "text": "Read the story"
+    },
+    {
+        "theme": "dark",
         "zone": "section",
         "ink": "bone",
         "px": 156,
@@ -351,26 +371,6 @@
         "surface": 0.00795,
         "width": 1440,
         "text": "From curiosity"
-    },
-    {
-        "theme": "dark",
-        "zone": "story",
-        "ink": "ink",
-        "px": 22,
-        "weight": 500,
-        "surface": 0.05619,
-        "width": 1440,
-        "text": "Del vacío al infinito: un proyec"
-    },
-    {
-        "theme": "dark",
-        "zone": "story",
-        "ink": "inverse",
-        "px": 16,
-        "weight": 600,
-        "surface": 0.87424,
-        "width": 1440,
-        "text": "Read the story"
     },
     {
         "theme": "light",
@@ -676,6 +676,26 @@
     },
     {
         "theme": "light",
+        "zone": "otra",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.49924,
+        "width": 1440,
+        "text": "From the void to infinity: a pro"
+    },
+    {
+        "theme": "light",
+        "zone": "otra",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.01496,
+        "width": 1440,
+        "text": "Read the story"
+    },
+    {
+        "theme": "light",
         "zone": "section",
         "ink": "canvas",
         "px": 156,
@@ -724,25 +744,5 @@
         "surface": 0.85985,
         "width": 375,
         "text": "From curiosity"
-    },
-    {
-        "theme": "light",
-        "zone": "story",
-        "ink": "ink",
-        "px": 22,
-        "weight": 500,
-        "surface": 0.49924,
-        "width": 1440,
-        "text": "From the void to infinity: a pro"
-    },
-    {
-        "theme": "light",
-        "zone": "story",
-        "ink": "inverse",
-        "px": 16,
-        "weight": 600,
-        "surface": 0.01496,
-        "width": 1440,
-        "text": "Read the story"
     }
 ]
