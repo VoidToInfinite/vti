@@ -4,11 +4,15 @@ import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import styled, { css } from "styled-components";
 import { Layers } from "@/components/scenes/materia/Layers";
+import { ScInlineLink } from "@/components/scenes/materia/Paper";
 import {
   clearPlates,
   grain,
   skinImage,
 } from "@/components/scenes/materia/materia.styles";
+import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
+import { links } from "@/config/links";
+import { SITE } from "@/config/site";
 import { dark } from "@/theme/dark";
 import { broad, grid, medium, wide } from "@/theme/tokens/grid";
 import { materia, materiaInk } from "@/theme/tokens/materia";
@@ -343,6 +347,35 @@ const ScVision = styled.div`
 /** Punto por el que el nombre puede partirse en dos líneas. */
 const BREAK_AFTER = "VoidTo";
 
+/** Párrafo que enlaza la primera aparición de `term`. */
+function LinkedParagraph({
+  text,
+  term,
+  href,
+}: {
+  readonly text: string;
+  readonly term: string;
+  readonly href: string;
+}): ReactElement {
+  const { t } = useTranslation("common");
+  const start = text.indexOf(term);
+  if (start < 0) return <p>{text}</p>;
+  return (
+    <p>
+      {text.slice(0, start)}
+      <ScInlineLink
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {term}
+        <VisuallyHidden> {t("Common.Nav.newTab")}</VisuallyHidden>
+      </ScInlineLink>
+      {text.slice(start + term.length)}
+    </p>
+  );
+}
+
 export function About(): ReactElement {
   const { t } = useTranslation("home");
   const title = t("Home.about.title");
@@ -365,14 +398,22 @@ export function About(): ReactElement {
         </ScName>
       </ScTitle>
       <ScIntro>
-        <p>{t("Home.about.what")}</p>
+        <LinkedParagraph
+          text={t("Home.about.what")}
+          term={SITE.author}
+          href={links.linkedin}
+        />
         <p>{t("Home.about.approach")}</p>
       </ScIntro>
       <ScStripe aria-hidden="true" />
       <ScKit>
         <div>
           <ScKitTitle>{t("Home.about.kit")}</ScKitTitle>
-          <p>{t("Home.about.sdk")}</p>
+          <LinkedParagraph
+            text={t("Home.about.sdk")}
+            term={t("Home.about.kit")}
+            href={links.sdk}
+          />
         </div>
         <ScStatus>{t("Home.about.status")}</ScStatus>
         <p>{t("Home.about.proof")}</p>

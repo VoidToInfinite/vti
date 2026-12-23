@@ -63,3 +63,9 @@ export const ScTextLink = styled.a`
   text-decoration: underline;
   text-underline-offset: 0.25em;
 `;
+
+/** El mismo enlace dentro de una frase. */
+export const ScInlineLink = styled(ScTextLink)`
+  display: inline;
+  padding-block: 0;
+`;
