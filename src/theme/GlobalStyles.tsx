@@ -5,7 +5,12 @@ import {
   materiaDeclarations,
   materiaLight,
 } from "./tokens/materia";
-import { semanticDark } from "./tokens/semantic";
+import {
+  semanticDark,
+  semanticDeclarations,
+  semanticLight,
+} from "./tokens/semantic";
+import { darkWithoutScript } from "./dark";
 import { space } from "./tokens/space";
 
 /*
@@ -183,6 +188,17 @@ import { space } from "./tokens/space";
  *   (`tokens/focus.ts`).
  * - Sin `scroll-snap`: se midió el 2026-07-31 y quitaba el control del scroll.
  */
+const darkDeclarations = `
+    color-scheme: dark;
+
+    ${materiaDeclarations(materiaDark)}
+    ${semanticDeclarations(semanticDark)}
+    --e-ink-blend: screen;
+    --e-plate-blend: normal;
+    --e-light: none;
+    --e-dark: block;
+`;
+
 export const GlobalStyles = createGlobalStyle`
   :root {
     color-scheme: light;
@@ -190,6 +206,7 @@ export const GlobalStyles = createGlobalStyle`
     --nav-height: 4rem;
     --nav-gap: ${space[4]};
     ${materiaDeclarations(materiaLight)}
+    ${semanticDeclarations(semanticLight)}
     --e-ink-blend: multiply;
     --e-plate-blend: multiply;
     --e-light: block;
@@ -243,6 +260,7 @@ export const GlobalStyles = createGlobalStyle`
     display: flex;
     flex-direction: column;
     background-color: ${({ theme }) => theme.data.semantic.bg};
+    color: ${({ theme }) => theme.data.semantic.text};
     font-family: ${({ theme }) => theme.data.type.fontBody};
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
@@ -263,19 +281,14 @@ export const GlobalStyles = createGlobalStyle`
     position: relative;
   }
 
-  :root[data-theme="dark"] body {
-    background-color: ${semanticDark.bg};
-    color: ${semanticDark.text};
+  :root[data-theme="dark"] {
+    ${darkDeclarations}
   }
 
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-
-    ${materiaDeclarations(materiaDark)}
-    --e-ink-blend: screen;
-    --e-plate-blend: normal;
-    --e-light: none;
-    --e-dark: block;
+  ${darkWithoutScript} {
+    :root {
+      ${darkDeclarations}
+    }
   }
 
   body::-webkit-scrollbar {

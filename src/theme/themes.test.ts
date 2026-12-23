@@ -4,7 +4,7 @@ import { themes } from "./themes";
 describe("themes", () => {
   it("light y dark exponen los grupos de token nuevos", () => {
     for (const t of [themes.light, themes.dark]) {
-      expect(t.semantic.brand).toMatch(/^oklch\(/);
+      expect(t.semantic.brand).toBe("var(--c-brand)");
       expect(t.space[5]).toBe("1.5rem");
       expect(t.motion.easing.standard).toContain("cubic-bezier");
       expect(t.type.scale.h1.size).toBe("2.5rem");

@@ -4,6 +4,12 @@ export const wide = "@media (min-width: 64em)";
 /** Punto en que el cartel de «¿Qué es…?» pasa a dos columnas de texto. */
 export const medium = "@media (min-width: 40em)";
 
+/** Dos columnas de piezas cortas: notas, paradas alternas. */
+export const compact = "@media (min-width: 34em)";
+
+/** Más columnas que las del escritorio más estrecho. */
+export const broad = "@media (min-width: 80em)";
+
 /** Letra muy ampliada en pantalla estrecha: 320 px con el texto al 200 %. */
 export const enlarged = "@media (max-width: 17em)";
 
@@ -14,5 +20,7 @@ export const enlarged = "@media (max-width: 17em)";
  */
 export const grid = {
   measure: "34em",
+  /** Medida del texto que comparte el ancho con una figura. */
+  column: "27em",
   prose: "56ch",
 } as const;

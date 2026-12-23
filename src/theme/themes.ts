@@ -1,12 +1,12 @@
 import type { ThemeDefinition } from "./theme.types";
-import { semanticLight, semanticDark } from "./tokens/semantic";
+import { semantic } from "./tokens/semantic";
 import { type as typeTokens } from "./tokens/type";
 import { space, inlineSpace } from "./tokens/space";
 import { radius } from "./tokens/radius";
 import { elevation } from "./tokens/elevation";
 import { zIndex } from "./tokens/zIndex";
 import { motion } from "./tokens/motion";
-import { glassLight, glassDark } from "./tokens/glass";
+import { glass } from "./tokens/glass";
 import { grid } from "./tokens/grid";
 import { focusRing } from "./tokens/focus";
 
@@ -78,6 +78,8 @@ const breakPoint = {
 } as const;
 
 const shared = {
+  semantic,
+  glass,
   type: typeTokens,
   space,
   inlineSpace,
@@ -93,16 +95,12 @@ const shared = {
 export const basicLightTheme: ThemeDefinition = {
   name: "light",
   isLight: true,
-  semantic: semanticLight,
-  glass: glassLight,
   ...shared,
 };
 
 export const basicDarkTheme: ThemeDefinition = {
   name: "dark",
   isLight: false,
-  semantic: semanticDark,
-  glass: glassDark,
   ...shared,
 };
 

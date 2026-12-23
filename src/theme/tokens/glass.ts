@@ -1,4 +1,4 @@
-import { materiaDark, materiaLight } from "./materia";
+import { materia } from "./materia";
 
 /**
  * Cristal de la barra y de sus paneles. Con «reducir transparencia» activo la
@@ -10,14 +10,8 @@ export interface Glass {
   border: string;
 }
 
-export const glassLight: Glass = {
+export const glass: Glass = {
   blur: "blur(14px) saturate(1.3)",
-  bg: materiaLight.glass,
-  border: `1px solid ${materiaLight.edge}`,
-};
-
-export const glassDark: Glass = {
-  blur: "blur(14px) saturate(1.3)",
-  bg: materiaDark.glass,
-  border: `1px solid ${materiaDark.edge}`,
+  bg: materia.glass,
+  border: `1px solid ${materia.edge}`,
 };

@@ -1,17 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { productionSources } from "@/test/productionSources";
-import { glassDark, glassLight } from "./glass";
+import { glass } from "./glass";
 import { grid } from "./grid";
-import { materiaDark, materiaLight } from "./materia";
+import { materia } from "./materia";
 
 describe("cristal", () => {
-  it("comparte desenfoque y toma velo y filo de la materia de cada tema", () => {
-    expect(glassLight.blur).toBe("blur(14px) saturate(1.3)");
-    expect(glassDark.blur).toBe(glassLight.blur);
-    expect(glassLight.bg).toBe(materiaLight.glass);
-    expect(glassDark.bg).toBe(materiaDark.glass);
-    expect(glassLight.border).toContain(materiaLight.edge);
-    expect(glassDark.border).toContain(materiaDark.edge);
+  it("toma velo y filo de la materia del tema", () => {
+    expect(glass.bg).toBe(materia.glass);
+    expect(glass.border).toContain(materia.edge);
   });
 });
 

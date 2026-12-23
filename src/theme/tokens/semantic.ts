@@ -59,3 +59,16 @@ export const semanticDark: SemanticColors = {
   warning: color.warning[500],
   error: color.error[500],
 };
+
+type SemanticRole = keyof SemanticColors;
+const roles = Object.keys(semanticLight) as SemanticRole[];
+
+export function semanticDeclarations(colors: SemanticColors): string {
+  return roles.map((role) => `--c-${role}: ${colors[role]};`).join(" ");
+}
+
+/** Lo que consumen los componentes: una variable por papel. El tema cambia el
+ *  valor en `GlobalStyles`, también antes de hidratar y sin JavaScript. */
+export const semantic = Object.fromEntries(
+  roles.map((role) => [role, `var(--c-${role})`]),
+) as unknown as SemanticColors;

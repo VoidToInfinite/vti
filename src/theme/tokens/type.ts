@@ -27,6 +27,14 @@ interface TypeStyle {
   tracking: string;
 }
 
+const WORDMARK = "1.15rem";
+
+/** Texto de lectura por debajo del escritorio: 1 rem en el móvil. Una pantalla
+ *  ancha con la letra ampliada también cae aquí, y crece hasta su papel. */
+function narrowReading(px: number, floor = "1rem"): string {
+  return `clamp(${floor}, calc(${floor} + 100vw - 1024px), ${px / 16}rem)`;
+}
+
 export const type = {
   fontBody: "var(--font-body)",
   /** Papel (aprender), impresión (imaginar) y pixel (jugar). */
@@ -59,11 +67,17 @@ export const type = {
     posterKit: poster(37, "clamp(1.75rem, 5.2vw, 2.5rem)"),
     contact: poster(82, "min(2.6rem, 12.4vw, (100vw - 2 * var(--m)) / 6.95)"),
   },
+  reading: {
+    text: narrowReading(18),
+    lead: narrowReading(20),
+    list: narrowReading(22),
+    intro: narrowReading(22, WORDMARK),
+  },
   scale: {
     h1: { size: "2.5rem", weight: 700, lineHeight: 1.1, tracking: "-0.018em" },
     h2: { size: "1.5rem", weight: 600, lineHeight: 1.2, tracking: "-0.012em" },
     wordmark: {
-      size: "1.15rem",
+      size: WORDMARK,
       weight: 700,
       lineHeight: 1.2,
       tracking: "0.02em",

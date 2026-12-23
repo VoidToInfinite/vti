@@ -1,5 +1,6 @@
 import { css, keyframes, type RuleSet } from "styled-components";
 import { type } from "@/theme/tokens/type";
+import { dark } from "@/theme/dark";
 import { enlarged, wide } from "@/theme/tokens/grid";
 
 const ART = "/e";
@@ -17,9 +18,7 @@ export function skinImage(
   return css`
     ${property}: ${urls("claro", list)};
 
-    :root[data-theme="dark"] & {
-      ${property}: ${urls("oscuro", list)};
-    }
+    ${dark(`${property}: ${urls("oscuro", list)};`)}
   `;
 }
 
@@ -90,7 +89,7 @@ export const pixelShadow = css`
  */
 export function reading(role: "text" | "lead" | "list"): RuleSet {
   return css`
-    font-size: ${type.scale.body.size};
+    font-size: ${type.reading[role]};
 
     ${wide} {
       font-size: ${type.canvas[role]};
@@ -159,4 +158,12 @@ export const pixelLabel = css`
   text-shadow:
     2px 2px var(--e-shadowsoft),
     4px 4px var(--e-shadowsoft);
+`;
+
+/** Con colores forzados cada línea lleva una placa opaca del alto de la letra:
+ *  con el interlineado de un cartel taparía el texto vecino. */
+export const clearPlates = css`
+  @media (forced-colors: active) {
+    line-height: normal;
+  }
 `;

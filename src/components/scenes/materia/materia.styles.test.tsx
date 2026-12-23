@@ -75,3 +75,20 @@ describe("tornSheet", () => {
     expect(wideRules).toMatch(/border-image-width: 22px/);
   });
 });
+
+describe("tema oscuro sin JavaScript", () => {
+  it("el arte oscuro responde también a la preferencia del sistema", () => {
+    renderWithProviders(<ScSkin />);
+    const withoutScript = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter(
+        (rule): rule is CSSMediaRule =>
+          rule instanceof CSSMediaRule &&
+          rule.media.mediaText.includes("scripting: none") &&
+          rule.media.mediaText.includes("prefers-color-scheme: dark"),
+      )
+      .map((rule) => rule.cssText)
+      .join("");
+    expect(withoutScript).toContain("/e/oscuro/papel.webp");
+  });
+});
