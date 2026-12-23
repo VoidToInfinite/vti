@@ -26,6 +26,7 @@
                 "kind": "Type",
                 "duration": "Duration",
                 "provider": "Owner",
+                "firstParty": "This site",
                 "persistent": "Persistent until you delete it",
                 "session": "Until you close this tab",
                 "days": "{{count}} days",

@@ -26,6 +26,7 @@
                 "kind": "Tipo",
                 "duration": "Duración",
                 "provider": "Titular",
+                "firstParty": "Este sitio",
                 "persistent": "Persistente hasta que la borres",
                 "session": "Hasta que cierres esta pestaña",
                 "days": "{{count}} días",
