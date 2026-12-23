@@ -1,6 +1,9 @@
 /** Punto en que la portada pasa a su composición de escritorio. */
 export const wide = "@media (min-width: 64em)";
 
+/** Punto en que el cartel de «¿Qué es…?» pasa a dos columnas de texto. */
+export const medium = "@media (min-width: 40em)";
+
 /** Letra muy ampliada en pantalla estrecha: 320 px con el texto al 200 %. */
 export const enlarged = "@media (max-width: 17em)";
 

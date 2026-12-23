@@ -50,6 +50,13 @@ export const type = {
     learn: poster(176, "min(5rem, 21vw)"),
     imagine: poster(216, "min(6rem, 27vw, (100vw - 2 * var(--m)) / 3.22)"),
     play: poster(250, "min(7.5rem, 32vw)"),
+    poster: growing(17, 1),
+    /** Nombre en el cartel: de lado a lado, o partido en dos líneas. */
+    posterName: poster(215, "min(12rem, 14.8vw)"),
+    posterSplit: poster(200, "6rem"),
+    posterSplitNarrow: "min(12rem, 17vw)",
+    posterLead: poster(84, "clamp(1.75rem, 6.5vw, 3.5rem)"),
+    posterKit: poster(37, "clamp(1.75rem, 5.2vw, 2.5rem)"),
     contact: poster(82, "min(2.6rem, 12.4vw, (100vw - 2 * var(--m)) / 6.95)"),
   },
   scale: {

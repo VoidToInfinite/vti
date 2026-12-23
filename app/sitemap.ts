@@ -44,20 +44,24 @@ export const dynamic = "force-static";
  *   `home.json` o de las secciones), no por un retoque de estilo o de
  *   movimiento.
  */
-/* 2026-09-13: el bloque de hechos de About estrena el texto del dueño en cinco
-   párrafos, en los dos idiomas (`8222aa6`). */
-const HOME_LAST_MODIFIED = "2026-09-13";
+/* 2026-12-23: portada rediseñada y sin el bloque «¿Qué es VoidToInfinite?». */
+const HOME_LAST_MODIFIED = "2026-12-23";
 
-/** Las tres páginas públicas: home + las dos legales, en ese orden. */
-const SITEMAP_ROUTE_KEYS = ["home", ...LEGAL_ROUTE_KEYS] as const;
+/** Nacimiento de `/que-es`, que se lleva el bloque de la portada. */
+const ABOUT_LAST_MODIFIED = "2026-12-23";
+
+/** Las páginas públicas: home, «qué es» y las dos legales, en ese orden. */
+const SITEMAP_ROUTE_KEYS = ["home", "about", ...LEGAL_ROUTE_KEYS] as const;
 
 /** Fecha de último cambio de contenido de una página, igual en los dos idiomas. */
 function pageLastModified(key: RouteKey): string {
-  return key === "home" ? HOME_LAST_MODIFIED : LEGAL_VERSIONS[key].updated;
+  if (key === "home") return HOME_LAST_MODIFIED;
+  if (key === "about") return ABOUT_LAST_MODIFIED;
+  return LEGAL_VERSIONS[key].updated;
 }
 
 /*
- * SEIS URLs desde el 2026-08-18, no tres: cada página × cada idioma.
+ * Cada página × cada idioma.
  *
  * Un sitemap que solo listara las castellanas sería exactamente el defecto que
  * la crítica midió tres veces seguidas —el inglés no se indexa— con las rutas
@@ -94,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // legible de la intención, no porque muevan el rastreo.
       changeFrequency:
         key === "home" ? ("monthly" as const) : ("yearly" as const),
-      priority: key === "home" ? 1 : 0.3,
+      priority: key === "home" ? 1 : key === "about" ? 0.8 : 0.3,
     })),
   );
 }

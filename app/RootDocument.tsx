@@ -8,6 +8,7 @@ import type { ReactElement, ReactNode } from "react";
 import type { Locale } from "@/config/site";
 import { JsonLdScript } from "@/seo/JsonLdScript";
 import { founderJsonLd, organizationJsonLd, webSiteJsonLd } from "@/seo/jsonLd";
+import { HOUR_SCRIPT } from "@/components/sections/About/aboutHour";
 import { HERO_PRELOADS } from "@/components/sections/Hero/hero.layers";
 import { buildThemeBootstrapScript } from "@/theme/resolveTheme";
 import { Providers } from "./providers";
@@ -308,7 +309,7 @@ export function RootDocument({
         <script
           id="theme-bootstrap"
           dangerouslySetInnerHTML={{
-            __html: buildThemeBootstrapScript(HERO_PRELOADS),
+            __html: buildThemeBootstrapScript(HERO_PRELOADS) + HOUR_SCRIPT,
           }}
         />
       </head>

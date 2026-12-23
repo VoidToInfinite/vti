@@ -15,7 +15,7 @@ from PIL import Image, ImageOps
 AQUI = Path(__file__).parent
 SALIDA = AQUI.parents[1] / "public" / "e"
 
-TINTA = {"hero-plancha", "hero-aros", "hero-figura-rosa", "hero-figura-azul", "imagina-figura-rosa", "imagina-figura-azul", "imagina-banda", "infinito-rosa", "infinito-azul"}
+TINTA = {"hero-plancha", "hero-aros", "hero-figura-rosa", "hero-figura-azul", "imagina-figura-rosa", "imagina-figura-azul", "imagina-banda", "infinito-rosa", "infinito-azul", "que-es-manos", "que-es-orbe-disco", "que-es-orbe-rosa", "que-es-orbe-azul", "que-es-ojo-azul", "que-es-ojo-rosa", "que-es-ojo-logo"}
 FOTO = {"hero-papel", "hero-figura-papel", "franja-papel", "rasgado-historia", "rasgado-imagina", "rasgado-contacto", "hoja", "aprende-figura", "nota-1", "nota-2", "nota-3", "nota-4", "infinito-papel", "infinito-tinta"}
 SELLOS = {"sello-1", "sello-2", "sello-3", "sello-4"}
 

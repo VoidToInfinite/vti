@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderWithProviders, screen } from "@/test/test-utils";
 import i18n from "@/i18n/config";
 import esHome from "@/i18n/locales/es/home.json";
@@ -6,13 +6,30 @@ import enHome from "@/i18n/locales/en/home.json";
 import { links } from "@/config/links";
 import { SITE } from "@/config/site";
 import { About } from "./About";
+import { HOUR_ATTRIBUTE, HOUR_SCRIPT } from "./aboutHour";
 
-/** Los párrafos del bloque, en el orden del JSON: todas las claves de
- *  `Home.about` salvo `title`. Derivados del JSON y no de una lista escrita
+/** Reglas inyectadas, también las de dentro de `@media`: jsdom no lo evalúa. */
+function allRules(): CSSStyleRule[] {
+  const walk = (rules: CSSRuleList): CSSStyleRule[] =>
+    [...rules].flatMap((rule) =>
+      rule instanceof CSSStyleRule
+        ? [rule]
+        : "cssRules" in rule
+          ? walk((rule as CSSGroupingRule).cssRules)
+          : [],
+    );
+  return [...document.styleSheets].flatMap((sheet) => walk(sheet.cssRules));
+}
+
+/** Rótulos: no son párrafos. */
+const HEADINGS = ["title", "kit"];
+
+/** Los párrafos de la página, en el orden del JSON: todas las claves de
+ *  `Home.about` salvo los rótulos. Derivados del JSON y no de una lista escrita
  *  aquí, para que un párrafo nuevo entre solo en los candados de veracidad. */
 function paragraphsOf(copy: Record<string, string>): string[] {
   return Object.entries(copy)
-    .filter(([clave]) => clave !== "title")
+    .filter(([clave]) => !HEADINGS.includes(clave))
     .map(([, texto]) => texto);
 }
 
@@ -27,15 +44,16 @@ describe("About", () => {
     );
   });
 
-  /* El encabezado es `h2` REAL, no un párrafo con aspecto de título: es lo que
-     permite que un buscador o un asistente cite el bloque como respuesta a
-     "¿qué es VoidToInfinite?". Un `div` estilado se vería igual y no serviría
-     para nada de eso. */
-  it("el título es un h2 de verdad", () => {
+  /* Encabezados REALES: es lo que permite que un buscador o un asistente cite
+     la página como respuesta a "¿qué es VoidToInfinite?". */
+  it("el título es el h1 de la página y el Kit su h2", () => {
     renderWithProviders(<About />);
 
     expect(
-      screen.getByRole("heading", { level: 2, name: esHome.Home.about.title }),
+      screen.getByRole("heading", { level: 1, name: esHome.Home.about.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: esHome.Home.about.kit }),
     ).toBeInTheDocument();
   });
 
@@ -141,6 +159,48 @@ describe("About", () => {
     });
   });
 
+  describe("variante por hora", () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+      document.documentElement.removeAttribute(HOUR_ATTRIBUTE);
+    });
+
+    it.each([
+      [0, "even"],
+      [13, "odd"],
+      [22, "even"],
+      [23, "odd"],
+    ])("a las %i marca %s antes de pintar", (hour, expected) => {
+      vi.spyOn(Date.prototype, "getHours").mockReturnValue(hour);
+      new Function(HOUR_SCRIPT)();
+      expect(document.documentElement).toHaveAttribute(
+        HOUR_ATTRIBUTE,
+        expected,
+      );
+    });
+
+    /* `display: none` es además lo que evita descargar el arte que no toca. */
+    it("sin marca queda la figura; en horas impares, el orbe o el ojo", () => {
+      const { container } = renderWithProviders(<About />);
+      const displayOf = (art: string): (string | undefined)[] => {
+        const box = container.querySelector(`img[src*="${art}"]`)
+          ?.parentElement as HTMLElement;
+        return allRules()
+          .filter((rule) => box.matches(rule.selectorText))
+          .map((rule) => rule.style.display)
+          .filter(Boolean);
+      };
+
+      expect(displayOf("que-es-ojo-azul").at(-1)).toBe("none");
+      document.documentElement.setAttribute(HOUR_ATTRIBUTE, "odd");
+      expect(displayOf("que-es-ojo-azul").at(-1)).toBe("block");
+      expect(displayOf("imagina-figura-azul").at(-1)).toBe("none");
+      document.documentElement.setAttribute(HOUR_ATTRIBUTE, "even");
+      expect(displayOf("que-es-ojo-azul").at(-1)).toBe("none");
+      expect(displayOf("imagina-figura-azul").at(-1)).toBe("block");
+    });
+  });
+
   it("el bloque existe completo en los dos idiomas", async () => {
     const claves = Object.keys(esHome.Home.about) as Array<
       keyof typeof esHome.Home.about
@@ -152,13 +212,15 @@ describe("About", () => {
       expect(enHome.Home.about[clave].trim()).not.toBe("");
       // Traducido de verdad, no copiado: si coincidieran, o falta la
       // traduccion o alguien duplico el español.
+      // `kit` es el nombre propio del System Design Kit.
+      if (clave === "kit") continue;
       expect(enHome.Home.about[clave]).not.toBe(esHome.Home.about[clave]);
     }
 
     await i18n.changeLanguage("en");
     renderWithProviders(<About />);
     expect(
-      screen.getByRole("heading", { level: 2, name: enHome.Home.about.title }),
+      screen.getByRole("heading", { level: 1, name: enHome.Home.about.title }),
     ).toBeInTheDocument();
     await i18n.changeLanguage("es");
   });

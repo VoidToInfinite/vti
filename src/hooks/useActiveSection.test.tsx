@@ -78,11 +78,11 @@ describe("useActiveSectionKey", () => {
   });
 
   it("vuelve a null cuando ninguna sección está en pantalla, también con resize", () => {
-    place({ about: [0, 900] });
+    place({ contact: [0, 900] });
     const { result } = renderHook(() => useActiveSectionKey());
-    expect(result.current).toBe("about");
+    expect(result.current).toBe("contact");
 
-    moveTo({ about: [-900, 0] }, "resize");
+    moveTo({ contact: [-900, 0] }, "resize");
     expect(result.current).toBeNull();
   });
 

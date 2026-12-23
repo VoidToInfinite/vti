@@ -1,5 +1,12 @@
 import { links } from "@/config/links";
-import { DEFAULT_LOCALE, LOCALES, routePath, type Locale } from "@/config/site";
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  ROUTES,
+  resolveRoute,
+  routePath,
+  type Locale,
+} from "@/config/site";
 
 /**
  * Modelo de navegación compartido por `Navbar` y `Footer`.
@@ -24,6 +31,7 @@ import { DEFAULT_LOCALE, LOCALES, routePath, type Locale } from "@/config/site";
  *
  * - Título de grupo   -> t("Common.Nav.<groupKey>")           (namespace "common")
  * - Item kind:section -> t("Common.Navigation.<key>")         (namespace "common")
+ * - Item kind:page    -> t("Common.Navigation.<key>")         (namespace "common")
  * - Item kind:feature -> t("home:Home.features.<key>.title")  (namespace "home")
  * - Item kind:external -> t("Common.Nav.<key>")                (namespace "common")
  *
@@ -41,11 +49,12 @@ import { DEFAULT_LOCALE, LOCALES, routePath, type Locale } from "@/config/site";
  * - `"feature"`: ancla a `#features`, pero la etiqueta no sale de
  *   `Common.Navigation` sino del título de la propia feature en `home.json`
  *   (Learning/Imagination/Gaming son títulos de contenido, no navegación).
+ * - `"page"`: otra página del sitio (`/que-es`), no un ancla.
  * - `"external"`: sale del sitio; el consumidor lo navega con `target="_blank"`
  *   + `rel="noopener noreferrer"` y avisa del cambio de pestaña (WCAG 3.2.5,
  *   texto en `Common.Nav.newTab`).
  */
-export type NavItemKind = "section" | "feature" | "external";
+export type NavItemKind = "section" | "page" | "feature" | "external";
 
 export interface NavItem {
   readonly key: string;
@@ -107,8 +116,7 @@ export interface NavGroup {
 export const NAV_GROUPS: readonly NavGroup[] = [
   /* Las secciones de la home, EN EL ORDEN EN QUE APARECEN EN LA PÁGINA. Nació
      con los mismos 4 destinos que ya usaban `NAV_SECTION_LINKS` (Navbar) y
-     `SECTION_LINKS` (Footer); desde el 2026-09-02 son 5, con `about` al final
-     (ver su comentario). */
+     `SECTION_LINKS` (Footer); cierra el grupo la página `about`. */
   {
     key: "onSite",
     items: [
@@ -116,31 +124,11 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { key: "features", href: "/#features", kind: "section" },
       { key: "journey", href: "/#journey", kind: "section" },
       { key: "contact", href: "/#contact", kind: "section" },
-      /* QUINTO DESTINO, ÚLTIMO DEL GRUPO (decisión del dueño D2, 2026-09-02;
-         crítica #15, hallazgo C 5, pendiente desde la #12).
-         `About` («¿Qué es VoidToInfinite?») es una sección real de la home,
-         con su propio `h2` y su propio `id`, y hasta hoy NO existía ninguna
-         forma de llegar a ella que no fuera desplazarse hasta encontrarla:
-         no estaba en la barra, ni en «Más», ni en la hoja móvil, ni en el
-         pie -- las cuatro superficies recorren este array, así que una
-         sección que no esté aquí es invisible para la navegación entera.
-         ÚLTIMO, y no entre `features` y `contact`: el orden de este grupo es
-         el ORDEN DE LA PÁGINA (ver el bloque de arriba), y `About` se pinta
-         DESPUÉS de Contacto desde la crítica #6 -- en la rama oscura, entre
-         Features y Contacto quedaba enteramente bajo el solape y no había
-         posición de scroll en la que se viera (el porqué completo vive en
-         `HomeSections.tsx`, no se duplica aquí). Colocarla aquí en cuarto
-         lugar dejaría el menú anunciando un orden que la página no tiene.
-         Su etiqueta NO es el `h2` literal: `Common.Navigation.about`
-         («Qué es VoidToInfinite») es la misma frase sin la forma
-         interrogativa, que es lo que distingue un rótulo de navegación de un
-         encabezado -- el resto del grupo también nombra el destino en corto.
-         En la barra de escritorio entra SOLO desde `lg` (992 px), que es donde
-         la medición dice que cabe: la partición del final del fichero
-         (`NAV_BAR_NARROW_SECTION_KEYS` para el régimen estrecho,
-         `navBarWideSectionsFor` para el ancho) la deja en «Más» por debajo de
-         ese ancho, con la barra conservando sus cuatro enlaces de siempre. */
-      { key: "about", href: "/#about", kind: "section" },
+      /* Fue la quinta sección de la home (`/#about`) hasta el 2026-12-23,
+         cuando el dueño la sacó a su propia página. Se queda aquí, la última,
+         porque sigue siendo contenido del sitio; en la barra entra desde `lg`
+         y por debajo vive en «Más». */
+      { key: "about", href: ROUTES.about, kind: "page" },
     ],
   },
   /* Mismo criterio que ya seguía `DISCOVER_LINKS` en el Footer: Learning,
@@ -274,6 +262,8 @@ function localizedHref(item: NavItem, locale: Locale): string {
   /* `external` sale del sitio: su `href` es una URL completa a otro dominio y
      el idioma de ESTE sitio no le dice nada. */
   if (item.kind === "external") return item.href;
+  const page = resolveRoute(item.href);
+  if (page) return routePath(page.key, locale);
   /* Guarda explícita, no defensiva: la derivación solo sabe traducir la forma
      canónica `/#<id>`. Cualquier otra se devuelve intacta en vez de producir
      una ruta inventada, y el candado de `navigation.test.ts` impide que esa
@@ -477,10 +467,8 @@ export function navBarSectionsFor(
  * y que por debajo de ese ancho siguen viviendo tras «Más».
  *
  * NO SE TECLEA NINGUNA CLAVE AQUÍ, y esa es toda la diferencia con la lista de
- * arriba: son las secciones que el grupo partido declara y que la barra
- * estrecha no puede pintar. `kind === "section"` es la condición del MODELO
- * (los únicos destinos que `useActiveSection` puede marcar como actuales, ver
- * el docblock de `NavItemKind`), no una enumeración de la partición de hoy.
+ * arriba: son los destinos que el grupo partido declara y que la barra
+ * estrecha no puede pintar.
  */
 export function navBarWideSectionsFor(
   language: string | undefined,
@@ -491,9 +479,7 @@ export function navBarWideSectionsFor(
   if (cached) return cached;
 
   const items = barGroupItemsFor(locale).filter(
-    (item) =>
-      item.kind === "section" &&
-      !NAV_BAR_NARROW_SECTION_KEYS.includes(item.key),
+    (item) => !NAV_BAR_NARROW_SECTION_KEYS.includes(item.key),
   );
   barWideSectionsByLocale.set(locale, items);
   return items;
@@ -532,4 +518,20 @@ export function navBarMoreGroupsFor(
   });
   moreGroupsByLocale.set(locale, groups);
   return groups;
+}
+
+/**
+ * Valor de `aria-current` de un destino: `"page"` si es la página abierta,
+ * `"location"` si es la sección que se está leyendo.
+ */
+export function navCurrent(
+  item: NavItem,
+  activeSectionKey: string | null,
+  pathname: string | null,
+): "page" | "location" | undefined {
+  if (item.kind === "page" && item.href === pathname) return "page";
+  if (item.kind === "section" && item.key === activeSectionKey) {
+    return "location";
+  }
+  return undefined;
 }

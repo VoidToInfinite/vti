@@ -6,6 +6,7 @@ import {
   navBarMoreGroupsFor,
   navBarSectionsFor,
   navBarWideSectionsFor,
+  navCurrent,
   navGroupsFor,
   navLocale,
   type NavGroupKey,
@@ -51,6 +52,7 @@ function valueAt(tree: JsonTree, path: string): string | undefined {
 function itemLabelPath(item: NavItem): string {
   switch (item.kind) {
     case "section":
+    case "page":
       return `Common.Navigation.${item.key}`;
     case "feature":
       return `Home.features.${item.key}.title`;
@@ -75,11 +77,8 @@ const EXPECTED_ITEMS: Record<
     { key: "features", href: "/#features", kind: "section" },
     { key: "journey", href: "/#journey", kind: "section" },
     { key: "contact", href: "/#contact", kind: "section" },
-    // `about` se suma el 2026-09-02 (decisión del dueño D2, crítica #15): la
-    // quinta sección de la home, hasta entonces alcanzable solo desplazándose.
-    // ÚLTIMA porque este grupo va en el orden de la página, y `About` se pinta
-    // después de Contacto desde la crítica #6 (ver `HomeSections.tsx`).
-    { key: "about", href: "/#about", kind: "section" },
+    // Página propia desde el 2026-12-23; antes, quinta sección de la home.
+    { key: "about", href: "/que-es", kind: "page" },
   ],
   discover: [
     { key: "learning", href: "/#feature-learning-title", kind: "feature" },
@@ -269,7 +268,9 @@ describe("navGroupsFor: el idioma de la página viaja en cada href", () => {
     );
     for (const item of internos) {
       expect(
-        item.href.startsWith(`${routePath("home", "en")}#`),
+        item.href.startsWith(
+          `${routePath("home", "en")}${item.kind === "page" ? "/" : "#"}`,
+        ),
         `${item.key} manda al visitante inglés a la home castellana: ${item.href}`,
       ).toBe(true);
       expect(item.href.startsWith("/#")).toBe(false);
@@ -422,12 +423,10 @@ describe("la partición de la barra de escritorio (decisión D2)", () => {
    * que reescribe los `href` por idioma, y una regresión ahí dejaría a la rama
    * inglesa con otra lista.
    */
-  it("la barra ANCHA pinta todas las secciones del grupo partido, derivadas del modelo y no de una lista tecleada", () => {
+  it("la barra ANCHA pinta todos los destinos del grupo partido, derivadas del modelo y no de una lista tecleada", () => {
     const seccionesDelModelo = NAV_GROUPS.find(
       (group) => group.key === NAV_BAR_GROUP_KEY,
-    )!
-      .items.filter((item) => item.kind === "section")
-      .map((item) => item.key);
+    )!.items.map((item) => item.key);
 
     for (const idioma of LOCALES) {
       const enLaBarraAncha = [
@@ -442,11 +441,10 @@ describe("la partición de la barra de escritorio (decisión D2)", () => {
     }
 
     /* Y la mitad derivada es la que NO cabe en la barra estrecha: ni repite
-       ninguno de los cuatro fijos ni se inventa destinos de otro kind. */
+       ninguno de los cuatro fijos. */
     const anchos = navBarWideSectionsFor("es");
     expect(anchos.map((item) => item.key)).toEqual(["about"]);
     for (const item of anchos) {
-      expect(item.kind).toBe("section");
       expect(NAV_BAR_NARROW_SECTION_KEYS).not.toContain(item.key);
     }
   });
@@ -532,7 +530,7 @@ describe("la partición de la barra de escritorio (decisión D2)", () => {
       .filter((item) => item.kind !== "external");
     expect(internos.length).toBeGreaterThan(0);
     for (const item of internos) {
-      expect(item.href.startsWith(`${routePath("home", "en")}#`)).toBe(true);
+      expect(item.href).toMatch(/^\/en[#/]/);
     }
   });
 
@@ -563,5 +561,23 @@ describe("destinos distinguibles", () => {
         .map(([href, claves]) => `${href} <- ${claves.join(", ")}`)
         .join(" | ")}`,
     ).toHaveLength(0);
+  });
+});
+
+describe("navCurrent", () => {
+  const item = (key: string): NavItem =>
+    navGroupsFor("en")
+      .flatMap((group) => group.items)
+      .find((candidate) => candidate.key === key)!;
+
+  it("marca la página abierta y solo esa", () => {
+    expect(navCurrent(item("about"), null, "/en/what-is")).toBe("page");
+    expect(navCurrent(item("about"), null, "/que-es")).toBeUndefined();
+    expect(navCurrent(item("about"), "about", "/en")).toBeUndefined();
+  });
+
+  it("marca la sección que se lee y solo esa", () => {
+    expect(navCurrent(item("story"), "story", "/en")).toBe("location");
+    expect(navCurrent(item("journey"), "story", "/en")).toBeUndefined();
   });
 });

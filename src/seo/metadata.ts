@@ -61,14 +61,11 @@ export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
  * de forma al cambiar de idioma sin que nadie lo pidiera. Una función pura
  * compartida es la única manera de que no puedan divergir.
  *
- * El caso especial `title === SITE.name` evita "VoidToInfinite ·
- * VoidToInfinite". Hoy ninguna ruta lo ejerce (la home pasa por
- * `SITE.homeTitle` desde el 2026-08-05), pero se conserva porque la
- * condición que lo motivó sigue siendo posible.
+ * Un título que ya nombra la marca («¿Qué es VoidToInfinite?») va sin sufijo.
  */
 export function pageTitle(title: string): string {
-  return title === SITE.name
-    ? SITE.name
+  return title.includes(SITE.name)
+    ? title
     : `${title}${TITLE_SEPARATOR}${SITE.name}`;
 }
 

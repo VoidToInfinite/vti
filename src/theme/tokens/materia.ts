@@ -88,6 +88,7 @@ export const materiaDark: MateriaColors = {
 /** Tintas que no cambian con el tema. */
 export const materiaInk = {
   blue: "oklch(0.462 0.264 267.9)",
+  pink: "oklch(0.690 0.218 0.8)",
   cream: "oklch(0.980 0.025 89.2)",
   bone: "oklch(0.968 0.005 275.0)",
 } as const;

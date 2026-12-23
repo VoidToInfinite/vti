@@ -19,11 +19,11 @@ import {
 } from "./metadata";
 import { LEGAL_ENTITY } from "@/config/legal";
 
-/** Las tres paginas reales del sitio: home + las dos legales. */
-const ALL_ROUTE_KEYS = ["home", ...LEGAL_ROUTE_KEYS] as const;
+/** Las paginas reales del sitio: home, «¿Qué es?» y las dos legales. */
+const ALL_ROUTE_KEYS = ["home", "about", ...LEGAL_ROUTE_KEYS] as const;
 
 /**
- * Las SEIS rutas publicas (3 paginas x 2 idiomas) desde el 2026-08-18.
+ * Todas las rutas publicas (cada pagina x 2 idiomas) desde el 2026-08-18.
  *
  * Se compone desde `LOCALES` y `ALL_ROUTE_KEYS`, no como lista literal: un
  * idioma o una pagina nuevos entran solos en todos los `it.each` de este
@@ -37,6 +37,7 @@ const ALL_ROUTES = LOCALES.flatMap((locale) =>
 /** Títulos de prueba por ruta — fixtures del test, no copy de producción. */
 const FIXTURE_TITLES: Record<(typeof ALL_ROUTE_KEYS)[number], string> = {
   home: SITE.name,
+  about: "¿Qué es VoidToInfinite?",
   privacy: "Política de privacidad",
   legalNotice: "Aviso legal",
 };

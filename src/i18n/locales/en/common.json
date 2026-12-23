@@ -69,6 +69,9 @@
             "home": {
                 "title": "Creative project in design and technology",
                 "description": "VoidToInfinite is Daniel Mosquera's creative project: learning and experimenting with design and technology while building a design system from scratch."
+            },
+            "about": {
+                "description": "Daniel Mosquera's personal creative project for learning and experimenting with design and technology. Its centrepiece is a design system in the making."
             }
         }
     },

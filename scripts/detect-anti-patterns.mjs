@@ -1463,14 +1463,17 @@ const ALLOWLIST = [
     {
         family: "z-index-literal",
         file: "src/components/sections/About/About.tsx",
-        anchors: [{ snippet: "z-index: 4;" }],
+        anchors: [{ snippet: "z-index: 1;" }],
         reason: "Orden local entre laminas y texto de una escena, o entre secciones que se solapan. Queda por debajo de stickyNav (100).",
     },
     {
-        family: "spacing-literal",
+        family: "line-metrics-literal",
         file: "src/components/sections/About/About.tsx",
-        anchors: [{ snippet: "margin-top: 1em;" }],
-        reason: "Espaciado en em: es proporcional al cuerpo del texto que lo contiene, que crece con el lienzo; un peldano fijo de la escala se quedaria corto en escritorio. En Imagine, el -1px solapa dos bandas para que el redondeo no abra una rendija.",
+        anchors: [
+            { snippet: "line-height: 1.5;" },
+            { snippet: "line-height: 1.05;" },
+        ],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
     },
     {
         family: "z-index-literal",

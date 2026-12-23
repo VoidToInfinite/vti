@@ -21,6 +21,13 @@ import { NAV_SHEET_SCROLL_TOLERANCE_PX } from "./NavSheet";
 import { Navbar } from "./Navbar";
 import { NAVBAR_CONTAINER, NAVBAR_WIDE_EM } from "./navbarContainer";
 
+const pathnameMock = vi.hoisted(() => ({ current: null as string | null }));
+
+vi.mock("next/navigation", async (importOriginal) => {
+  const real = await importOriginal<typeof import("next/navigation")>();
+  return { ...real, usePathname: () => pathnameMock.current };
+});
+
 /**
  * Stub minimo de `window.matchMedia`, que jsdom no implementa. Entro en este
  * archivo cuando `Navbar` dependia de `useStage()` (tarea C4) y se queda
@@ -530,7 +537,7 @@ describe("Navbar", () => {
       const { container } = renderNavbar();
 
       const enLaBarra = container.querySelector(
-        '[data-nav-links] > a[href="/#about"]',
+        '[data-nav-links] > a[href="/que-es"]',
       );
       expect(
         enLaBarra,
@@ -560,7 +567,7 @@ describe("Navbar", () => {
         trigger.getAttribute("aria-controls") as string,
       ) as HTMLElement;
 
-      const enlace = panel.querySelector('a[href="/#about"]');
+      const enlace = panel.querySelector('a[href="/que-es"]');
       expect(
         enlace,
         "about no está ni en la barra ni en «Más»: en escritorio no habría forma de llegar a la sección",
@@ -600,7 +607,7 @@ describe("Navbar", () => {
     it("el enlace ancho está oculto en la regla base y se enciende dentro de la consulta de contenedor del régimen ancho", () => {
       const { container } = renderNavbar();
       const enlace = container.querySelector(
-        '[data-nav-links] > a[href="/#about"]',
+        '[data-nav-links] > a[href="/que-es"]',
       ) as HTMLElement;
       const clases = Array.from(enlace.classList);
 
@@ -636,7 +643,7 @@ describe("Navbar", () => {
         trigger.getAttribute("aria-controls") as string,
       ) as HTMLElement;
       const grupo = panel
-        .querySelector('a[href="/#about"]')
+        .querySelector('a[href="/que-es"]')
         ?.closest("div") as HTMLElement;
       /* La regla existe en la hoja aunque ningún elemento la califique, así
          que la mitad del DOM se afirma aquí también: sin el atributo, la
@@ -1434,7 +1441,7 @@ describe("Navbar", () => {
       expect(before).toContain(basicLightTheme.semantic.brandText);
 
       const activo = reglas.find((r) =>
-        r.includes(`.${clase}[aria-current="location"]::before`),
+        r.includes(`.${clase}[aria-current]::before`),
       );
       expect(
         activo,
@@ -1560,7 +1567,7 @@ describe("Navbar", () => {
         expect(reglas).toContain("text-underline-offset: 0.2em");
         const subrayado = allCssRules().find(
           (r) =>
-            r.includes('[aria-current="location"]') &&
+            r.includes("[aria-current]") &&
             r.includes("text-decoration: underline"),
         );
         expect(
@@ -1594,63 +1601,29 @@ describe("Navbar", () => {
     });
 
     /*
-     * LA QUINTA SECCIÓN, LA QUE NO TIENE ENLACE VISIBLE (crítica externa #17,
-     * P1 del verificador de navegador, 2026-09-03).
-     *
-     * La decisión D2 sacó CUATRO destinos de sección a la píldora, pero la
-     * home tiene CINCO: `about` entró en la navegación el 2026-09-02 y
-     * `navBarMoreGroupsFor` la deja detrás del disparador «Más». Medido en
-     * Chrome real (1440x900, reduce, tema fijado antes de cargar, 3,5 s de
-     * asentamiento, los dos temas y los dos servidores): con `#about` como
-     * sección activa el único `aria-current="location"` colgaba de un enlace
-     * de 169x23 con `visibility: hidden` dentro del panel plegado, y el
-     * disparador visible computaba lo MISMO que con Story activa
-     * (`text-decoration-line: none`, `font-weight: 500`). La barra no marcaba
-     * nada para una de las cinco secciones.
-     *
-     * Estos dos candados afirman la mitad visible del arreglo -- el
-     * `data-current` del disparador y su subrayado atado por selector -- y su
-     * complemento, que es lo que impide que la marca se quede encendida:
-     * cuando la sección activa SÍ tiene enlace visible, el disparador no la
-     * reclama. La mitad de lectores de pantalla sigue pendiente de una
-     * decisión del dueño (ver el docblock de `ScNavTrigger`).
-     *
-     * jsdom no hace layout: de ahí el rect sustituido.
+     * `about` vive detrás de «Más» por debajo de `lg` (crítica externa #17):
+     * sin una marca en el disparador, la barra no diría dónde está el lector.
+     * Desde el 2026-12-23 es una página y no una sección, así que la premisa
+     * sale de la ruta y no del scroll.
      */
     describe("sección activa detrás del disclosure «Más» (crítica #17)", () => {
-      function mockAbout(top: number, bottom: number): HTMLElement {
-        Object.defineProperty(window, "scrollY", {
-          value: 1,
-          writable: true,
-          configurable: true,
-        });
-        const el = document.createElement("div");
-        el.id = "about";
-        el.getBoundingClientRect = (): DOMRect =>
-          ({ top, bottom, height: bottom - top }) as DOMRect;
-        document.body.appendChild(el);
-        return el;
-      }
-
       afterEach(() => {
-        document.getElementById("about")?.remove();
+        pathnameMock.current = null;
       });
 
       function triggerMas(): HTMLElement {
         return screen.getByRole("button", { name: /^Más/i, hidden: true });
       }
 
-      it("con About como sección activa, el disparador «Más» la señala con data-current (valor «wide»: solo mientras la barra sea estrecha)", () => {
-        mockAbout(100, 700);
+      it("en la página about, el disparador «Más» la señala con data-current (valor «wide»: solo mientras la barra sea estrecha)", () => {
+        pathnameMock.current = routePath("about", "es");
         renderNavbar();
-        for (const id of SCROLLSPY_IDS) setInView(id, false);
-        fireScroll();
 
-        // La premisa: el scrollspy resolvió About, y su aria-current vive en
-        // el panel plegado (por eso hace falta la marca del disparador).
+        // La premisa: la página abierta es about, y su aria-current vive
+        // también en el panel plegado (por eso hace falta la marca).
         expect(
-          document.querySelector('a[href="/#about"][aria-current="location"]'),
-          "el scrollspy no resolvió About: la premisa del candado no se cumple",
+          document.querySelector('a[href="/que-es"][aria-current="page"]'),
+          "about no figura como página actual: la premisa del candado no se cumple",
         ).not.toBeNull();
 
         /* «wide» y no «true» desde la crítica #18 (O-4): por debajo de `lg`
@@ -1662,10 +1635,8 @@ describe("Navbar", () => {
       });
 
       it("el subrayado del disparador cuelga de data-current, no de una prop paralela, y el valor «wide» se retira dentro de la consulta de contenedor", () => {
-        mockAbout(100, 700);
+        pathnameMock.current = routePath("about", "es");
         renderNavbar();
-        for (const id of SCROLLSPY_IDS) setInView(id, false);
-        fireScroll();
 
         const clases = Array.from(triggerMas().classList);
         const subrayado = allCssRules().find(
@@ -1700,9 +1671,6 @@ describe("Navbar", () => {
       });
 
       it("con una sección que SÍ tiene enlace visible, el disparador no la reclama", () => {
-        // About montada pero LEJOS del viewport (el lector está arriba, en
-        // Journey): existe en el DOM como en producción, y no compite.
-        mockAbout(2000, 3000);
         renderNavbar();
         setInView("journey", true);
         fireScroll();
@@ -3868,7 +3836,7 @@ describe("Navbar", () => {
      * en verde. La rama castellana tiene que quedar EXACTAMENTE como estaba --
      * es el 100 % del tráfico de hoy.
      */
-    it("la rama castellana no se mueve: logotipo a / y los 7 destinos en /#", () => {
+    it("la rama castellana no se mueve: logotipo a / y los 7 destinos en /#, más /que-es", () => {
       const { container } = renderNavbar();
 
       expect(
@@ -3877,7 +3845,7 @@ describe("Navbar", () => {
       for (const item of NAV_GROUPS.flatMap((group) => group.items).filter(
         (candidate) => candidate.kind !== "external",
       )) {
-        expect(item.href.startsWith("/#")).toBe(true);
+        expect(item.href.startsWith("/#")).toBe(item.kind !== "page");
         expect(
           container.querySelector(`a[href="${item.href}"]`),
           `${item.key} dejó de apuntar a ${item.href} en castellano`,

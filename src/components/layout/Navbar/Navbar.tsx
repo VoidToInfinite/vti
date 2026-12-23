@@ -11,6 +11,7 @@ import {
   type ReactElement,
 } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { BrandName } from "@/components/layout/Brand/BrandName";
@@ -23,6 +24,7 @@ import {
   navBarMoreGroupsFor,
   navBarSectionsFor,
   navBarWideSectionsFor,
+  navCurrent,
   navLocale,
   type NavGroup,
   type NavItem,
@@ -511,7 +513,7 @@ const ScNavSectionLink = styled(ScNavLink)`
   min-height: 44px;
   text-underline-offset: 0.2em;
 
-  &[aria-current="location"] {
+  &[aria-current] {
     text-decoration: underline;
   }
 
@@ -567,8 +569,8 @@ const ScNavGroup = styled.div`
  * argumento que la retiró era FALSO Y MEDIBLE COMO FALSO. Aquel docblock
  * afirmaba que «Más» agrupa `discover`/`resources`/`community` y que ninguno
  * de sus items es `kind: "section"`, así que la marca no podría encenderse
- * nunca. Pero `navigation.ts` declara `{ key: "about", href: "/#about",
- * kind: "section" }` dentro del grupo PARTIDO, y `navBarMoreGroupsFor` deja
+ * nunca. Pero `navigation.ts` declaraba entonces `{ key: "about", href:
+ * "/#about", kind: "section" }` (hoy es una página) dentro del grupo PARTIDO, y `navBarMoreGroupsFor` deja
  * aquí justamente el resto de esa partición -- su propio docblock lo dice:
  * «el grupo partido DESAPARECE si se queda sin items (hoy no ocurre: about
  * vive ahí)».
@@ -595,8 +597,8 @@ const ScNavGroup = styled.div`
  * motivo que `ScNavSectionLink` se pinta desde `aria-current`: el estado queda
  * en el DOM, se puede aseverar desde un test sin inspeccionar hojas de estilo
  * y no hay un segundo estado que mantener sincronizado. El atributo lo decide
- * `NavMoreMenu` recorriendo sus grupos por `kind === "section"` (dato, no
- * lista escrita a mano), así que sigue siendo correcto el día que la
+ * `NavMoreMenu` recorriendo sus grupos con `navCurrent` (dato, no lista
+ * escrita a mano), así que sigue siendo correcto el día que la
  * partición de `NAV_GROUPS` cambie.
  *
  * LO QUE SIGUE PENDIENTE, y no se resuelve aquí: el panel plegado es `inert`,
@@ -890,7 +892,7 @@ const ScNavPanelLink = styled(ScNavLink)`
         ${({ theme }) => theme.data.motion.easing.standard};
   }
 
-  &[aria-current="location"]::before {
+  &[aria-current]::before {
     opacity: 1;
     transform: scale(1);
   }
@@ -924,7 +926,7 @@ const ScNavPanelLink = styled(ScNavLink)`
  * `kind === "section"`, más abajo) y el `data-current` del disparador, que es
  * la única marca VISIBLE cuando la sección activa vive detrás del plegado.
  * Ese segundo uso no es hipotético: el grupo partido que `navBarMoreGroupsFor`
- * deposita aquí conserva `about`, que es `kind: "section"` -- ver el docblock
+ * deposita aquí conserva `about`, que es `kind: "page"` -- ver el docblock
  * de `ScNavTrigger` para la medición que lo demuestra y para lo que sigue
  * pendiente del dueño. Las dos resoluciones leen el MISMO `kind`, así que
  * describen cualquier partición futura de `NAV_GROUPS` en vez de la de hoy.
@@ -957,23 +959,23 @@ function NavMoreMenu({
   wideOnlySections,
 }: NavMoreMenuProps): ReactElement {
   const { t } = useTranslation("common");
+  const pathname = usePathname();
   const triggerId = useId();
   const panelId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  /* ¿La sección que se está leyendo vive detrás de este disparador? Se
+  const isCurrent = (item: NavItem): boolean =>
+    navCurrent(item, activeSectionKey, pathname) !== undefined;
+
+  /* ¿La sección o la página que se está leyendo vive detrás de este disparador? Se
      resuelve del MISMO dato que el aria-current de cada enlace del panel
-     (kind === "section"), nunca de una lista de claves escrita a mano: ver el
+     (navCurrent), nunca de una lista de claves escrita a mano: ver el
      docblock de ScNavTrigger. Sin memoizar a propósito -- son tres grupos con
      un puñado de items, y el propio render ya los recorre entero unas líneas
      más abajo. */
-  const holdsActiveSection =
-    activeSectionKey !== null &&
-    groups.some((group) =>
-      group.items.some(
-        (item) => item.kind === "section" && item.key === activeSectionKey,
-      ),
-    );
+  const holdsActiveSection = groups.some((group) =>
+    group.items.some(isCurrent),
+  );
 
   /* ¿Y esa sección es de las que la barra ANCHA se lleva fuera de aquí? El
      disparador la marca igual (por debajo de `lg` sigue estando detrás de él),
@@ -981,9 +983,7 @@ function NavMoreMenu({
      donde el enlace ya se ve en la fila -- ver el bloque `data-current` de
      ScNavTrigger. Derivado de la misma lista que pinta la barra, no de una
      condición sobre `about`. */
-  const activeSectionIsWideOnly =
-    activeSectionKey !== null &&
-    wideOnlySections.some((item) => item.key === activeSectionKey);
+  const activeSectionIsWideOnly = wideOnlySections.some(isCurrent);
 
   // Regla 3: Escape cierra el grupo (si estaba abierto) y devuelve el foco
   // a su disparador.
@@ -1022,6 +1022,7 @@ function NavMoreMenu({
   function itemLabel(item: NavItem): string {
     switch (item.kind) {
       case "section":
+      case "page":
         return t(`Common.Navigation.${item.key}`);
       case "feature":
         return t(`home:Home.features.${item.key}.title`);
@@ -1199,7 +1200,7 @@ function NavMoreMenu({
                          * La decisión D2 sacó a la barra los cuatro
                          * destinos que ya estaban aquí
                          * (`ScNavSectionLink`), pero NO dejó este panel sin
-                         * secciones: `about` es `kind: "section"` y vive en
+                         * destinos propios: `about` (hoy `kind: "page"`) vive en
                          * el resto del grupo partido, así que esta rama sí
                          * se enciende -- y hasta el 2026-09-03 era la única
                          * marca que existía para esa sección, sobre un
@@ -1210,12 +1211,11 @@ function NavMoreMenu({
                          * describiendo el MODELO (`kind`), no la partición
                          * concreta de hoy.
                          */
-                        aria-current={
-                          item.kind === "section" &&
-                          item.key === activeSectionKey
-                            ? "location"
-                            : undefined
-                        }
+                        aria-current={navCurrent(
+                          item,
+                          activeSectionKey,
+                          pathname,
+                        )}
                       >
                         {itemLabel(item)}
                       </ScNavPanelLink>
@@ -1265,6 +1265,7 @@ export function Navbar(): ReactElement {
   // sola vez, y se reparte al desplegable y a la hoja -- ninguno vuelve a
   // suscribirse por su cuenta.
   const activeSectionKey = useActiveSectionKey();
+  const pathname = usePathname();
 
   /*
    * Un solo desplegable en la barra desde la decisión D2, así que su apertura
@@ -1444,9 +1445,7 @@ export function Navbar(): ReactElement {
                      desaparezca del DOM en vez de anunciarse en los cuatro.
                      Lo que cambia con D2 es dónde se ve: el scrollspy ya no
                      exige abrir nada para percibirse. */
-                aria-current={
-                  item.key === activeSectionKey ? "location" : undefined
-                }
+                aria-current={navCurrent(item, activeSectionKey, pathname)}
               >
                 {t(`Common.Navigation.${item.key}`)}
               </ScNavSectionLink>
@@ -1470,9 +1469,7 @@ export function Navbar(): ReactElement {
                 href={item.href}
                 data-wide-only
                 onClick={() => focusNavAnchorTarget(item)}
-                aria-current={
-                  item.key === activeSectionKey ? "location" : undefined
-                }
+                aria-current={navCurrent(item, activeSectionKey, pathname)}
               >
                 {t(`Common.Navigation.${item.key}`)}
               </ScNavSectionLink>

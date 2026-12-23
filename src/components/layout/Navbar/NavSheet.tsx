@@ -9,6 +9,7 @@ import {
   type ReactElement,
   type RefObject,
 } from "react";
+import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import styled, {
   useTheme as useStyledTheme,
@@ -17,7 +18,12 @@ import styled, {
 import { LanguageSelector } from "@/components/layout/LanguageSelector/LanguageSelector";
 import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
-import { navGroupsFor, type NavGroup, type NavItem } from "@/config/navigation";
+import {
+  navCurrent,
+  navGroupsFor,
+  type NavGroup,
+  type NavItem,
+} from "@/config/navigation";
 import { useActiveSectionKey } from "@/hooks/useActiveSection";
 import { OVERLAY, PRESS } from "@/motion/vocabulary";
 import { focusNavAnchorTarget } from "./navAnchorFocus";
@@ -875,7 +881,7 @@ const ScSheetRow = styled.a`
         ${({ theme }) => theme.data.motion.easing.standard};
   }
 
-  &[aria-current="location"]::before {
+  &[aria-current]::before {
     opacity: 1;
     transform: scale(1);
   }
@@ -1724,6 +1730,7 @@ function NavSheetGroup({
 }: NavSheetGroupProps): ReactElement {
   const { t } = useTranslation("common");
   const titleId = useId();
+  const pathname = usePathname();
 
   /*
    * Tabla de resolución de etiquetas del modelo compartido, documentada en
@@ -1737,6 +1744,7 @@ function NavSheetGroup({
   function itemLabel(item: NavItem): string {
     switch (item.kind) {
       case "section":
+      case "page":
         return t(`Common.Navigation.${item.key}`);
       case "feature":
         return t(`home:Home.features.${item.key}.title`);
@@ -1788,11 +1796,7 @@ function NavSheetGroup({
                 /* Mismo criterio que ScNavPanelLink en Navbar.tsx (ver su
                    docblock): solo los items kind: "section", y "location"
                    (no "true") como valor de aria-current. */
-                aria-current={
-                  item.kind === "section" && item.key === activeSectionKey
-                    ? "location"
-                    : undefined
-                }
+                aria-current={navCurrent(item, activeSectionKey, pathname)}
               >
                 {itemLabel(item)}
               </ScSheetRow>

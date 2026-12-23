@@ -216,8 +216,8 @@ describe("Footer", () => {
    * `about` LLEGA AL PIE SIN QUE EL PIE CAMBIE (decisión del dueño D2,
    * 2026-09-02; crítica externa #15, hallazgo C 5). El pie recorre
    * `navGroupsFor` entero -- la partición que reparte destinos entre la barra
-   * de escritorio y «Más» es SOLO de la barra --, así que la quinta sección de
-   * la home aparece aquí sin tocar una línea de `Footer.tsx`. Este candado
+   * de escritorio y «Más» es SOLO de la barra --, así que la página
+   * `about` aparece aquí sin tocar una línea de `Footer.tsx`. Este candado
    * afirma justamente eso: que lo renderizado sigue siendo el modelo COMPLETO,
    * no una copia que se quedó en cuatro.
    *
@@ -240,7 +240,7 @@ describe("Footer", () => {
       esperados.map((item) => item.href),
     );
 
-    const about = anclas.find((a) => a.getAttribute("href") === "/#about");
+    const about = anclas.find((a) => a.getAttribute("href") === "/que-es");
     expect(
       about,
       "el pie perdió la salida a About: es la única que tiene en escritorio junto con «Más»",

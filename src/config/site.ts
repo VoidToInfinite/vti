@@ -157,6 +157,7 @@ export const SITE = {
  */
 export const ROUTES = {
   home: "/",
+  about: "/que-es",
   privacy: "/privacidad",
   legalNotice: "/aviso-legal",
 } as const;
@@ -164,7 +165,7 @@ export const ROUTES = {
 export type RouteKey = keyof typeof ROUTES;
 
 /**
- * Las MISMAS tres páginas, en inglés y con slug inglés.
+ * Las MISMAS páginas, en inglés y con slug inglés.
  *
  * El prefijo `/en` es lo que convierte el idioma en una URL compartible; los
  * slugs se traducen también (`/en/privacy`, no `/en/privacidad`) porque una
@@ -179,11 +180,12 @@ export type RouteKey = keyof typeof ROUTES;
  */
 export const EN_ROUTES = {
   home: "/en",
+  about: "/en/what-is",
   privacy: "/en/privacy",
   legalNotice: "/en/legal-notice",
 } as const satisfies Record<RouteKey, string>;
 
-/** Las seis rutas públicas del sitio, indexadas por idioma y por página. */
+/** Las rutas públicas del sitio, indexadas por idioma y por página. */
 export const ROUTES_BY_LOCALE = {
   es: ROUTES,
   en: EN_ROUTES,
@@ -198,7 +200,7 @@ export function routePath(key: RouteKey, locale: Locale): string {
  * Mapa `hreflang` → URL absoluta de UNA página, en los dos idiomas más
  * `x-default`.
  *
- * Recíproco por construcción: las seis páginas lo componen con esta misma
+ * Recíproco por construcción: todas las páginas lo componen con esta misma
  * función, así que la contraparte inglesa de `/privacidad` apunta a
  * `/en/privacy` y la de `/en/privacy` apunta de vuelta a `/privacidad` sin que
  * nadie tenga que acordarse de escribir las dos mitades. Un `hreflang` que no
@@ -218,7 +220,7 @@ export function alternateUrls(key: RouteKey): Record<string, string> {
 
 /**
  * Idioma e identidad de página de una ruta interna, o `null` si la ruta no es
- * ninguna de las seis (por ejemplo, la URL rota que sirve la 404).
+ * ninguna de ellas (por ejemplo, la URL rota que sirve la 404).
  *
  * Coincidencia EXACTA a propósito, no por prefijo: la única consumidora es
  * `LanguageSelector`, que se renderiza también dentro de `not-found.tsx`, y

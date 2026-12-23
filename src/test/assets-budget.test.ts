@@ -3,6 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Layer } from "@/components/scenes/materia/Layers";
 import {
+  FIGURE_LAYERS,
+  VISION_LAYERS,
+} from "@/components/sections/About/about.layers";
+import {
   LEVEL_LAYERS,
   PRINT_LAYERS,
 } from "@/components/sections/Features/features.layers";
@@ -66,6 +70,8 @@ describe("arte de la home", () => {
       ...HERO_STRIP_LAYERS,
       ...PRINT_LAYERS,
       ...LEVEL_LAYERS,
+      ...FIGURE_LAYERS,
+      ...VISION_LAYERS,
     ].flatMap((layer) =>
       FOLDERS[layer.skin].map(
         (folder) => [`${folder}/${layer.src}.webp`, layer] as const,
