@@ -133,7 +133,7 @@ Una por commit, en este orden. Cada una sustituye a la anterior y borra su rama 
 - [ ] Chrome, Firefox y Safari; un móvil físico; lector de pantalla. Lo que requiera tu equipo se anota en `docs/qa-3d-pendiente.md`.
 - [ ] Sin JavaScript: contenido y navegación completos.
 - [ ] Comparar `<title>`, descripción, canónicas, hreflang, sitemap y JSON-LD con la base: sin cambios no buscados.
-- [x] Ronda de crítica, máximo 60 minutos. Suelo: 88. Tercera ronda (2026-12-23): 92, sin P0 ni P1. Cuarta (2026-12-23, con `/que-es`): 92, sin P0 y un P1 arreglado después; los P2 y P3 se arreglaron tras ella. Quinta (2026-12-23, sobre `35721f8`, con esos arreglos): 91,1, sin P0 ni P1.
+- [x] Ronda de crítica, máximo 60 minutos. Suelo: 88. Tercera ronda (2026-12-23): 92, sin P0 ni P1. Cuarta (2026-12-23, con `/que-es`): 92, sin P0 y un P1 arreglado después; los P2 y P3 se arreglaron tras ella. Quinta (2026-12-23, sobre `35721f8`, con esos arreglos): 91,1, sin P0 ni P1; sus P2 se arreglaron después, sin ronda nueva.
 - [ ] PR con vista previa de Vercel; merge solo con tu visto bueno.
 
 **Vuelta atrás:** revertir el merge. Al ser un sitio estático sin datos, no hay migración que deshacer.

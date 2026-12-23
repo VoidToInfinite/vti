@@ -26,7 +26,7 @@ Referencia aprobada: tableros «E · Tres materias» y «E · Tres materias · o
 
 ## 3. Color
 
-Fuente única: `src/theme/tokens/materia.ts`, en OKLCH. `semantic.ts` pone nombre a los mismos valores para la interfaz (legales, 404, formulario). `color.ts` solo conserva las rampas de aviso y error.
+Fuente única: `src/theme/tokens/materia.ts`, en OKLCH. `semantic.ts` pone nombre a los mismos valores para la interfaz (legales, 404, formulario). `color.ts` solo conserva los colores de aviso y error.
 
 | Rol                       | Uso                                         |
 | ------------------------- | ------------------------------------------- |
