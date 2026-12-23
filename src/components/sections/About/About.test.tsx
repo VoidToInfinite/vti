@@ -3,6 +3,8 @@ import { renderWithProviders, screen } from "@/test/test-utils";
 import i18n from "@/i18n/config";
 import esHome from "@/i18n/locales/es/home.json";
 import enHome from "@/i18n/locales/en/home.json";
+import esCommon from "@/i18n/locales/es/common.json";
+import enCommon from "@/i18n/locales/en/common.json";
 import { links } from "@/config/links";
 import { SITE } from "@/config/site";
 import { About } from "./About";
@@ -62,17 +64,17 @@ describe("About", () => {
      cambiados de sitio se ponen en rojo. Se comprueba en los dos idiomas
      porque el orden de claves de cada JSON es independiente. */
   it.each([
-    ["es", esHome.Home.about],
-    ["en", enHome.Home.about],
+    ["es", esHome.Home.about, esCommon.Common.Nav.newTab],
+    ["en", enHome.Home.about, enCommon.Common.Nav.newTab],
   ] as const)(
     "pinta en %s cada párrafo del JSON, en su orden y sin sobrantes",
-    async (idioma, copy) => {
+    async (idioma, copy, newTab) => {
       await i18n.changeLanguage(idioma);
       try {
         const { container } = renderWithProviders(<About />);
 
         const pintados = Array.from(container.querySelectorAll("p"), (p) =>
-          p.textContent?.trim(),
+          p.textContent?.replace(` ${newTab}`, "").trim(),
         );
         expect(pintados).toEqual(paragraphsOf(copy));
       } finally {
@@ -90,16 +92,30 @@ describe("About", () => {
    * notara.
    */
   describe("veracidad del bloque de hechos", () => {
-    /* Punto 15: `dev.voidtoinfinite.com` se verificó el 2026-08-13 y es un
-       placeholder sin contenido. Enlazarlo como prueba llevaría al visitante a
-       una página vacía, que es peor que no enseñar nada. */
-    it("no enlaza el SDK como prueba: su destino es hoy un placeholder", () => {
-      const { container } = renderWithProviders(<About />);
+    /* Punto 15: el SDK no se enlazaba porque el 2026-08-13 era un placeholder.
+       El 2026-12-23 ya publica componentes y documentación. */
+    it.each(["es", "en"])(
+      "en %s enlaza a su autor y al SDK, y a nadie más",
+      async (idioma) => {
+        await i18n.changeLanguage(idioma);
+        try {
+          const { container } = renderWithProviders(<About />);
+          const newTab = i18n.t("common:Common.Nav.newTab");
 
-      expect(container.querySelectorAll("a")).toHaveLength(0);
-      expect(container.textContent).not.toContain(links.sdk);
-      expect(container.textContent).not.toContain("dev.voidtoinfinite.com");
-    });
+          expect(
+            Array.from(container.querySelectorAll("a"), (a) => [
+              a.textContent,
+              a.getAttribute("href"),
+            ]),
+          ).toEqual([
+            [`${SITE.author} ${newTab}`, links.linkedin],
+            [`${esHome.Home.about.kit} ${newTab}`, links.sdk],
+          ]);
+        } finally {
+          await i18n.changeLanguage("es");
+        }
+      },
+    );
 
     /* Punto 21: no hay métricas reales y no se inventa ninguna. La ausencia de
        prueba social fabricada es de lo poco que las tres auditorías del

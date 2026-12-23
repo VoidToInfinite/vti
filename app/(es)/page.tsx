@@ -11,16 +11,8 @@ import { HOME_COPY_ES, HomeRoute } from "../HomeRoute";
  * `ROOT_METADATA`—, y el porqué vive hoy en el docblock de
  * `app/rootMetadata.ts`.
  *
- * `title` sale de `SITE.homeTitle`, NO de `SITE.name` (cambio del
- * 2026-08-05). Pasar la marca como título activaba el caso especial de
- * `buildMetadata()` -- título === marca, no se añade sufijo, para no producir
- * "VoidToInfinite · VoidToInfinite" -- y el efecto colateral era que el
- * `<title>` de la home quedaba en la marca desnuda, sin una sola palabra sobre
- * qué es el sitio. Ese mismo valor alimenta el `<title>`, el `og:title` y el
- * `twitter:title` (ver `buildMetadata`), así que la carencia se repetía en la
- * pestaña, en el resultado de búsqueda y en cada vista previa compartida. El
- * caso especial de `buildMetadata` sigue existiendo y sigue cubierto por su
- * propio test, solo que esta ruta ya no lo ejerce.
+ * `title` sale de `SITE.homeTitle`, NO de `SITE.name`: la marca desnuda no
+ * dice qué es el sitio ni en la pestaña ni en el resultado de búsqueda.
  */
 export const metadata: Metadata = buildMetadata({
   routeKey: "home",
