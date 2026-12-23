@@ -2104,6 +2104,13 @@ describe("ola P: el mensaje que no cabe en el mailto no rompe el correo, abre el
       expect(messageLimit(barato, urlDe(barato, CORREO))).toBe(MESSAGE_MAX);
     });
 
+    it.each(["¿", "ñ", "   ", "Hola ¿qué tal?"])(
+      "empezar por «%s» no encoge el límite que enseña el contador",
+      (inicio) => {
+        expect(messageLimit(inicio, urlDe(inicio, CORREO))).toBe(MESSAGE_MAX);
+      },
+    );
+
     it("la banda de aviso se deriva del umbral, no se declara aparte", () => {
       expect(MESSAGE_WARN).toBe(Math.round(MESSAGE_MAX * 0.85));
       expect(MESSAGE_WARN).toBeLessThan(MESSAGE_MAX);

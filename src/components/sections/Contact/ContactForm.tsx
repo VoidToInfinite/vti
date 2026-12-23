@@ -156,16 +156,24 @@ export function buildMailtoUrl(subject: string, body: string): string {
 export function exceedsMailtoBudget(message: string, url: string): boolean {
   return message.length > MESSAGE_MAX || url.length > MAILTO_URL_MAX;
 }
+/** Coste por carácter en el enlace de un texto corriente: espacios y alguna
+ *  tilde. Hasta `SAMPLE` caracteres completa la muestra, que aún es corta. */
+const TYPICAL_COST = 1.45;
+const SAMPLE = 200;
+
 /**
  * Caracteres que admite ESTE mensaje. Tildes y saltos de línea ocupan varios
- * en el enlace, así que un texto con muchos topa antes de `MESSAGE_MAX`.
+ * en el enlace, así que un texto con muchos topa antes de `MESSAGE_MAX`. Un
+ * «¿» suelto no anuncia nada: ahí manda el coste de un texto corriente.
  */
 export function messageLimit(message: string, url: string): number {
   if (message === "") return MESSAGE_MAX;
-  const costPerCharacter = encodeURIComponent(message).length / message.length;
-  const remaining = Math.floor(
-    (MAILTO_URL_MAX - url.length) / costPerCharacter,
-  );
+  const encoded = encodeURIComponent(message).length;
+  const available = MAILTO_URL_MAX - url.length;
+  const missing = available < 0 ? 0 : Math.max(0, SAMPLE - message.length);
+  const costPerCharacter =
+    (encoded + TYPICAL_COST * missing) / (message.length + missing);
+  const remaining = Math.floor(available / costPerCharacter);
   return Math.max(0, Math.min(MESSAGE_MAX, message.length + remaining));
 }
 interface ContactDraft {
