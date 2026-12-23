@@ -19,7 +19,7 @@ import { type } from "@/theme/tokens/type";
 import { ContactLink } from "./ContactLink";
 import { BULLETS, PILLARS } from "./features.layers";
 import { space } from "@/theme/tokens/space";
-import { enlarged, grid, wide } from "@/theme/tokens/grid";
+import { broad, compact, enlarged, grid, wide } from "@/theme/tokens/grid";
 
 const ScLearnPaper = styled(ScPaper)`
   ${wide} {
@@ -115,11 +115,11 @@ const ScNotes = styled.ul`
   list-style: none;
   ${driftBlock}
 
-  @media (min-width: 34em) {
+  ${compact} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (min-width: 80em) {
+  ${broad} {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-inline: calc(-34 * var(--s));
   }

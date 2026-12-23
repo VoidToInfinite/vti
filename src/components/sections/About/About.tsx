@@ -4,30 +4,27 @@ import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import styled, { css } from "styled-components";
 import { Layers } from "@/components/scenes/materia/Layers";
-import { grain, skinImage } from "@/components/scenes/materia/materia.styles";
-import { medium, wide } from "@/theme/tokens/grid";
+import {
+  clearPlates,
+  grain,
+  skinImage,
+} from "@/components/scenes/materia/materia.styles";
+import { dark } from "@/theme/dark";
+import { broad, grid, medium, wide } from "@/theme/tokens/grid";
 import { materia, materiaInk } from "@/theme/tokens/materia";
 import { space } from "@/theme/tokens/space";
 import { type } from "@/theme/tokens/type";
 import { FIGURE_LAYERS, VISION_LAYERS } from "./about.layers";
 import { oddHour } from "./aboutHour";
 
-/** Lo que ocupa la barra flotante por encima del cartel. */
-const BAR = "calc(var(--nav-height) + var(--nav-gap))";
+/** Lo que ocupa la barra flotante por encima del cartel, con su aire. */
+const BAR = `calc(var(--nav-height) + var(--nav-gap) + ${space[4]})`;
 
 /** Campo azul del cartel. El tono por tema llega en `--field`: un selector de
  *  tema aquí no casaría dentro de `oddHour`, que ya empieza por `:root`. */
 const blueField = css`
   background: var(--field) ${grain};
   color: ${materiaInk.cream};
-`;
-
-/** Con colores forzados cada línea lleva una placa opaca del alto de la letra:
- *  con el interlineado del cartel taparía el texto vecino. */
-const clearPlates = css`
-  @media (forced-colors: active) {
-    line-height: normal;
-  }
 `;
 
 /** Contorno del color del papel: separa el rótulo de los puntos del arte. */
@@ -73,12 +70,10 @@ const ScPoster = styled.section`
   ${skinImage("papel")}
 
   /* De noche el azul baja para no deslumbrar. */
-  :root[data-theme="dark"] & {
-    --field: color-mix(in srgb, ${materiaInk.blue} 55%, ${materia.canvas});
-  }
+  ${dark(`--field: color-mix(in srgb, ${materiaInk.blue} 55%, ${materia.canvas});`)}
 
   p {
-    max-width: 34em;
+    max-width: ${grid.measure};
   }
 
   ${wide} {
@@ -111,12 +106,12 @@ const ScTitle = styled.h1`
   padding: ${BAR} var(--m) ${space[4]};
   font: 400 ${type.canvas.posterLead} / 1.15 ${type.fontPrint};
   overflow-wrap: normal;
+  text-shadow: ${outline};
   ${clearPlates}
 
   ${oddHour} {
     justify-content: space-between;
     min-height: 74vw;
-    text-shadow: ${outline};
 
     ${medium} {
       min-height: 68vw;
@@ -179,14 +174,23 @@ const ScIntro = styled.div`
   }
 
   ${wide} {
-    gap: calc(36 * var(--s));
+    grid-template-columns: minmax(0, 1fr);
+    gap: ${space[4]};
     padding-right: calc(230 * var(--s));
 
     ${oddHour} {
-      gap: calc(32 * var(--s));
       padding-block: ${space[5]};
       padding-right: calc(28 * var(--s));
       ${blueField}
+    }
+  }
+
+  ${broad} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(36 * var(--s));
+
+    ${oddHour} {
+      gap: calc(32 * var(--s));
     }
   }
 `;
@@ -225,13 +229,19 @@ const ScKit = styled.div`
   ${wide} {
     grid-template-columns: minmax(0, 1fr);
     gap: ${space[5]};
-    padding: ${BAR} calc(100vw / 36) ${space[6]};
+    padding: ${BAR} calc(100vw / 36) ${space[4]};
 
+    ${oddHour} {
+      gap: ${space[4]};
+      padding: ${space[5]} var(--m) ${space[5]} calc(20 * var(--s));
+    }
+  }
+
+  ${broad} {
     ${oddHour} {
       grid-template-columns: minmax(0, 380fr) minmax(0, 268fr);
       grid-template-rows: auto 1fr;
-      gap: ${space[4]} calc(32 * var(--s));
-      padding: ${space[5]} var(--m) ${space[5]} calc(20 * var(--s));
+      column-gap: calc(32 * var(--s));
 
       > :first-child {
         grid-area: 1 / 1 / 3;
@@ -275,7 +285,7 @@ const ScFigure = styled.div`
   }
 
   ${wide} {
-    --u: var(--s);
+    --u: calc(0.92 * var(--s));
 
     right: calc(-85 * var(--s));
     bottom: calc(-10 * var(--s));

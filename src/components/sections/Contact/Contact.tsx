@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Tear } from "@/components/scenes/materia/Layers";
 import {
+  clearPlates,
   hyphenated,
   pixelLabel,
   reading,
@@ -51,6 +52,7 @@ const ScTitle = styled.h2`
   color: ${materia.ink};
   font: 800 ${type.canvas.contact} / 1 ${type.fontPaper};
   letter-spacing: -0.035em;
+  ${clearPlates}
   ${hyphenated}
 
   ${wide} {
@@ -66,17 +68,19 @@ const ScTitleObject = styled.span`
   color: ${materia.accent};
   font: 400 1.07em / 1.15 ${type.fontPrint};
   letter-spacing: 0;
+  ${clearPlates}
 `;
 
 const ScTitleAccent = styled.span`
   display: inline-block;
   font: 400 1.55em / 0.8 ${type.fontPixel};
   letter-spacing: 0;
+  ${clearPlates}
   ${pixelLabel}
 `;
 
 const ScBody = styled.p`
-  max-width: 27em;
+  max-width: ${grid.column};
   margin-top: 1em;
 `;
 

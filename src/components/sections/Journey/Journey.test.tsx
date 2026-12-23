@@ -17,6 +17,28 @@ describe("Journey", () => {
     );
   });
 
+  it("las flechas de la ruta giran hacia la siguiente parada", () => {
+    renderWithProviders(<Journey />);
+    expect(
+      screen
+        .getAllByRole("listitem")
+        .slice(1)
+        .map((stop) =>
+          Math.cos(
+            (parseFloat(stop.style.getPropertyValue("--turn")) * Math.PI) / 180,
+          ) > 0.5
+            ? "derecha"
+            : "abajo o izquierda",
+        ),
+    ).toEqual([
+      "derecha",
+      "derecha",
+      "abajo o izquierda",
+      "abajo o izquierda",
+      "abajo o izquierda",
+    ]);
+  });
+
   it("da nombre a la sección y conserva la cita", () => {
     const { container } = renderWithProviders(<Journey />);
     expect(screen.getByRole("region", { name: journey.title })).toHaveAttribute(

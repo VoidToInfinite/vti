@@ -619,6 +619,7 @@ export const ScTableWrap = styled.div`
      No hay estilo de foco propio porque GlobalStyles ya lo entrega a todo
      [tabindex] vía :focus-visible. */
   overflow-x: auto;
+  container-type: inline-size;
   margin: 0 0 ${({ theme }) => theme.data.space[4]};
 
   &:last-child {
@@ -689,8 +690,17 @@ export const ScTable = styled.table`
   font-size: ${({ theme }) => theme.data.type.scale.bodySm.size};
 `;
 
+/** El título se queda en la parte visible: la tabla se desplaza, él no. */
 export const ScCaption = styled.caption`
   text-align: left;
+
+  > span {
+    position: sticky;
+    left: 0;
+    display: block;
+    max-width: 100cqi;
+  }
+
   margin-bottom: ${({ theme }) => theme.data.space[2]};
   color: ${({ theme }) => theme.data.semantic.textSubtle};
   font-size: ${({ theme }) => theme.data.type.scale.caption.size};

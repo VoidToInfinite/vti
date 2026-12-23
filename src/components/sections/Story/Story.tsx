@@ -35,7 +35,7 @@ const ScIntro = styled.div`
   max-width: 30rem;
   margin-block: ${space[4]} ${space[8]};
   color: ${materia.ink};
-  font-size: ${type.scale.wordmark.size};
+  font-size: ${type.reading.intro};
   font-weight: 500;
   line-height: 1.45;
 

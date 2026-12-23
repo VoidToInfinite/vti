@@ -420,7 +420,9 @@ function StorageBlock({
       tabIndex={0}
     >
       <ScTable>
-        <ScCaption>{captionText}</ScCaption>
+        <ScCaption>
+          <span>{captionText}</span>
+        </ScCaption>
         <thead>
           <tr>
             <ScTh scope="col">{labels.id}</ScTh>

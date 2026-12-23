@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Layers, place, Tear } from "@/components/scenes/materia/Layers";
 import {
+  clearPlates,
   hyphenated,
   driftBlock,
   drifts,
@@ -21,7 +22,7 @@ import {
   STATEMENT_DISC,
 } from "./features.layers";
 import { space } from "@/theme/tokens/space";
-import { wide } from "@/theme/tokens/grid";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScPrint = styled.div`
   position: relative;
@@ -98,7 +99,7 @@ const ScCopy = styled.div`
   position: relative;
 
   > :not(h3) {
-    max-width: 27em;
+    max-width: ${grid.column};
   }
 `;
 
@@ -160,6 +161,7 @@ const ScStatement = styled.div`
     position: relative;
     color: ${materiaInk.bone};
     font: 400 ${type.canvas.statement} / 1.15 ${type.fontPrint};
+    ${clearPlates}
   }
 
   span {

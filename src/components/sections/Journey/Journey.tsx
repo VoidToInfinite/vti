@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { place } from "@/components/scenes/materia/Layers";
@@ -9,13 +9,14 @@ import {
   pixelBox,
   pixelLabel,
   reading,
+  sharedImage,
   skinImage,
 } from "@/components/scenes/materia/materia.styles";
 import { materia, materiaInk } from "@/theme/tokens/materia";
 import { type } from "@/theme/tokens/type";
 import { JOURNEY_STOPS } from "./journey.layers";
 import { inlineSpace, space } from "@/theme/tokens/space";
-import { grid, wide } from "@/theme/tokens/grid";
+import { compact, grid, wide } from "@/theme/tokens/grid";
 
 const ScJourney = styled.section`
   --u: calc(100vw / 720);
@@ -121,7 +122,7 @@ const ScStop = styled.li`
     border-left: 6px dotted ${materiaInk.cream};
   }
 
-  @media (min-width: 34em) {
+  ${compact} {
     & + &::before {
       display: none;
     }
@@ -136,6 +137,17 @@ const ScStop = styled.li`
     border-width: 16px;
     border-image-width: 20px;
     font-size: ${type.canvas.stop};
+
+    & + &::before {
+      display: block;
+      top: calc((var(--ay) - var(--y)) * var(--s) - 16px);
+      left: calc((var(--ax) - var(--x)) * var(--s) - 16px);
+      width: calc(27 * var(--s));
+      height: calc(33 * var(--s));
+      border: 0;
+      background: ${sharedImage("flecha")} center / 100% 100%;
+      transform: translate(-50%, -50%) rotate(var(--turn));
+    }
   }
 
   h3 {
@@ -160,10 +172,17 @@ export function Journey(): ReactElement {
         </div>
       </ScSign>
       <ScMap>
-        {JOURNEY_STOPS.map(({ key, x, y }, index) => (
+        {JOURNEY_STOPS.map(({ key, x, y, arrow: [ax, ay, turn] }, index) => (
           <ScStop
             key={key}
-            style={place({ x, y, w: 0 })}
+            style={
+              {
+                ...place({ x, y, w: 0 }),
+                "--ax": ax,
+                "--ay": ay,
+                "--turn": `${turn}deg`,
+              } as CSSProperties
+            }
           >
             <h3>
               {index + 1}. {t(`Home.journey.steps.${key}.label`)}
