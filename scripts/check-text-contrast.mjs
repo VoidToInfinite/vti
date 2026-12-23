@@ -160,7 +160,7 @@ function collectText() {
               ? "legal"
               : (element.closest("section[id]")?.id ??
                 element.closest("footer,section")?.tagName.toLowerCase() ??
-                "otra");
+                (element.closest("main") ? "intro" : "otra"));
         const range = document.createRange();
         range.selectNodeContents(node);
         const shadows = style.textShadow.match(/oklch\([^)]+\)/g) ?? [];
