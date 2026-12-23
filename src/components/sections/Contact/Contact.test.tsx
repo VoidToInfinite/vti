@@ -21,6 +21,7 @@ import esCommon from "@/i18n/locales/es/common.json";
 import enCommon from "@/i18n/locales/en/common.json";
 import i18n from "@/i18n/config";
 import { links } from "@/config/links";
+import { STORAGE_KEYS } from "@/config/storage";
 import { Contact } from "./Contact";
 import {
   MAILTO_URL_MAX,
@@ -188,6 +189,9 @@ function panelDeRespaldo(): HTMLElement {
   expect(panel, "no esta montado el panel de respaldo").toBeDefined();
   return panel as HTMLElement;
 }
+
+/* El borrador del formulario no pasa de un caso a otro. */
+afterEach(() => window.sessionStorage.clear());
 
 describe("Contact", () => {
   it("es una region con su nombre accesible real (no un aria-labelledby colgando)", () => {
@@ -2349,4 +2353,35 @@ describe("ola P: el mensaje que no cabe en el mailto no rompe el correo, abre el
       });
     });
   });
+});
+
+describe("Contact: borrador del formulario", () => {
+  function fields(): HTMLInputElement[] {
+    return ["contact-email", "contact-message"].map(
+      (id) => document.getElementById(id) as HTMLInputElement,
+    );
+  }
+
+  it("lo escrito sobrevive a que el formulario se monte de nuevo, y se olvida al vaciarlo", () => {
+    const first = renderWithProviders(<Contact />);
+    fireEvent.change(fields()[0], { target: { value: "a@b.es" } });
+    fireEvent.change(fields()[1], { target: { value: "Hola" } });
+    first.unmount();
+
+    renderWithProviders(<Contact />);
+    expect(fields().map((field) => field.value)).toEqual(["a@b.es", "Hola"]);
+
+    fireEvent.change(fields()[0], { target: { value: "" } });
+    fireEvent.change(fields()[1], { target: { value: "" } });
+    expect(window.sessionStorage.getItem(STORAGE_KEYS.contactDraft)).toBeNull();
+  });
+
+  it.each(["{roto", '{"email":1}', "[]"])(
+    "ignora un borrador ilegible: %s",
+    (raw) => {
+      window.sessionStorage.setItem(STORAGE_KEYS.contactDraft, raw);
+      renderWithProviders(<Contact />);
+      expect(fields().map((field) => field.value)).toEqual(["", ""]);
+    },
+  );
 });

@@ -11,6 +11,7 @@ import styled from "styled-components";
 import { Button } from "@/components/ui/Button/Button";
 import { Field, Input } from "@/components/ui/Input/Input";
 import { EMAIL_ADDRESS, links } from "@/config/links";
+import { STORAGE_KEYS } from "@/config/storage";
 import { motion } from "@/theme/tokens/motion";
 
 const ScForm = styled.form`
@@ -167,6 +168,38 @@ export function messageLimit(message: string, url: string): number {
   );
   return Math.max(0, Math.min(MESSAGE_MAX, message.length + remaining));
 }
+interface ContactDraft {
+  readonly email: string;
+  readonly message: string;
+}
+function readDraft(): ContactDraft | null {
+  try {
+    const draft: unknown = JSON.parse(
+      window.sessionStorage.getItem(STORAGE_KEYS.contactDraft) ?? "null",
+    );
+    if (typeof draft !== "object" || draft === null) return null;
+    const { email, message } = draft as Record<string, unknown>;
+    return typeof email === "string" && typeof message === "string"
+      ? { email, message }
+      : null;
+  } catch {
+    return null;
+  }
+}
+function saveDraft(draft: ContactDraft): void {
+  try {
+    if (draft.email === "" && draft.message === "") {
+      window.sessionStorage.removeItem(STORAGE_KEYS.contactDraft);
+    } else {
+      window.sessionStorage.setItem(
+        STORAGE_KEYS.contactDraft,
+        JSON.stringify(draft),
+      );
+    }
+  } catch {
+    // Sin almacenamiento no hay borrador: el formulario funciona igual.
+  }
+}
 /**
  * Abre el correo de quien escribe con el mensaje ya puesto. Nada sale por la
  * red desde aquí: si no hay aplicación de correo, se ofrece la dirección.
@@ -188,6 +221,14 @@ export function ContactForm(): ReactElement {
     "idle",
   );
   const copyResetRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Tras montar, no en el estado inicial: el HTML horneado no lo conoce.
+  useEffect(() => {
+    const draft = readDraft();
+    if (draft === null) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- una sola vez, al montar
+    setEmail(draft.email);
+    setMessage(draft.message);
+  }, []);
   useEffect(
     () => () => {
       if (copyResetRef.current) clearTimeout(copyResetRef.current);
@@ -288,6 +329,7 @@ export function ContactForm(): ReactElement {
             aria-invalid={emailError ? true : undefined}
             onChange={(event) => {
               setEmail(event.target.value);
+              saveDraft({ email: event.target.value, message });
               if (emailError) setEmailError(false);
             }}
             onBlur={() => {
@@ -333,6 +375,7 @@ export function ContactForm(): ReactElement {
             aria-invalid={messageError ? true : undefined}
             onChange={(event) => {
               setMessage(event.target.value);
+              saveDraft({ email, message: event.target.value });
               if (messageError) setMessageError(false);
               if (outcome === "tooLong") setOutcome("idle");
             }}

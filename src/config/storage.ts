@@ -117,6 +117,12 @@ export const STORAGE_KEYS = {
    * técnico de la sesión.
    */
   readingPosition: "vti-reading-position",
+  /**
+   * Borrador del formulario de contacto, en `sessionStorage`: cambiar de
+   * idioma, recargar o volver de una página legal montan el formulario de
+   * nuevo y lo vaciaban. Se retira al vaciar los dos campos.
+   */
+  contactDraft: "vti-contact-draft",
 } as const;
 
 export interface StorageEntry {
@@ -157,6 +163,12 @@ export const STORAGE_REGISTRY: readonly StorageEntry[] = [
   },
   {
     id: STORAGE_KEYS.readingPosition,
+    kind: "sessionStorage",
+    durationDays: null,
+    provider: "first-party",
+  },
+  {
+    id: STORAGE_KEYS.contactDraft,
     kind: "sessionStorage",
     durationDays: null,
     provider: "first-party",

@@ -40,12 +40,16 @@
                 "vti-reading-position": {
                     "name": "Reading position (this tab only)",
                     "purpose": "Notes which section of the home page you were reading, so a reload, or returning to it with Back or Forward, takes you back to it. It lives only in this tab and is erased when you close it."
+                },
+                "vti-contact-draft": {
+                    "name": "Form draft (this tab only)",
+                    "purpose": "Keeps what you type in the contact form, so it is not lost if you change language, reload or come back to the page. It only exists if you type something, never leaves your browser and is erased when you empty the form or close the tab."
                 }
             }
         },
         "privacy": {
             "title": "Privacy policy",
-            "description": "VoidToInfinite privacy policy: this website uses no analytics, tracking or advertising. What is stored on your device, what happens if you email us, and how to exercise your rights.",
+            "description": "VoidToInfinite privacy policy: this website uses no analytics, tracking or advertising. What is stored on your device, what happens if you email me, and how to exercise your rights.",
             "intro": "This policy follows the two-layer model allowed by article 11.1 LOPDGDD: first a short summary and then the article 13 GDPR detail, section by section. It is deliberately short, because the processing it describes is short too.",
             "sections": [
                 {
@@ -54,7 +58,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "If you only have a minute: browsing this website gives us no data about you. There is no analytics, no tracking, no advertising and no profiling. Only two things are stored on your device: the theme you choose yourself and, for as long as the tab stays open, where you were reading."
+                            "text": "If you only have a minute: browsing this website gives me no data about you. There is no analytics, no tracking, no advertising and no profiling. Only three things are stored on your device: the theme you choose yourself and, for as long as the tab stays open, where you were reading and the draft of what you type in the form."
                         },
                         {
                             "kind": "dl",
@@ -65,15 +69,15 @@
                                 },
                                 {
                                     "term": "Purpose",
-                                    "description": "Remembering the theme you choose, and replying to you if you decide to email us."
+                                    "description": "Remembering the theme you choose, and replying to you if you decide to email me."
                                 },
                                 {
                                     "term": "Legal basis",
-                                    "description": "Your own choice when using the interface and, only if you write to us, handling your message."
+                                    "description": "Your own choice when using the interface and, only if you write to me, handling your message."
                                 },
                                 {
                                     "term": "Recipients",
-                                    "description": "Vercel (hosting), plus Cloudflare and Google if you write to us by email. We do not disclose or sell data to third parties."
+                                    "description": "Vercel (hosting), plus Cloudflare and Google if you write to me by email. I do not disclose or sell data to third parties."
                                 },
                                 {
                                     "term": "Your rights",
@@ -106,28 +110,28 @@
                         },
                         {
                             "kind": "p",
-                            "text": "Appointing one is not mandatory here: none of the cases in article 37 GDPR applies (we are not a public authority, our activity does not involve regular and systematic monitoring of people on a large scale, and we do not process special categories of data on a large scale), nor any of the additional cases in article 34 LOPDGDD."
+                            "text": "Appointing one is not mandatory here: none of the cases in article 37 GDPR applies (I am not a public authority, my activity does not involve regular and systematic monitoring of people on a large scale, and I do not process special categories of data on a large scale), nor any of the additional cases in article 34 LOPDGDD."
                         }
                     ]
                 },
                 {
                     "id": "navegacion",
-                    "heading": "What we do NOT do while you browse",
+                    "heading": "What I do NOT do while you browse",
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "This website is a presentation page. During ordinary browsing we do not collect personal data about you, and specifically:"
+                            "text": "This website is a presentation page. During ordinary browsing I do not collect personal data about you, and specifically:"
                         },
                         {
                             "kind": "ul",
                             "items": [
-                                "We use no analytics or audience measurement tools.",
-                                "We use no tracking technologies, advertising pixels or third-party identifiers.",
-                                "We build no profiles and take no automated decisions affecting you (art. 13.2.f and art. 22 GDPR).",
-                                "We show no advertising and do no behavioural advertising.",
-                                "We load no social media widgets, feeds or SDKs: links to external platforms are plain anchors, and they do not contact those platforms until you click them.",
-                                "We do not sell, rent or disclose data for commercial purposes.",
-                                "There is no form that sends data to a server of ours: this website is a static export and has no application server to send it to."
+                                "I use no analytics or audience measurement tools.",
+                                "I use no tracking technologies, advertising pixels or third-party identifiers.",
+                                "I build no profiles and take no automated decisions affecting you (art. 13.2.f and art. 22 GDPR).",
+                                "I show no advertising and do no behavioural advertising.",
+                                "I load no social media widgets, feeds or SDKs: links to external platforms are plain anchors, and they do not contact those platforms until you click them.",
+                                "I do not sell, rent or disclose data for commercial purposes.",
+                                "There is no form that sends data to a server of mine: this website is a static export and has no application server to send it to."
                             ]
                         }
                     ]
@@ -141,11 +145,11 @@
                             "items": [
                                 {
                                     "term": "Remembering the theme you choose",
-                                    "description": "Legal basis: the legitimate interest in giving you the interface you asked for yourself when you pressed the theme switch (art. 6.1.f GDPR). This storage is exempt from consent under article 22.2 LSSI-CE, see the «What we store on your device» section."
+                                    "description": "Legal basis: the legitimate interest in giving you the interface you asked for yourself when you pressed the theme switch (art. 6.1.f GDPR). This storage is exempt from consent under article 22.2 LSSI-CE, see the «What is stored on your device» section."
                                 },
                                 {
-                                    "term": "Replying to your message if you write to us",
-                                    "description": "Only if you decide to send us an email. Legal basis: either your consent for a general enquiry (art. 6.1.a GDPR), or steps taken at your request prior to entering into a contract when you write about a collaboration or a commission (art. 6.1.b GDPR), depending on why you write. We do not claim a single basis for every case, because not every message is the same."
+                                    "term": "Replying to your message if you write to me",
+                                    "description": "Only if you decide to send me an email. Legal basis: either your consent for a general enquiry (art. 6.1.a GDPR), or steps taken at your request prior to entering into a contract when you write about a collaboration or a commission (art. 6.1.b GDPR), depending on why you write. I do not claim a single basis for every case, because not every message is the same."
                                 }
                             ]
                         }
@@ -163,18 +167,18 @@
                 },
                 {
                     "id": "almacenamiento",
-                    "heading": "What we store on your device (technical storage)",
+                    "heading": "What is stored on your device (technical storage)",
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "This is the complete and only list of everything this website writes on your device, and not all of it is of the same kind: there is a preference you choose yourself, the theme, and a technical state of the browsing session itself, where you were reading, which nobody chooses. They are stored using your own browser's localStorage and sessionStorage, and the second one is cleared on its own when you close the tab. There are no HTTP cookies, no analytics and no third-party scripts."
+                            "text": "This is the complete and only list of everything this website writes on your device, and not all of it is of the same kind: there is a preference you choose yourself, the theme; a technical state of the browsing session itself, where you were reading, which nobody chooses; and the contact form draft, which only exists if you type in it. They are stored using your own browser's localStorage and sessionStorage, and what uses the second one, the reading position and the draft, is cleared on its own when you close the tab. There are no HTTP cookies, no analytics and no third-party scripts."
                         },
                         {
                             "kind": "storage"
                         },
                         {
                             "kind": "p",
-                            "text": "Each entry serves only the purpose its own row declares: remembering the theme you chose and taking you back to where you were reading. They are not used for analytics, advertising, tracking, identification, profiling or to relate your visits to any other purpose."
+                            "text": "Each entry serves only the purpose its own row declares: remembering the theme you chose, taking you back to where you were reading and not losing what you were writing. They are not used for analytics, advertising, tracking, identification, profiling or to relate your visits to any other purpose."
                         },
                         {
                             "kind": "note",
@@ -188,7 +192,7 @@
                 },
                 {
                     "id": "contacto",
-                    "heading": "If you email us",
+                    "heading": "If you email me",
                     "blocks": [
                         {
                             "kind": "p",
@@ -196,7 +200,7 @@
                         },
                         {
                             "kind": "p",
-                            "text": "If you do decide to send it, that email reaches our inbox like any other, and from then on we do process the data you included. Depending on what you write, that may cover:"
+                            "text": "If you do decide to send it, that email reaches my inbox like any other, and from then on I do process the data you included. Depending on what you write, that may cover:"
                         },
                         {
                             "kind": "ul",
@@ -210,11 +214,11 @@
                         },
                         {
                             "kind": "p",
-                            "text": "We use them only to read your message, reply to you and keep the communications related to that enquiry, including handling it as a commercial or pre-contractual request when that is why you are writing. We do not use them to send you unsolicited commercial communications and we do not add them to any mailing list."
+                            "text": "I use them only to read your message, reply to you and keep the communications related to that enquiry, including handling it as a commercial or pre-contractual request when that is why you are writing. I do not use them to send you unsolicited commercial communications and I do not add them to any mailing list."
                         },
                         {
                             "kind": "p",
-                            "text": "Providing this data is entirely voluntary (art. 13.2.e GDPR): you decide what you write and whether you send the email. If you do not write to us, the only consequence is that we cannot reply."
+                            "text": "Providing this data is entirely voluntary (art. 13.2.e GDPR): you decide what you write and whether you send the email. If you do not write to me, the only consequence is that I cannot reply."
                         }
                     ]
                 },
@@ -224,7 +228,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "The site is a static export (with no application server of our own) hosted on Vercel. When serving each request, Vercel processes its technical data (for example the IP address, the browser and the referring page, in its request logs) under its own privacy policy."
+                            "text": "The site is a static export (with no application server of its own) hosted on Vercel. When serving each request, Vercel processes its technical data (for example the IP address, the browser and the referring page, in its request logs) under its own privacy policy."
                         },
                         {
                             "kind": "ul",
@@ -236,7 +240,7 @@
                         },
                         {
                             "kind": "p",
-                            "text": "There is no other recipient. We do not disclose your data to third parties for commercial purposes and we do not sell it."
+                            "text": "There is no other recipient. I do not disclose your data to third parties for commercial purposes and I do not sell it."
                         }
                     ]
                 },
@@ -263,14 +267,14 @@
                 },
                 {
                     "id": "conservacion",
-                    "heading": "How long we keep your data (art. 13.2.a GDPR)",
+                    "heading": "How long I keep your data (art. 13.2.a GDPR)",
                     "blocks": [
                         {
                             "kind": "dl",
                             "items": [
                                 {
                                     "term": "Chosen theme",
-                                    "description": "It stays on your own device, not on a server of ours, and it does not expire on its own: it remains until you clear this site's data in your browser."
+                                    "description": "It stays on your own device, not on a server of mine, and it does not expire on its own: it remains until you clear this site's data in your browser."
                                 },
                                 {
                                     "term": "Your email and its content",
@@ -291,10 +295,10 @@
                         {
                             "kind": "ul",
                             "items": [
-                                "Access: to know what data we process about you.",
+                                "Access: to know what data I process about you.",
                                 "Rectification: to correct inaccurate data.",
-                                "Erasure: to ask us to delete your data.",
-                                "Restriction: to ask us to restrict its processing.",
+                                "Erasure: to ask me to delete your data.",
+                                "Restriction: to ask me to restrict its processing.",
                                 "Objection: to object to a specific processing operation.",
                                 "Portability: to receive your data in a structured, commonly used format."
                             ]
@@ -325,7 +329,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "We will update this policy when the way we process your data changes, and in particular if any technology that does not exist on the site today is ever added. The date and version of the last substantive revision appear at the top of this document."
+                            "text": "I will update this policy when the way I process your data changes, and in particular if any technology that does not exist on the site today is ever added. The date and version of the last substantive revision appear at the top of this document."
                         }
                     ]
                 }
@@ -383,7 +387,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Not applicable. The activity of this site (presenting a team and its work) is not subject to any prior administrative authorisation regime."
+                            "text": "Not applicable. The activity of this site (presenting a personal project) is not subject to any prior administrative authorisation regime."
                         }
                     ]
                 },
@@ -452,11 +456,11 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "The site links to third-party platforms such as GitHub and Discord, over which we have no control. They are plain links: they load no scripts, widgets or content from those platforms inside this website, and they do not contact them until you choose to click."
+                            "text": "The site links to third-party platforms such as GitHub and Discord, over which I have no control. They are plain links: they load no scripts, widgets or content from those platforms inside this website, and they do not contact them until you choose to click."
                         },
                         {
                             "kind": "p",
-                            "text": "Once you leave this site, the terms and privacy policy of the platform you reach apply, not ours. We are not responsible for their content or their practices; we recommend you review them."
+                            "text": "Once you leave this site, the terms and privacy policy of the platform you reach apply, not mine. I am not responsible for their content or their practices; I recommend you review them."
                         }
                     ]
                 },
@@ -466,7 +470,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "We make reasonable efforts to keep the site available, but we do not guarantee continuous, uninterrupted or error-free access. We may suspend access temporarily for maintenance or for reasons beyond our control."
+                            "text": "I make reasonable efforts to keep the site available, but I do not guarantee continuous, uninterrupted or error-free access. I may suspend access temporarily for maintenance or for reasons beyond my control."
                         }
                     ]
                 },
@@ -476,7 +480,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "We aim to keep the published information correct and up to date, without this amounting to an absolute guarantee of accuracy. To the extent permitted by law, we are not liable for damages arising from use of the site, except in those cases where the law does not allow such exclusion."
+                            "text": "I aim to keep the published information correct and up to date, without this amounting to an absolute guarantee of accuracy. To the extent permitted by law, I am not liable for damages arising from use of the site, except in those cases where the law does not allow such exclusion."
                         }
                     ]
                 },
@@ -486,7 +490,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "We may amend this legal notice at any time, for example if the site's activity changes. The version and date of the last substantive revision appear at the top of this document."
+                            "text": "I may amend this legal notice at any time, for example if the site's activity changes. The version and date of the last substantive revision appear at the top of this document."
                         }
                     ]
                 },
@@ -496,7 +500,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "This legal notice is governed by Spanish law, in particular by the LSSI-CE. Where the other party is a consumer, the courts that the law reserves for their protection shall have jurisdiction; we impose no court other than that one, because article 90 of the consolidated text of the General Law for the Defence of Consumers and Users declares unfair and void any clause submitting the consumer to a jurisdiction other than that of their own domicile."
+                            "text": "This legal notice is governed by Spanish law, in particular by the LSSI-CE. Where the other party is a consumer, the courts that the law reserves for their protection shall have jurisdiction; I impose no court other than that one, because article 90 of the consolidated text of the General Law for the Defence of Consumers and Users declares unfair and void any clause submitting the consumer to a jurisdiction other than that of their own domicile."
                         }
                     ]
                 },
@@ -506,7 +510,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "The processing of personal data, what this site stores on your device and what happens if you email us are explained in the Privacy policy, linked in the footer of every page."
+                            "text": "The processing of personal data, what this site stores on your device and what happens if you email me are explained in the Privacy policy, linked in the footer of every page."
                         }
                     ]
                 }

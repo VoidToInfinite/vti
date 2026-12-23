@@ -175,9 +175,15 @@ export const LEGAL_VERSIONS: Record<"privacy" | "legalNotice", LegalVersion> = {
      privacy 4.0.1 (2026-12-23, decisión del dueño): se retira la nota que
      daba por pendientes el NIF y el domicilio y declaraba la página no
      publicable. Quedó de antes del 2026-08-13 y contradecía el «No procede»
-     de la ficha. PARCHE: no cambia quién trata los datos ni cómo. */
-  privacy: { version: "4.0.1", updated: "2026-12-23" },
-  legalNotice: { version: "3.0.0", updated: "2026-08-13" },
+     de la ficha. PARCHE: no cambia quién trata los datos ni cómo.
+
+     privacy 4.1.0 (2026-12-23): entra el borrador del formulario de contacto
+     en `sessionStorage`, con su fila. MENOR, como la 3.1.0: una entrada técnica
+     que se borra al cerrar la pestaña. De paso, los dos textos pasan de
+     «nosotros» a primera persona, como la portada, y el aviso legal deja de
+     presentar un equipo (3.0.1, PARCHE). */
+  privacy: { version: "4.1.0", updated: "2026-12-23" },
+  legalNotice: { version: "3.0.1", updated: "2026-12-23" },
 };
 
 /**

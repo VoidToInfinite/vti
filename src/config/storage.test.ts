@@ -14,9 +14,13 @@ describe("STORAGE_REGISTRY", () => {
    * devolvía al lector una sección atrás); su porqué está en el docblock de
    * `src/hooks/useReloadLanding.ts`.
    */
-  it("declara exactamente vti-theme y vti-reading-position", () => {
+  it("declara exactamente el tema, la posición de lectura y el borrador", () => {
     const ids = STORAGE_REGISTRY.map((entry) => entry.id).sort();
-    expect(ids).toEqual(["vti-reading-position", "vti-theme"]);
+    expect(ids).toEqual([
+      "vti-contact-draft",
+      "vti-reading-position",
+      "vti-theme",
+    ]);
   });
 
   /*
