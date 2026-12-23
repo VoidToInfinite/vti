@@ -31,7 +31,7 @@ const ScLevel = styled.article`
   padding: calc(${space[9]} + 40 * var(--s)) var(--m) calc(690 * var(--u));
   background: ${materia.sky};
   ${hyphenated}
-  line-height: 1.6;
+  line-height: ${type.scale.body.lineHeight};
   ${reading(18)}
   ${driftBlock}
 

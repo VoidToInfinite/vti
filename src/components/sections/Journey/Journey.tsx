@@ -28,7 +28,7 @@ const ScJourney = styled.section`
   background-repeat: repeat-x;
   ${hyphenated}
   image-rendering: pixelated;
-  line-height: 1.6;
+  line-height: ${type.scale.body.lineHeight};
   ${reading(18)}
   ${skinImage("suelo")}
 

@@ -39,7 +39,7 @@ const ScImagine = styled.article`
   padding: ${space[9]} var(--m) calc(890 * var(--u));
   background: ${materia.plateA} ${grain};
   font-weight: 500;
-  line-height: 1.6;
+  line-height: ${type.scale.body.lineHeight};
   ${reading(20)}
   ${driftBlock}
 

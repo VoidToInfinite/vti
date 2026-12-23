@@ -949,12 +949,14 @@ const FAMILIES = [
         // y `duration-literal`: aqui el nombre de la propiedad es lo unico que
         // distingue un `0.2em` de tamano de un `0.2em` de
         // `text-underline-offset` o de `letter-spacing`, que son legitimos y
-        // abundantes. Limite conocido de esa decision: la shorthand `font:`
-        // no dispara -- no existe hoy en el repo, y aceptarla exigiria separar
-        // el tamano del resto de la shorthand linea a linea.
+        // abundantes. La shorthand `font:` de una linea entra desde la #26;
+        // repartida en varias lineas sigue siendo invisible.
         appliesTo: (file) => !file.startsWith(TOKENS_DIR),
         test(line) {
-            if (!/font-size/i.test(line)) return null;
+            // En la shorthand `font:` cuenta el tamano, no el interlineado que
+            // va tras la barra (ese es de `line-metrics-literal`).
+            if (/^\s*font:/i.test(line)) line = line.split(" / ")[0];
+            else if (!/font-size/i.test(line)) return null;
             if (/clamp\(|var\(|calc\(|inherit/i.test(line)) return null;
             const re = /(\d+(?:\.\d+)?)(rem|px|em)\b/gi;
             let m;
@@ -964,6 +966,20 @@ const FAMILIES = [
                 if (!esUnEm) return m[0];
             }
             return null;
+        },
+    },
+    {
+        id: "line-metrics-literal",
+        label: "line-height o letter-spacing literal fuera de src/theme/tokens/",
+        // Critica externa #26: el detector vigilaba el tamano de letra pero no
+        // su interlineado ni su tracking. El `0` se exime: es no decidir.
+        appliesTo: (file) => !file.startsWith(TOKENS_DIR),
+        test(line) {
+            const m =
+                /^\s*(?:line-height|letter-spacing):\s*(-?\d*\.?\d+)(?:em|rem|px)?;/i.exec(
+                    line,
+                );
+            return m && parseFloat(m[1]) !== 0 ? m[0].trim() : null;
         },
     },
     {
@@ -1467,6 +1483,70 @@ const ALLOWLIST = [
         reason: "Espaciado en em: es proporcional al cuerpo del texto que lo contiene, que crece con el lienzo; un peldano fijo de la escala se quedaria corto en escritorio. En Imagine, el -1px solapa dos bandas para que el redondeo no abra una rendija.",
     },
     {
+        family: "line-metrics-literal",
+        file: "src/components/layout/Brand/BrandName.tsx",
+        anchors: [{ snippet: "letter-spacing: 0.01em;" }],
+        reason: "Tracking del logotipo escrito, propio de la marca.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/scenes/materia/Paper.tsx",
+        anchors: [{ snippet: "letter-spacing: -0.02em;" }],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Contact/Contact.tsx",
+        anchors: [{ snippet: "letter-spacing: -0.035em;" }],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Features/Learn.tsx",
+        anchors: [
+            { snippet: "letter-spacing: -0.035em;" },
+            { snippet: "line-height: 1.25;" },
+            { snippet: "line-height: 1.5;" },
+        ],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Hero/Hero.tsx",
+        anchors: [{ snippet: "letter-spacing: -0.03em;" }],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Journey/Journey.tsx",
+        anchors: [{ snippet: "line-height: 1.4;" }],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Story/Story.tsx",
+        anchors: [{ snippet: "line-height: 1.45;" }],
+        reason: "Metrica de una letra de materia o de un bloque de lectura propio (papel, serigrafia, pixel): se ajusta a ojo con su cuerpo y su ancho, y ningun rol de type.scale la tiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/theme/GlobalStyles.tsx",
+        anchors: [
+            { snippet: "line-height: 1.15;" },
+            { snippet: "line-height: 1.4em;" },
+        ],
+        reason: "Reset global del documento: valor de partida que cada rol de type.scale pisa con el suyo.",
+    },
+    {
+        family: "font-size-literal",
+        file: "src/components/sections/Contact/Contact.tsx",
+        anchors: [
+            { snippet: "font: 400 1.07em / 1.15 ${type.fontPrint};" },
+            { snippet: "font: 400 1.55em / 0.8 ${type.fontPixel};" },
+        ],
+        reason: "Las tres letras del titular se igualan a ojo entre si: cada una es relativa al cuerpo del titular que la contiene.",
+    },
+    {
         family: "font-size-literal",
         file: "src/components/sections/Contact/Contact.tsx",
         anchors: [{ snippet: "font-size: 0.875em;" }],
@@ -1674,11 +1754,13 @@ const FAMILY_GUIDANCE = {
     "delay-const":
         "este RETARDO llega al CSS sin pasar por el sistema. Desde la critica externa #16 hay escala para el: motion.staggerMs, tres peldanos (tight 60, base 80, loose 110) derivados del censo de lo que este repo ya escribia -- no de motion.durationMs, que es la escala de cuanto tarda algo, no de cuando empieza. Dos formas caen aqui. (1) Una TABLA MULTILINEA de tiempos con los numeros sueltos en sus renglones: escribe la cascada como suma de peldanos (`PASO.base + 2 * PASO.tight`), que ademas deja a la vista que pieza va pegada a la anterior y cual se despega. (2) Un campo o constante llamado `delay` con un numero literal: si es un paso de escalonado, lee el peldano; si es un DESFASE DE FASE de un bucle ambiental -- numeros deliberadamente irregulares para que dos piezas vecinas no laten a la vez, como las estrellas del pie o los destellos de Sol --, no tiene peldano posible y no debe tenerlo: deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST. El cero no dispara: es la ausencia de retardo, no un tiempo elegido.",
     "radius-literal":
-        "un border-radius literal nuevo usa un token de src/theme/tokens/radius.ts en vez de un numero escrito a mano (siete peldanos: xs 2px, sm 4px, md 8px, lg 0.75rem, xl 1rem, 2xl 1.5rem, full 9999px). Los PORCENTAJES entran en esta familia desde la critica externa #18: un `border-radius: 50%` es la otra forma de escribir un circulo, y en este repo un circulo se pide con radius.full -- lo hacen Sol, Wormhole, Contact, Journey, Story y el Navbar. Si el porcentaje NO es un circulo sino una forma organica de ocho valores (`a b c d / e f g h`), ningun peldano puede expresarla: es arte, deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST. El cero no dispara: es la ausencia de radio, no un radio elegido.",
+        "un border-radius literal nuevo usa un token de src/theme/tokens/radius.ts en vez de un numero escrito a mano (seis peldanos: xs 2px, sm 4px, md 8px, lg 0.75rem, xl 1rem, full 9999px). Los PORCENTAJES entran en esta familia desde la critica externa #18: un `border-radius: 50%` es la otra forma de escribir un circulo, y en este repo un circulo se pide con radius.full -- lo hacen Sol, Wormhole, Contact, Journey, Story y el Navbar. Si el porcentaje NO es un circulo sino una forma organica de ocho valores (`a b c d / e f g h`), ningun peldano puede expresarla: es arte, deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST. El cero no dispara: es la ausencia de radio, no un radio elegido.",
     "spacing-literal":
         "este espaciado (padding, margin o gap) se escribe como literal rem/px/em fuera de src/theme/tokens/, el unico sitio donde una medida de separacion nace en este repo (regla 17 de RULES.md, la misma que color-literal y radius-literal: las familias de movimiento son la 48). Lee el peldano de `theme.data.space` -- diez pasos: 0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4 y 6 rem --, y comprueba antes si tu valor YA es uno de ellos: un literal que hoy vale lo mismo que el token deja de valerlo el dia que la escala se retoque, y el CSS renderizado no distingue los dos casos (task/lessons.md, 2026-08-12). Dentro de un `clamp()` la familia mira los DOS extremos, a proposito y al reves que font-size-literal: un tramo fluido de espaciado sigue teniendo suelo y techo fijos, y el patron que mas se repite en este repo es justamente el techo leyendo el token y el suelo escrito a mano. Si la medida NO puede salir de la escala -- relativa al texto que la contiene (`em`), contrapartida exacta de una caja de 1px como en VisuallyHidden, o un lienzo sin tema como la imagen Open Graph --, deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST. El cero no dispara: no separar no es una separacion elegida.",
     "font-size-literal":
         "este tamano de fuente se escribe como literal (rem/px/em) fuera de src/theme/tokens/, el unico sitio donde un tamano nace en este repo (regla 48). Si coincide con un peldano de type.scale (deckClosing, display, h1, h2, h3, wordmark, h5, deckBody, body, bodySm, caption, overline), lee `theme.data.type.scale.<peldano>.size` -- un literal que hoy vale lo mismo deja de valerlo el dia que el token se retoque, y el CSS renderizado no distingue los dos casos (task/lessons.md, 2026-08-12). Si NO coincide con ninguno, la pregunta es de diseno antes que de codigo: o la pieza baja al peldano vecino, o el tamano merece un peldano propio con su nombre semantico y su docblock (precedente: `wordmark`, el rotulo de marca, critica #15). Un tramo fluido va en `clamp()`, que esta familia exime; `1em` tambien, porque es heredar, no elegir.",
+    "line-metrics-literal":
+        "este interlineado o tracking se escribe a mano fuera de src/theme/tokens/. Si el texto usa un rol de type.scale, lee su lineHeight o su letterSpacing. Si es una letra de materia (papel, serigrafia, pixel) con metrica propia, anade la excepcion a ALLOWLIST con el porque.",
     "z-index-literal":
         "esta capa se escribe como entero literal fuera de src/theme/tokens/zIndex.ts, donde viven los siete roles del sistema (base 0, raised 10, stickyNav 100, dropdown 200, overlay 900, modal 1000, toast 1100). Si la pieza compite con una capa FLOTANTE del documento -- por encima del navbar, de un desplegable, de un modal -- lee el peldano que nombra ese rol: escribir un numero al lado de esa escala es apostar a ciegas contra ella. Si es solo el orden de dos o tres hermanos DENTRO de una misma pila (contenido por delante de su fondo decorativo, valores 1-3), es el patron ya sancionado 16 veces en el repo: deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST -- pero comprueba antes que el ancestro tenga su propio contexto de apilamiento, porque si no, ese 1 local compite de verdad con toda la pagina. El cero NO se exime aqui, al reves que en radius/duration: `z-index: 0` es zIndex.base, un peldano real.",
     "color-literal":

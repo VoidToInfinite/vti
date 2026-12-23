@@ -438,3 +438,26 @@ describe("registro de familias en RULES.md (regla 48)", () => {
         ).toEqual(FUNDACIONALES);
     });
 });
+
+describe("metrica del texto (critica externa #26)", () => {
+    const familia = (id) => FAMILIES.find((f) => f.id === id);
+
+    it("caza interlineado y tracking literales, y exime el cero y los tokens", () => {
+        const { test } = familia("line-metrics-literal");
+        expect(test("  line-height: 1.6;")).toBe("line-height: 1.6;");
+        expect(test("  letter-spacing: -0.02em;")).toBeTruthy();
+        expect(test("  letter-spacing: 0;")).toBeNull();
+        expect(
+            test("  line-height: ${type.scale.body.lineHeight};"),
+        ).toBeNull();
+    });
+
+    it("lee el tamano de la shorthand font, sin confundirlo con el interlineado", () => {
+        const { test } = familia("font-size-literal");
+        expect(test("  font: 400 1.55em / 0.8 ${type.fontPixel};")).toBe(
+            "1.55em",
+        );
+        expect(test("  font: 800 calc(196 * var(--s)) / 1 ${x};")).toBeNull();
+        expect(test("  font: 400 1em / 2rem ${x};")).toBeNull();
+    });
+});

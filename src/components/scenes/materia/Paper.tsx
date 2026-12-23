@@ -15,7 +15,7 @@ export const ScPaper = styled.div`
   background-repeat: repeat-y;
   color: ${materia.body};
   ${reading(18)}
-  line-height: 1.6;
+  line-height: ${type.scale.body.lineHeight};
   ${hyphenated}
   ${skinImage("papel")}
   ${driftBlock}
