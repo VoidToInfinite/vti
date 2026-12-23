@@ -565,8 +565,14 @@ export const DECLARED_UNION_TWIN_GROUPS = 1;
  * brotli (hogar 272.815 -> 259.430 B) y la duplicación de módulos entre chunks
  * pasa de 3 módulos (3.263 B) a ninguno. Nada de esto sale de código del sitio:
  * el árbol de `src/` y `app/` no cambia en esta entrega.
+ *
+ * ENMIENDA 2026-12-23 (seguridad, next 16.3.6 -> 16.5.3 e i18next 25 -> 26):
+ * la portada sube de 218.478 a 222.372 B en win32 y de 218.556 a 222.400 B en
+ * linux. El chunk de i18next crece 2.387 B; el resto es el runtime de Next.
+ * Sumada la entrega de SEO del mismo día, que añade dos chunks por los enlaces
+ * de Historia y /que-es, queda en 223.693 B (win32) y 223.770 B (linux).
  */
-export const BASELINE_CHUNKS = 21;
+export const BASELINE_CHUNKS = 20;
 
 /**
  * Páginas HTML que el build emite y que el censo declara. La segunda atadura de
@@ -603,8 +609,8 @@ export const BASELINE_PAGES = 11;
  * también en el diff de este fichero.
  */
 export const BASELINE_DIGESTS = Object.freeze({
-    win32: "56433062c575043f",
-    linux: "8bead8bc0f246d28",
+    win32: "3186ae3c38a1767b",
+    linux: "6739e34c5a4f64ff",
 });
 
 /** La página cuyo total es el que cita el presupuesto de la crítica externa. */
