@@ -130,7 +130,7 @@ const ScCopyErrorText = styled.p`
   color: ${({ theme }) => theme.data.semantic.error};
 `;
 function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value.trim());
 }
 function hasEmailFormatError(value: string): boolean {
   return value.trim() !== "" && !isValidEmail(value);
@@ -320,6 +320,7 @@ export function ContactForm(): ReactElement {
             onChange={(event) => {
               setMessage(event.target.value);
               if (messageError) setMessageError(false);
+              if (outcome === "tooLong") setOutcome("idle");
             }}
             onBlur={() => {
               if (messageFailedOnceRef.current) {
@@ -359,8 +360,11 @@ export function ContactForm(): ReactElement {
           )}
         </ScLiveRegion>
       </div>
+      {/* Sin esto, el error que reaparece al salir del campo empuja el botón
+          entre pulsar y soltar, y el clic se pierde. */}
       <ScSubmitButton
         type="submit"
+        onMouseDown={(event) => event.preventDefault()}
         size="lg"
         aria-label={t("Home.contact.form.submitAria")}
       >

@@ -1466,6 +1466,21 @@ describe("Contact: critica #13 -- el campo ya reprobado revalida al salir", () =
     );
   });
 
+  it("pulsar el botón con el ratón no saca el foco del campo: el error no lo mueve y el clic llega", () => {
+    envioInvalidoDeCorreo();
+    const boton = screen.getByRole("button", {
+      name: esHome.Home.contact.form.submitAria,
+    });
+    expect(fireEvent.mouseDown(boton)).toBe(false);
+  });
+
+  it("un dominio con dos puntos seguidos no es un correo", () => {
+    const input = envioInvalidoDeCorreo();
+    fireEvent.change(input, { target: { value: "a@b..com" } });
+    fireEvent.blur(input);
+    expect(input).toHaveAttribute("aria-invalid", "true");
+  });
+
   it("salir del campo ya corregido lo deja limpio", () => {
     const input = envioInvalidoDeCorreo();
     fireEvent.change(input, { target: { value: "visitante@test.com" } });
@@ -2099,6 +2114,11 @@ describe("ola P: el mensaje que no cabe en el mailto no rompe el correo, abre el
         // Y NO se afirma lo contrario: la frase del envio entregado no aparece.
         expect(panel?.textContent).not.toContain(
           esHome.Home.contact.form.fallbackLead,
+        );
+        // Al editar el mensaje, el aviso del intento anterior deja de ser cierto.
+        escribirMensaje("hola");
+        expect(container.textContent).not.toContain(
+          esHome.Home.contact.form.fallbackLeadTooLong,
         );
       } finally {
         restore();
