@@ -108,7 +108,7 @@ export function tornSheet(
   name: string,
   slice: string,
   narrow: string,
-  wide: string,
+  desktop: string,
 ): RuleSet {
   return css`
     border: 1px solid transparent;
@@ -117,7 +117,7 @@ export function tornSheet(
     border-image-width: ${narrow};
 
     ${wide} {
-      border-image-width: ${wide};
+      border-image-width: ${desktop};
     }
   `;
 }

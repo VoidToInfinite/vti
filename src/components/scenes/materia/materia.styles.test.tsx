@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import { describe, expect, it } from "vitest";
 import { renderWithProviders } from "@/test/test-utils";
-import { drifts, leaves, skinImage } from "./materia.styles";
+import { drifts, leaves, skinImage, tornSheet } from "./materia.styles";
 
 const ScDrift = styled.i`
   ${drifts}
@@ -11,6 +11,10 @@ const ScLeave = styled.i`
 `;
 const ScSkin = styled.i`
   ${skinImage("papel")}
+`;
+
+const ScTorn = styled.i`
+  ${tornSheet("hoja", "9", "11px", "22px")}
 `;
 
 /** Condiciones (`@media`, `@supports`) que rodean cada `animation` inyectada. */
@@ -57,5 +61,17 @@ describe("skinImage", () => {
     expect(css).toMatch(
       /:root\[data-theme="dark"\][^{]*\{[^}]*\/e\/oscuro\/papel\.webp/,
     );
+  });
+});
+
+describe("tornSheet", () => {
+  it("da al rasgado su grosor de escritorio dentro del corte ancho", () => {
+    renderWithProviders(<ScTorn />);
+    const wideRules = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter((rule) => rule.cssText.startsWith("@media (min-width: 64em)"))
+      .map((rule) => rule.cssText)
+      .join("\n");
+    expect(wideRules).toMatch(/border-image-width: 22px/);
   });
 });

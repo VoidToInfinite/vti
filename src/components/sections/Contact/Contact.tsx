@@ -44,7 +44,8 @@ const ScColumns = styled.div`
   }
 `;
 
-/* «Construyamos» mide 6,9 em: mismo tope y misma salida que «Imagina». */
+/* «Construyamos» mide 6,9 em: mismo tope y misma salida que «Imagina». En
+   escritorio sobresale de su columna hacia el hueco del infinito, sin partirse. */
 const ScTitle = styled.h2`
   margin: 0;
   color: ${materia.ink};
@@ -56,6 +57,10 @@ const ScTitle = styled.h2`
     1 ${type.fontPaper};
   letter-spacing: -0.035em;
   ${hyphenated}
+
+  ${wide} {
+    overflow-wrap: normal;
+  }
 `;
 
 const ScTitleLead = styled.span`
