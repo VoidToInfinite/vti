@@ -566,7 +566,7 @@ export const DECLARED_UNION_TWIN_GROUPS = 1;
  * pasa de 3 módulos (3.263 B) a ninguno. Nada de esto sale de código del sitio:
  * el árbol de `src/` y `app/` no cambia en esta entrega.
  */
-export const BASELINE_CHUNKS = 18;
+export const BASELINE_CHUNKS = 20;
 
 /**
  * Páginas HTML que el build emite y que el censo declara. La segunda atadura de
@@ -577,8 +577,10 @@ export const BASELINE_CHUNKS = 18;
  * es `en/404.html`, la 404 inglesa horneada que emite `app/en/404/page.tsx` y
  * que el hosting sirve con estado 404 bajo `/en/*` (hoy `vercel.json`). Resellado con
  * `--update-baseline` sobre un `pnpm build` fresco del árbol principal.
+ *
+ * ENMIENDA 2026-12-23: 9 -> 11. Nacen `que-es.html` y `en/what-is.html`.
  */
-export const BASELINE_PAGES = 9;
+export const BASELINE_PAGES = 11;
 
 /**
  * SELLOS DE LOS CENSOS: resumen SHA-256 (16 hex) del contenido de cada
@@ -601,8 +603,8 @@ export const BASELINE_PAGES = 9;
  * también en el diff de este fichero.
  */
 export const BASELINE_DIGESTS = Object.freeze({
-    win32: "4e590697f94a0617",
-    linux: "b7236295f20ceda2",
+    win32: "90aa5188b2fae181",
+    linux: "2500c0f37187dbd4",
 });
 
 /** La página cuyo total es el que cita el presupuesto de la crítica externa. */

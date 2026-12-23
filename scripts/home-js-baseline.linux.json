@@ -1,13 +1,13 @@
 {
     "medido": "2026-12-23",
-    "origen": "out/ (9 páginas)",
+    "origen": "out/ (11 páginas)",
     "presupuestoBytes": 290000,
     "compresion": {
         "calidad": 4,
         "umbral": 1024,
         "origen": "compression@1.8.1 (serve@14.2.6)"
     },
-    "totalDescargadoBrotli": 217771,
+    "totalDescargadoBrotli": 217883,
     "polyfillNomoduleBrotli": 40495,
     "duplicacionCrudaBytes": 0,
     "modulosDuplicados": 0,
@@ -36,15 +36,15 @@
         {
             "firma": "c4417bbdf228",
             "modulos": 5,
-            "brotli": 20554,
-            "crudo": 59872,
+            "brotli": 20584,
+            "crudo": 60275,
             "pistas": ["default", "getI18nInstance", "initI18n"]
         },
         {
             "firma": "470e98acb6dc",
             "modulos": 1,
-            "brotli": 19309,
-            "crudo": 67987,
+            "brotli": 19305,
+            "crudo": 67962,
             "pistas": [
                 "SkipLink",
                 "IconButton",
@@ -55,10 +55,10 @@
             ]
         },
         {
-            "firma": "cc494a3d0860",
-            "modulos": 6,
-            "brotli": 15324,
-            "crudo": 36826,
+            "firma": "1d6f88e75a5d",
+            "modulos": 4,
+            "brotli": 14907,
+            "crudo": 35879,
             "pistas": [
                 "initReactI18next",
                 "useTranslation",
@@ -69,38 +69,38 @@
             ]
         },
         {
-            "firma": "39e8d77da003",
-            "modulos": 3,
-            "brotli": 12732,
-            "crudo": 47535,
-            "pistas": ["Layers", "Hero", "Paper", "Story", "Journey", "Imagine"]
+            "firma": "e536dcbec62e",
+            "modulos": 2,
+            "brotli": 12072,
+            "crudo": 44692,
+            "pistas": ["Hero", "Paper", "Story", "Journey", "Imagine", "Learn"]
         },
         {
-            "firma": "367fade4eee4",
-            "modulos": 17,
-            "brotli": 11268,
-            "crudo": 29760,
-            "pistas": [
-                "NotFoundContent",
-                "Button",
-                "Typography",
-                "VisuallyHidden",
-                "NotFoundLocaleShell",
-                "resolveNotFoundLocale"
-            ]
-        },
-        {
-            "firma": "97647bd0ef68",
-            "modulos": 12,
-            "brotli": 9358,
-            "crudo": 23610,
+            "firma": "03596705eb39",
+            "modulos": 16,
+            "brotli": 10686,
+            "crudo": 26954,
             "pistas": [
                 "Button",
                 "Typography",
                 "VisuallyHidden",
                 "focusNavAnchorTarget",
                 "forcedColorsButtonShape",
-                "NAV_GROUPS"
+                "EMAIL_ADDRESS"
+            ]
+        },
+        {
+            "firma": "a30c16ecb460",
+            "modulos": 13,
+            "brotli": 9290,
+            "crudo": 23437,
+            "pistas": [
+                "Button",
+                "Typography",
+                "VisuallyHidden",
+                "focusNavAnchorTarget",
+                "forcedColorsButtonShape",
+                "EMAIL_ADDRESS"
             ]
         },
         {
@@ -111,10 +111,31 @@
             "pistas": []
         },
         {
-            "firma": "e1142ba41b46",
+            "firma": "sin-modulos",
+            "modulos": 0,
+            "brotli": 4394,
+            "crudo": 10946,
+            "pistas": ["default"]
+        },
+        {
+            "firma": "40c67e7c76ce",
             "modulos": 5,
-            "brotli": 4761,
-            "crudo": 12250,
+            "brotli": 4151,
+            "crudo": 12617,
+            "pistas": [
+                "Layers",
+                "About",
+                "Tear",
+                "place",
+                "driftBlock",
+                "drifts"
+            ]
+        },
+        {
+            "firma": "e4bae23e3a07",
+            "modulos": 4,
+            "brotli": 4014,
+            "crudo": 10402,
             "pistas": [
                 "isMountedBranchEffective",
                 "scheduleBranchSettledCorrection",
@@ -125,11 +146,18 @@
             ]
         },
         {
-            "firma": "sin-modulos",
-            "modulos": 0,
-            "brotli": 4394,
-            "crudo": 10946,
-            "pistas": ["default"]
+            "firma": "3364d28efed3",
+            "modulos": 8,
+            "brotli": 3902,
+            "crudo": 9779,
+            "pistas": [
+                "NotFoundContent",
+                "NotFoundLocaleShell",
+                "resolveNotFoundLocale",
+                "driftBlock",
+                "drifts",
+                "grain"
+            ]
         },
         {
             "firma": "d7b367f8ff72",
@@ -148,8 +176,8 @@
         {
             "firma": "32a5da0e6576",
             "modulos": 4,
-            "brotli": 2298,
-            "crudo": 5724,
+            "brotli": 2299,
+            "crudo": 5722,
             "pistas": [
                 "NotFoundContent",
                 "driftBlock",
@@ -160,97 +188,111 @@
             ]
         },
         {
-            "firma": "f4a8e537ba06",
-            "modulos": 3,
-            "brotli": 1498,
-            "crudo": 3635,
+            "firma": "b53fa5718fc2",
+            "modulos": 4,
+            "brotli": 2080,
+            "crudo": 5140,
             "pistas": [
+                "Layers",
+                "Tear",
+                "place",
                 "driftBlock",
                 "drifts",
-                "grain",
-                "hyphenated",
-                "leaves",
-                "pixelBox"
+                "grain"
             ]
         },
         {
             "firma": "89549a39ed92",
             "modulos": 2,
-            "brotli": 570,
-            "crudo": 1052,
+            "brotli": 571,
+            "crudo": 1050,
             "pistas": ["PrivacyDocument", "useDocumentMeta"]
         },
         {
             "firma": "1f7f51d2314f",
             "modulos": 2,
-            "brotli": 568,
-            "crudo": 1060,
+            "brotli": 569,
+            "crudo": 1058,
             "pistas": ["LegalNoticeDocument", "useDocumentMeta"]
         }
     ],
     "paginas": [
         {
             "ruta": "404.html",
-            "chunksDescargados": 11,
-            "descargadoBrotli": 205451,
+            "chunksDescargados": 12,
+            "descargadoBrotli": 206237,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 3, 4, 5, 7, 9, 10, 11, 12, 13]
+            "refs": [0, 1, 3, 4, 5, 8, 9, 10, 12, 13, 14, 15]
         },
         {
             "ruta": "_not-found.html",
-            "chunksDescargados": 11,
-            "descargadoBrotli": 205451,
+            "chunksDescargados": 12,
+            "descargadoBrotli": 206237,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 3, 4, 5, 7, 9, 10, 11, 12, 13]
+            "refs": [0, 1, 3, 4, 5, 8, 9, 10, 12, 13, 14, 15]
         },
         {
             "ruta": "aviso-legal.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 226208,
+            "descargadoBrotli": 226399,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 17]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 9, 10, 12, 14, 15, 19]
         },
         {
             "ruta": "en.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 217771,
+            "descargadoBrotli": 217883,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15]
+            "refs": [0, 1, 3, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17]
         },
         {
             "ruta": "en/404.html",
             "chunksDescargados": 12,
-            "descargadoBrotli": 205839,
+            "descargadoBrotli": 206030,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14]
+            "refs": [0, 1, 3, 4, 5, 7, 9, 10, 12, 14, 15, 16]
         },
         {
             "ruta": "en/legal-notice.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 226208,
+            "descargadoBrotli": 226399,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 17]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 9, 10, 12, 14, 15, 19]
         },
         {
             "ruta": "en/privacy.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 226210,
+            "descargadoBrotli": 226401,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 16]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 9, 10, 12, 14, 15, 18]
+        },
+        {
+            "ruta": "en/what-is.html",
+            "chunksDescargados": 12,
+            "descargadoBrotli": 207882,
+            "polyfillBrotli": 40495,
+            "refs": [0, 1, 3, 4, 5, 7, 9, 10, 11, 12, 14, 15]
         },
         {
             "ruta": "index.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 217771,
+            "descargadoBrotli": 217883,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15]
+            "refs": [0, 1, 3, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17]
         },
         {
             "ruta": "privacidad.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 226210,
+            "descargadoBrotli": 226401,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 16]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 9, 10, 12, 14, 15, 18]
+        },
+        {
+            "ruta": "que-es.html",
+            "chunksDescargados": 12,
+            "descargadoBrotli": 207882,
+            "polyfillBrotli": 40495,
+            "refs": [0, 1, 3, 4, 5, 7, 9, 10, 11, 12, 14, 15]
         }
     ]
 }
