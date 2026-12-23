@@ -21,7 +21,6 @@ describe("scalar tokens", () => {
         7: "3rem",
         8: "4rem",
         9: "6rem",
-        10: "8rem",
       };
       expect(space).toEqual(expectedSpace);
     });
@@ -30,13 +29,12 @@ describe("scalar tokens", () => {
   describe("radius: todos los valores", () => {
     it("contiene la escala completa de bordes redondeados", () => {
       const expectedRadius = {
-        "xs": "2px",
-        "sm": "4px",
-        "md": "8px",
-        "lg": "0.75rem",
-        "xl": "1rem",
-        "2xl": "1.5rem",
-        "full": "9999px",
+        xs: "2px",
+        sm: "4px",
+        md: "8px",
+        lg: "0.75rem",
+        xl: "1rem",
+        full: "9999px",
       };
       expect(radius).toEqual(expectedRadius);
     });
@@ -45,8 +43,6 @@ describe("scalar tokens", () => {
   describe("elevation: todos los valores", () => {
     it("contiene la escala completa de sombras", () => {
       const expectedElevation = {
-        0: "none",
-        1: "0 1px 2px oklch(0 0 0 / 0.06)",
         2: "0 4px 12px oklch(0 0 0 / 0.10)",
         3: "0 12px 32px oklch(0 0 0 / 0.16)",
         4: "0 20px 48px oklch(0 0 0 / 0.20)",
@@ -58,7 +54,6 @@ describe("scalar tokens", () => {
   describe("zIndex: todos los valores", () => {
     it("contiene la escala completa de capas", () => {
       const expectedZIndex = {
-        base: 0,
         raised: 10,
         stickyNav: 100,
         dropdown: 200,
@@ -69,7 +64,6 @@ describe("scalar tokens", () => {
     });
 
     it("mantiene el orden correcto de capas", () => {
-      expect(zIndex.base).toBeLessThan(zIndex.raised);
       expect(zIndex.raised).toBeLessThan(zIndex.stickyNav);
       expect(zIndex.stickyNav).toBeLessThan(zIndex.dropdown);
       expect(zIndex.dropdown).toBeLessThan(zIndex.overlay);

@@ -227,7 +227,7 @@ describe("locales", () => {
   describe("copia del hero", () => {
     it.each(
       locales.flatMap(({ lang, home }) =>
-        (["tagline", "subtitle"] as const).map((key) => ({
+        (["tagline"] as const).map((key) => ({
           lang,
           home,
           key,

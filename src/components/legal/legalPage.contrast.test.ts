@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { contrastRatioOverAlpha } from "@/theme/tokens/contrast";
-import { basicDarkTheme, basicLightTheme } from "@/theme/themes";
+import { semanticDark, semanticLight } from "@/theme/tokens/semantic";
 
 /*
  * Contraste del marcador de dato pendiente (`ScMark`,
@@ -35,8 +35,8 @@ const MARK_ALPHA = 0.3;
 const AA_TEXTO_NORMAL = 4.5;
 
 const temas = [
-  { nombre: "claro", theme: basicLightTheme },
-  { nombre: "oscuro", theme: basicDarkTheme },
+  { nombre: "claro", theme: { semantic: semanticLight } },
+  { nombre: "oscuro", theme: { semantic: semanticDark } },
 ] as const;
 
 /* El marcador puede caer sobre cualquiera de las tres superficies del
@@ -75,10 +75,10 @@ describe("ScMark — contraste del marcador de dato pendiente", () => {
    */
   it("la funcion de composicion no devuelve siempre un valor alto", () => {
     const ratio = contrastRatioOverAlpha(
-      basicLightTheme.semantic.warning,
-      basicLightTheme.semantic.warning,
+      semanticLight.warning,
+      semanticLight.warning,
       1,
-      basicLightTheme.semantic.warning,
+      semanticLight.warning,
     );
     expect(ratio).toBeCloseTo(1, 5);
   });

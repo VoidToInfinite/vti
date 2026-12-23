@@ -203,7 +203,7 @@ const ScButton = styled.button<{
   align-items: center;
   justify-content: center;
   gap: ${({ theme }) => theme.data.space[2]};
-  border-radius: ${({ theme }) => theme.data.radius.lg};
+  border-radius: ${({ theme }) => theme.data.radius.full};
   font-family: ${({ theme }) => theme.data.type.fontBody};
   font-size: ${({ theme }) => theme.data.type.scale.body.size};
   font-weight: 600;

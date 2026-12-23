@@ -22,21 +22,21 @@ describe("app/sitemap.ts — export const dynamic (H1)", () => {
 
 describe("sitemap()", () => {
   /*
-   * SEIS, no tres (2026-08-18): tres páginas × dos idiomas. El test pasa de
+   * Cada página × dos idiomas. El test pasa de
    * enumerar `ROUTES` a componer el producto de `LOCALES` × páginas, así que
    * un idioma nuevo entra solo en la expectativa (regla 39) y una ruta inglesa
    * que se cayera del sitemap —el defecto exacto que la crítica midió tres
    * veces: "el inglés no se indexa"— cae en rojo aquí.
    */
-  it("devuelve las SEIS rutas públicas con URL absoluta", () => {
+  it("devuelve TODAS las rutas públicas con URL absoluta", () => {
     const entries = sitemap();
     const expectedUrls = LOCALES.flatMap((locale) =>
-      ["home", ...LEGAL_ROUTE_KEYS].map((key) =>
+      ["home", "about", ...LEGAL_ROUTE_KEYS].map((key) =>
         absoluteUrl(routePath(key as keyof typeof ROUTES, locale)),
       ),
     );
 
-    expect(entries).toHaveLength(6);
+    expect(entries).toHaveLength(8);
     expect(entries.map((entry) => entry.url).sort()).toEqual(
       [...expectedUrls].sort(),
     );
@@ -63,7 +63,7 @@ describe("sitemap()", () => {
     }
   });
 
-  it("la portada de CADA idioma tiene prioridad mayor que sus páginas legales", () => {
+  it("la portada de CADA idioma tiene prioridad mayor que sus otras páginas", () => {
     const entries = sitemap();
     const portadas = LOCALES.map((locale) =>
       absoluteUrl(routePath("home", locale)),

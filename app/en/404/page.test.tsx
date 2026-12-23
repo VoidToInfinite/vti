@@ -23,9 +23,7 @@ import EnNotFoundPage, { metadata } from "./page";
  * `contentinfo` seguiría en verde aunque la página no renderizase nada.
  */
 /*
- * Los mismos dobles que `app/not-found.test.tsx`, por el mismo motivo: el árbol
- * de `Navbar` consulta `matchMedia` al montar y `Footer` monta `SectionBeam`,
- * que usa `useReveal` y con él `IntersectionObserver`. jsdom no trae ninguno.
+ * El árbol de `Navbar` consulta `matchMedia` al montar y jsdom no lo trae.
  */
 beforeEach(() => {
   vi.stubGlobal(
@@ -36,14 +34,6 @@ beforeEach(() => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     })),
-  );
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
   );
 });
 

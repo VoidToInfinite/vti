@@ -143,7 +143,7 @@ describe("IconButton", () => {
    * Se lee del CSSOM inyectado y se compara contra el token importado (regla
    * 38), nunca contra un color escrito a mano.
    */
-  it("crítica #10: compone el acento NEUTRO de Button (semantic.text), no el primary con el que Button arranca", () => {
+  it("crítica #10: compone el acento NEUTRO de Button (semantic.text)", () => {
     renderWithProviders(
       <IconButton
         icon={<Icon />}
@@ -154,7 +154,6 @@ describe("IconButton", () => {
     const css = reglasDe(boton).join("\n");
 
     expect(css).toContain(`color: ${basicLightTheme.semantic.text}`);
-    expect(css).not.toContain(`color: ${basicLightTheme.semantic.brandSolid}`);
   });
 
   it("renderiza el icono recibido", () => {

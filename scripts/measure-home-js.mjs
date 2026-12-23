@@ -577,8 +577,10 @@ export const BASELINE_CHUNKS = 19;
  * es `en/404.html`, la 404 inglesa horneada que emite `app/en/404/page.tsx` y
  * que el hosting sirve con estado 404 bajo `/en/*` (hoy `vercel.json`). Resellado con
  * `--update-baseline` sobre un `pnpm build` fresco del árbol principal.
+ *
+ * ENMIENDA 2026-12-23: 9 -> 11. Nacen `que-es.html` y `en/what-is.html`.
  */
-export const BASELINE_PAGES = 9;
+export const BASELINE_PAGES = 11;
 
 /**
  * SELLOS DE LOS CENSOS: resumen SHA-256 (16 hex) del contenido de cada
@@ -601,8 +603,8 @@ export const BASELINE_PAGES = 9;
  * también en el diff de este fichero.
  */
 export const BASELINE_DIGESTS = Object.freeze({
-    win32: "4583fdabaa12ac92",
-    linux: "4e60be4efbf5bee1",
+    win32: "388d36115d594593",
+    linux: "c9be8ab387175fcc",
 });
 
 /** La página cuyo total es el que cita el presupuesto de la crítica externa. */

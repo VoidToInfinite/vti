@@ -1,6 +1,5 @@
 import { act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HERO_COPY_RETURN_MS } from "@/components/sections/Hero/hero.transition";
 import enCommon from "@/i18n/locales/en/common.json";
 import esCommon from "@/i18n/locales/es/common.json";
 import { renderWithProviders, screen } from "@/test/test-utils";
@@ -18,33 +17,6 @@ import { ThemeToggle } from "./ThemeToggle";
  */
 const ETIQUETA_EN_CLARO = esCommon.Common.ThemeToggle.switchToDark;
 const ETIQUETA_EN_OSCURO = esCommon.Common.ThemeToggle.switchToLight;
-
-/**
- * Hero de prueba minimo (mismo `id="hero"` que busca `willCrossfade` en
- * useThemeScrollReset.ts), para las pruebas de Task 5 que necesitan que el
- * hook decida que SI va a haber un cruce de composiciones que esperar.
- *
- * El rect a medida NO es opcional (fix wave B, 2026-08-12): `willCrossfade`
- * dejó de conformarse con que el elemento EXISTA y ahora exige que se VEA
- * (`isElementVisible()`, umbral 0 de intersección con el viewport). jsdom no
- * hace layout, así que un elemento recién insertado devuelve un rect en
- * cero -- que es exactamente el caso "existe pero no se ve" que el hook
- * ahora descarta, y por tanto el hero de prueba dejaría de producir cruce.
- * `top: 100 / bottom: 900` lo pone dentro del viewport de 768 de jsdom,
- * mismo par que usa useThemeScrollReset.test.tsx para su rama visible.
- *
- * La versión anterior de este docblock afirmaba que "el hook solo comprueba
- * que el elemento exista, así que no hace falta un `getBoundingClientRect` a
- * medida". Era cierto entre Task 17 y la fix wave B, y dejó de serlo sin que
- * este archivo se enterara: de ahí el fallo que destapó la review de rama.
- */
-function mountHero(): void {
-  const hero = document.createElement("section");
-  hero.id = "hero";
-  hero.getBoundingClientRect = (): DOMRect =>
-    ({ top: 100, bottom: 900 }) as DOMRect;
-  document.body.appendChild(hero);
-}
 
 // ThemeProvider lee "vti-theme" de localStorage al montar (ver
 // ThemeProvider.tsx) — mismo patrón ya usado por Eye.test.tsx/Story.qa.test.tsx
@@ -259,81 +231,6 @@ describe("ThemeToggle", () => {
   });
 
   /*
-   * Task 5 (plan premium F1-F5), simplificado en Task 17: `aria-busy` cubre
-   * el cruce de composiciones del hero (HeroBackdrop.tsx), que sigue en
-   * marcha un buen tramo después de que el tema YA cambió (Task 17 retiró el
-   * tramo previo de scroll, ver el docblock de cabecera de
-   * useThemeScrollReset.ts -- por eso este test ya no simula scrollY ni
-   * despacha "scrollend": el tema cambia en el mismo click). Se ata la
-   * AUSENCIA de `disabled` (la causa del bug de foco de la lección
-   * 2026-08-04), no la permanencia del foco como único criterio -- mismo
-   * razonamiento que el test de arriba -- pero aquí SI se comprueba también
-   * el foco, porque el encargo lo pide explícitamente y no cuesta nada
-   * adicional atarlo a la vez que `aria-busy`.
-   */
-  it("Task 5/17: aria-busy queda presente durante el cruce de composiciones del hero y se retira al asentarse; el foco permanece y disabled sigue AUSENTE", () => {
-    mountHero();
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    );
-    vi.useFakeTimers();
-
-    try {
-      renderWithProviders(<ThemeToggle />);
-      const boton = screen.getByRole("button", {
-        name: ETIQUETA_EN_CLARO,
-      });
-      boton.focus();
-      expect(boton).not.toHaveAttribute("aria-busy");
-      // jsdom no calcula un valor inicial de `opacity` para una propiedad
-      // que ninguna regla fija (a diferencia de un navegador real, que
-      // resolveria el `1` inicial de la spec): el valor en reposo es cadena
-      // vacia, no "1" -- comprobado con una sonda antes de escribir este
-      // test. Lo que SI se afirma, en los dos extremos, es la AUSENCIA del
-      // 0.65 que solo declara la regla `[aria-busy="true"]`.
-      expect(getComputedStyle(boton).opacity).not.toBe("0.65");
-
-      act(() => {
-        boton.click();
-      });
-
-      // El tema YA cambió (icono/etiqueta invertidos) en el mismo click,
-      // pero el cruce de composiciones del hero sigue en marcha: aria-busy
-      // presente, sin disabled, con el foco intacto. El indicador visual
-      // (opacity mínima, IconButton.tsx) acompaña al mismo atributo que lee
-      // la CSS -- ninguna prop nueva.
-      const botonEnCruce = screen.getByRole("button", {
-        name: ETIQUETA_EN_OSCURO,
-      });
-      expect(botonEnCruce).toHaveAttribute("aria-busy", "true");
-      expect(botonEnCruce).not.toBeDisabled();
-      expect(botonEnCruce).toHaveFocus();
-      expect(getComputedStyle(botonEnCruce).opacity).toBe("0.65");
-
-      act(() => {
-        vi.advanceTimersByTime(HERO_COPY_RETURN_MS);
-      });
-
-      const botonAsentado = screen.getByRole("button", {
-        name: ETIQUETA_EN_OSCURO,
-      });
-      expect(botonAsentado).not.toHaveAttribute("aria-busy");
-      expect(botonAsentado).not.toBeDisabled();
-      expect(botonAsentado).toHaveFocus();
-      expect(getComputedStyle(botonAsentado).opacity).not.toBe("0.65");
-    } finally {
-      vi.useRealTimers();
-      vi.unstubAllGlobals();
-    }
-  });
-
-  /*
    * SALIDA SIN JAVASCRIPT (crítica externa #10, hallazgo A, P1). El evaluador
    * midió con `javaScriptEnabled: false` real que este botón se pinta visible
    * y con aspecto activo mientras `data-theme` ni siquiera existe en el
@@ -422,39 +319,6 @@ describe("ThemeToggle", () => {
     });
   });
 
-  it("en una pagina sin hero (legales, via LegalHeader): aria-busy se retira en el mismo tick que el tema cambia, sin esperar a un cruce inexistente", () => {
-    // Sin #hero en el documento no hay ningun cruce de composiciones que
-    // esperar (ver "willCrossfade" en el hook). Necesita el stub de
-    // matchMedia por el mismo motivo que el primer test del archivo (Task 5:
-    // `requestThemeChange` lo lee siempre, tenga o no cruce que esperar).
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    );
-
-    try {
-      renderWithProviders(<ThemeToggle />);
-      const boton = screen.getByRole("button", {
-        name: ETIQUETA_EN_CLARO,
-      });
-
-      act(() => {
-        boton.click();
-      });
-
-      expect(
-        screen.getByRole("button", { name: ETIQUETA_EN_OSCURO }),
-      ).not.toHaveAttribute("aria-busy");
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
   /*
    * SIN RÓTULO VISIBLE (decisión del dueño, 2026-09-13).
    *
@@ -507,16 +371,7 @@ describe("ThemeToggle", () => {
       },
     );
 
-    it("las dos oraciones del JSON nombran primero el tema activo y anuncian que la página cambia, en los dos idiomas", () => {
-      /* CENTINELA, no prosa: la palabra que distingue «esto cambia el color»
-         de «esto recompone el documento». No se compara la oración entera --
-         la copia puede reescribirse -- sino la propiedad que la decisión del
-         dueño exige que se conserve: que hable de la PÁGINA. */
-      const HABLA_DE_LA_PAGINA: Record<string, string> = {
-        es: "página",
-        en: "page",
-      };
-
+    it("las dos oraciones del JSON nombran primero el tema activo, en los dos idiomas", () => {
       /* Las dos palabras de tema de cada idioma. Van escritas aquí por el mismo
          motivo que en el `it.each` «nombra el tema activo antes que el
          destino»: son la parte de la copia de la que depende la propiedad, y
@@ -550,10 +405,6 @@ describe("ThemeToggle", () => {
             texto.indexOf(activo),
             `${idioma}: la oración nombra el destino antes que el tema activo, así que contradice al icono`,
           ).toBeLessThan(texto.indexOf(destino));
-          expect(
-            anuncio.toLowerCase(),
-            `${idioma}: el conmutador vuelve a prometer solo un cambio de tema sin decir que recompone el documento`,
-          ).toContain(HABLA_DE_LA_PAGINA[idioma]);
         }
       }
     });

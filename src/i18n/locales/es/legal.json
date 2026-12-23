@@ -26,6 +26,7 @@
                 "kind": "Tipo",
                 "duration": "Duración",
                 "provider": "Titular",
+                "firstParty": "Este sitio",
                 "persistent": "Persistente hasta que la borres",
                 "session": "Hasta que cierres esta pestaña",
                 "days": "{{count}} días",
@@ -39,12 +40,16 @@
                 "vti-reading-position": {
                     "name": "Posición de lectura (solo en esta pestaña)",
                     "purpose": "Anota en qué sección de la portada ibas leyendo, para devolverte ahí si recargas la página o vuelves a ella con Atrás o Adelante. Vive solo en esta pestaña y se borra sola al cerrarla."
+                },
+                "vti-contact-draft": {
+                    "name": "Borrador del formulario (solo en esta pestaña)",
+                    "purpose": "Guarda lo que escribes en el formulario de contacto, para no perderlo si cambias de idioma, recargas o vuelves a la página. Solo existe si escribes algo, no sale de tu navegador y se borra solo al vaciar el formulario o cerrar la pestaña."
                 }
             }
         },
         "privacy": {
             "title": "Política de privacidad",
-            "description": "Política de privacidad de VoidToInfinite: esta web no usa analítica, seguimiento ni publicidad. Qué se guarda en tu equipo, qué ocurre si nos escribes y cómo ejercer tus derechos.",
+            "description": "Política de privacidad de VoidToInfinite: esta web no usa analítica, seguimiento ni publicidad. Qué se guarda en tu equipo, qué ocurre si me escribes y cómo ejercer tus derechos.",
             "intro": "Esta política sigue el modelo de dos capas que permite el artículo 11.1 LOPDGDD: primero un resumen breve y, después, el detalle del artículo 13 RGPD, sección por sección. Es corta a propósito, porque el tratamiento que describe también lo es.",
             "sections": [
                 {
@@ -53,7 +58,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Si solo tienes un minuto: navegar por esta web no nos da ningún dato sobre ti. No hay analítica, ni seguimiento, ni publicidad, ni perfiles. En tu equipo solo se guardan dos cosas: el tema que tú mismo elijas y, mientras la pestaña siga abierta, por dónde ibas leyendo."
+                            "text": "Si solo tienes un minuto: navegar por esta web no me da ningún dato sobre ti. No hay analítica, ni seguimiento, ni publicidad, ni perfiles. En tu equipo solo se guardan tres cosas: el tema que tú mismo elijas y, mientras la pestaña siga abierta, por dónde ibas leyendo y el borrador de lo que escribas en el formulario."
                         },
                         {
                             "kind": "dl",
@@ -64,15 +69,15 @@
                                 },
                                 {
                                     "term": "Finalidad",
-                                    "description": "Recordar el tema que elijas, y responderte si decides escribirnos por correo."
+                                    "description": "Recordar el tema que elijas, y responderte si decides escribirme por correo."
                                 },
                                 {
                                     "term": "Legitimación",
-                                    "description": "Tu propia elección al usar la interfaz, y —solo si nos escribes— la gestión de tu mensaje."
+                                    "description": "Tu propia elección al usar la interfaz, y —solo si me escribes— la gestión de tu mensaje."
                                 },
                                 {
                                     "term": "Destinatarios",
-                                    "description": "Vercel (alojamiento), y Cloudflare y Google si nos escribes por correo. No cedemos ni vendemos datos a terceros."
+                                    "description": "Vercel (alojamiento), y Cloudflare y Google si me escribes por correo. No cedo ni vendo datos a terceros."
                                 },
                                 {
                                     "term": "Derechos",
@@ -92,10 +97,6 @@
                         },
                         {
                             "kind": "entity"
-                        },
-                        {
-                            "kind": "note",
-                            "text": "Estos datos identificativos están pendientes de que el titular del sitio los aporte. Mientras falten, esta página no cumple el artículo 13.1.a RGPD y no debe considerarse una política de privacidad publicable."
                         }
                     ]
                 },
@@ -109,46 +110,46 @@
                         },
                         {
                             "kind": "p",
-                            "text": "No es obligatorio designarlo: no concurre ninguno de los supuestos del artículo 37 RGPD (no somos una autoridad pública, nuestra actividad no implica una observación habitual y sistemática de personas a gran escala, ni tratamos categorías especiales de datos a gran escala) ni ninguno de los supuestos adicionales del artículo 34 LOPDGDD."
+                            "text": "No es obligatorio designarlo: no concurre ninguno de los supuestos del artículo 37 RGPD (no soy una autoridad pública, mi actividad no implica una observación habitual y sistemática de personas a gran escala, ni trato categorías especiales de datos a gran escala) ni ninguno de los supuestos adicionales del artículo 34 LOPDGDD."
                         }
                     ]
                 },
                 {
                     "id": "navegacion",
-                    "heading": "Qué NO hacemos cuando navegas",
+                    "heading": "Qué NO hago cuando navegas",
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Esta web es una página de presentación. Durante la navegación ordinaria no recogemos datos personales tuyos, y en concreto:"
+                            "text": "Esta web es una página de presentación. Durante la navegación ordinaria no recojo datos personales tuyos, y en concreto:"
                         },
                         {
                             "kind": "ul",
                             "items": [
-                                "No usamos herramientas de analítica ni de medición de audiencia.",
-                                "No usamos tecnologías de seguimiento, píxeles publicitarios ni identificadores de terceros.",
-                                "No elaboramos perfiles ni tomamos decisiones automatizadas que te afecten (art. 13.2.f y art. 22 RGPD).",
-                                "No mostramos publicidad ni hacemos publicidad comportamental.",
-                                "No cargamos widgets, feeds ni SDK de redes sociales: los enlaces a plataformas externas son anclas normales, y no contactan con esas plataformas hasta que tú las pulsas.",
-                                "No vendemos, alquilamos ni cedemos datos con fines comerciales.",
-                                "No hay ningún formulario que envíe datos a un servidor nuestro: esta web es una exportación estática y no tiene servidor de aplicación al que enviarlos."
+                                "No uso herramientas de analítica ni de medición de audiencia.",
+                                "No uso tecnologías de seguimiento, píxeles publicitarios ni identificadores de terceros.",
+                                "No elaboro perfiles ni tomo decisiones automatizadas que te afecten (art. 13.2.f y art. 22 RGPD).",
+                                "No muestro publicidad ni hago publicidad comportamental.",
+                                "No cargo widgets, feeds ni SDK de redes sociales: los enlaces a plataformas externas son anclas normales, y no contactan con esas plataformas hasta que tú las pulsas.",
+                                "No vendo, alquilo ni cedo datos con fines comerciales.",
+                                "No hay ningún formulario que envíe datos a un servidor mío: esta web es una exportación estática y no tiene servidor de aplicación al que enviarlos."
                             ]
                         }
                     ]
                 },
                 {
                     "id": "finalidades",
-                    "heading": "Con qué fines tratamos tus datos y con qué base legal (art. 13.1.c RGPD)",
+                    "heading": "Con qué fines trato tus datos y con qué base legal (art. 13.1.c RGPD)",
                     "blocks": [
                         {
                             "kind": "dl",
                             "items": [
                                 {
                                     "term": "Recordar el tema que elijas",
-                                    "description": "Base legal: el interés legítimo en ofrecerte la interfaz que tú mismo pediste al pulsar el conmutador de tema (art. 6.1.f RGPD). Este almacenamiento está exento de consentimiento por el artículo 22.2 LSSI-CE, ver el apartado «Qué guardamos en tu equipo»."
+                                    "description": "Base legal: el interés legítimo en ofrecerte la interfaz que tú mismo pediste al pulsar el conmutador de tema (art. 6.1.f RGPD). Este almacenamiento está exento de consentimiento por el artículo 22.2 LSSI-CE, ver el apartado «Qué se guarda en tu equipo»."
                                 },
                                 {
-                                    "term": "Responder a tu mensaje si nos escribes",
-                                    "description": "Solo si decides enviarnos un correo. Base legal: depende de por qué escribas —tu consentimiento cuando es una consulta general (art. 6.1.a RGPD), o la aplicación de medidas precontractuales a petición tuya cuando escribes para plantear una colaboración o un encargo (art. 6.1.b RGPD)—. No afirmamos una sola base para todos los casos porque no todos los mensajes son iguales."
+                                    "term": "Responder a tu mensaje si me escribes",
+                                    "description": "Solo si decides enviarme un correo. Base legal: depende de por qué escribas —tu consentimiento cuando es una consulta general (art. 6.1.a RGPD), o la aplicación de medidas precontractuales a petición tuya cuando escribes para plantear una colaboración o un encargo (art. 6.1.b RGPD)—. No afirmo una sola base para todos los casos porque no todos los mensajes son iguales."
                                 }
                             ]
                         }
@@ -166,18 +167,18 @@
                 },
                 {
                     "id": "almacenamiento",
-                    "heading": "Qué guardamos en tu equipo (almacenamiento técnico)",
+                    "heading": "Qué se guarda en tu equipo (almacenamiento técnico)",
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Esta es la lista completa y única de todo lo que este sitio escribe en tu equipo, y no todo es de la misma clase: hay una preferencia que eliges tú, el tema, y un estado técnico de la propia sesión de navegación, por dónde ibas leyendo, que no elige nadie. Se guardan con las tecnologías localStorage y sessionStorage de tu propio navegador, y la segunda se borra sola al cerrar la pestaña. No hay cookies HTTP, ni analítica, ni scripts de terceros."
+                            "text": "Esta es la lista completa y única de todo lo que este sitio escribe en tu equipo, y no todo es de la misma clase: hay una preferencia que eliges tú, el tema; un estado técnico de la propia sesión de navegación, por dónde ibas leyendo, que no elige nadie; y el borrador del formulario de contacto, que solo existe si escribes en él. Se guardan con las tecnologías localStorage y sessionStorage de tu propio navegador, y lo que usa la segunda, la lectura y el borrador, se borra solo al cerrar la pestaña. No hay cookies HTTP, ni analítica, ni scripts de terceros."
                         },
                         {
                             "kind": "storage"
                         },
                         {
                             "kind": "p",
-                            "text": "Cada entrada sirve únicamente para la finalidad que declara su fila: recordar el tema que elegiste y devolverte a donde ibas leyendo. No se usan para analítica, publicidad, seguimiento, identificación, elaboración de perfiles ni para relacionar tus visitas con ninguna otra finalidad."
+                            "text": "Cada entrada sirve únicamente para la finalidad que declara su fila: recordar el tema que elegiste, devolverte a donde ibas leyendo y no perder lo que estabas escribiendo. No se usan para analítica, publicidad, seguimiento, identificación, elaboración de perfiles ni para relacionar tus visitas con ninguna otra finalidad."
                         },
                         {
                             "kind": "note",
@@ -191,7 +192,7 @@
                 },
                 {
                     "id": "contacto",
-                    "heading": "Si nos escribes por correo",
+                    "heading": "Si me escribes por correo",
                     "blocks": [
                         {
                             "kind": "p",
@@ -199,7 +200,7 @@
                         },
                         {
                             "kind": "p",
-                            "text": "Ahora bien, si decides enviarlo, ese correo llega a nuestra bandeja de entrada como cualquier otro, y a partir de ahí sí tratamos los datos que hayas incluido. Según lo que escribas, eso puede abarcar:"
+                            "text": "Ahora bien, si decides enviarlo, ese correo llega a mi bandeja de entrada como cualquier otro, y a partir de ahí sí trato los datos que hayas incluido. Según lo que escribas, eso puede abarcar:"
                         },
                         {
                             "kind": "ul",
@@ -213,11 +214,11 @@
                         },
                         {
                             "kind": "p",
-                            "text": "Los usamos únicamente para leer tu mensaje, responderte y mantener las comunicaciones relacionadas con esa consulta, incluida su tramitación como solicitud comercial o precontractual cuando ese sea el motivo por el que escribes. No los usamos para enviarte comunicaciones comerciales no solicitadas ni los incorporamos a ninguna lista de difusión."
+                            "text": "Los uso únicamente para leer tu mensaje, responderte y mantener las comunicaciones relacionadas con esa consulta, incluida su tramitación como solicitud comercial o precontractual cuando ese sea el motivo por el que escribes. No los uso para enviarte comunicaciones comerciales no solicitadas ni los incorporo a ninguna lista de difusión."
                         },
                         {
                             "kind": "p",
-                            "text": "Facilitar estos datos es completamente voluntario (art. 13.2.e RGPD): decides tú qué escribes y si envías el correo. Si no nos escribes, la única consecuencia es que no podremos responderte."
+                            "text": "Facilitar estos datos es completamente voluntario (art. 13.2.e RGPD): decides tú qué escribes y si envías el correo. Si no me escribes, la única consecuencia es que no podré responderte."
                         }
                     ]
                 },
@@ -239,7 +240,7 @@
                         },
                         {
                             "kind": "p",
-                            "text": "No hay ningún otro destinatario. No cedemos tus datos a terceros con fines comerciales ni los vendemos."
+                            "text": "No hay ningún otro destinatario. No cedo tus datos a terceros con fines comerciales ni los vendo."
                         }
                     ]
                 },
@@ -266,14 +267,14 @@
                 },
                 {
                     "id": "conservacion",
-                    "heading": "Cuánto tiempo conservamos tus datos (art. 13.2.a RGPD)",
+                    "heading": "Cuánto tiempo conservo tus datos (art. 13.2.a RGPD)",
                     "blocks": [
                         {
                             "kind": "dl",
                             "items": [
                                 {
                                     "term": "Tema elegido",
-                                    "description": "Se queda en tu propio equipo, no en un servidor nuestro, y no caduca por sí solo: permanece hasta que borres los datos de este sitio en tu navegador."
+                                    "description": "Se queda en tu propio equipo, no en un servidor mío, y no caduca por sí solo: permanece hasta que borres los datos de este sitio en tu navegador."
                                 },
                                 {
                                     "term": "Tu correo y su contenido",
@@ -294,10 +295,10 @@
                         {
                             "kind": "ul",
                             "items": [
-                                "Acceso: saber qué datos tratamos sobre ti.",
+                                "Acceso: saber qué datos trato sobre ti.",
                                 "Rectificación: corregir datos inexactos.",
-                                "Supresión: pedir que eliminemos tus datos.",
-                                "Limitación: pedir que restrinjamos su tratamiento.",
+                                "Supresión: pedir que elimine tus datos.",
+                                "Limitación: pedir que restrinja su tratamiento.",
                                 "Oposición: oponerte a un tratamiento concreto.",
                                 "Portabilidad: recibir tus datos en un formato estructurado y de uso común."
                             ]
@@ -328,7 +329,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Actualizaremos esta política cuando cambie la forma en que tratamos tus datos, y en particular si algún día se incorporase alguna tecnología que hoy no existe en el sitio. La fecha y la versión de la última revisión sustantiva aparecen al principio de este documento."
+                            "text": "Actualizaré esta política cuando cambie la forma en que trato tus datos, y en particular si algún día se incorporase alguna tecnología que hoy no existe en el sitio. La fecha y la versión de la última revisión sustantiva aparecen al principio de este documento."
                         }
                     ]
                 }
@@ -386,7 +387,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "No aplica. La actividad de este sitio (presentación de un equipo y su trabajo) no está sujeta a ningún régimen de autorización administrativa previa."
+                            "text": "No aplica. La actividad de este sitio (presentación de un proyecto personal) no está sujeta a ningún régimen de autorización administrativa previa."
                         }
                     ]
                 },
@@ -455,11 +456,11 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "El sitio enlaza a plataformas de terceros, como GitHub y Discord, sobre las que no tenemos control. Son enlaces normales: no cargan scripts, widgets ni contenido de esas plataformas dentro de esta web, y no las contactan hasta que decides pulsarlos."
+                            "text": "El sitio enlaza a plataformas de terceros, como GitHub y Discord, sobre las que no tengo control. Son enlaces normales: no cargan scripts, widgets ni contenido de esas plataformas dentro de esta web, y no las contactan hasta que decides pulsarlos."
                         },
                         {
                             "kind": "p",
-                            "text": "Una vez que sales de este sitio, se aplican los términos y la política de privacidad de la plataforma a la que llegues, no los nuestros. No respondemos de su contenido ni de sus prácticas; te recomendamos revisarlos."
+                            "text": "Una vez que sales de este sitio, se aplican los términos y la política de privacidad de la plataforma a la que llegues, no los míos. No respondo de su contenido ni de sus prácticas; te recomiendo revisarlos."
                         }
                     ]
                 },
@@ -469,7 +470,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Hacemos lo razonable para mantener el sitio disponible, pero no garantizamos un acceso continuo, ininterrumpido o libre de errores. Podemos suspender el acceso temporalmente por mantenimiento o por causas fuera de nuestro control."
+                            "text": "Hago lo razonable para mantener el sitio disponible, pero no garantizo un acceso continuo, ininterrumpido o libre de errores. Puedo suspender el acceso temporalmente por mantenimiento o por causas fuera de mi control."
                         }
                     ]
                 },
@@ -479,7 +480,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Procuramos que la información publicada sea correcta y esté actualizada, sin que ello suponga una garantía absoluta de exactitud. En la medida que permita la ley, no respondemos de los daños derivados del uso del sitio, salvo en los casos que la ley no permita excluir."
+                            "text": "Procuro que la información publicada sea correcta y esté actualizada, sin que ello suponga una garantía absoluta de exactitud. En la medida que permita la ley, no respondo de los daños derivados del uso del sitio, salvo en los casos que la ley no permita excluir."
                         }
                     ]
                 },
@@ -489,7 +490,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Podemos modificar este aviso legal en cualquier momento, por ejemplo si cambia la actividad del sitio. La versión y la fecha de la última revisión sustantiva aparecen al principio de este documento."
+                            "text": "Puedo modificar este aviso legal en cualquier momento, por ejemplo si cambia la actividad del sitio. La versión y la fecha de la última revisión sustantiva aparecen al principio de este documento."
                         }
                     ]
                 },
@@ -499,7 +500,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "Este aviso legal se rige por la legislación española, en particular por la LSSI-CE. Cuando la otra parte tenga la condición de consumidor, será competente el fuero que la ley le reserve para su protección; no imponemos ningún juzgado o tribunal distinto de ese, porque el artículo 90 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios declara abusiva y nula cualquier cláusula que someta al consumidor a un fuero distinto al de su propio domicilio."
+                            "text": "Este aviso legal se rige por la legislación española, en particular por la LSSI-CE. Cuando la otra parte tenga la condición de consumidor, será competente el fuero que la ley le reserve para su protección; no impongo ningún juzgado o tribunal distinto de ese, porque el artículo 90 del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios declara abusiva y nula cualquier cláusula que someta al consumidor a un fuero distinto al de su propio domicilio."
                         }
                     ]
                 },
@@ -509,7 +510,7 @@
                     "blocks": [
                         {
                             "kind": "p",
-                            "text": "El tratamiento de datos personales, lo que este sitio guarda en tu equipo y lo que ocurre si nos escribes por correo se explican en la Política de privacidad, enlazada en el pie de todas las páginas."
+                            "text": "El tratamiento de datos personales, lo que este sitio guarda en tu equipo y lo que ocurre si me escribes por correo se explican en la Política de privacidad, enlazada en el pie de todas las páginas."
                         }
                     ]
                 }

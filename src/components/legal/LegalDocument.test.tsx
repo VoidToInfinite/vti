@@ -517,7 +517,7 @@ describe("LegalDocument", () => {
       <LegalDocument docKey="privacy" />,
     );
     const table = container.querySelector("table") as HTMLTableElement;
-    expect(table.querySelector("caption")).not.toBeNull();
+    expect(table.querySelector("caption > span")).not.toBeNull();
     const headers = Array.from(table.querySelectorAll("th"));
     expect(headers.length).toBeGreaterThan(0);
     for (const header of headers) {

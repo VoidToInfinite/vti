@@ -1,0 +1,748 @@
+[
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "cream",
+        "px": 40,
+        "weight": 400,
+        "surface": 0.08233,
+        "width": 1440,
+        "text": "System Design Kit"
+    },
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "cream",
+        "px": 17,
+        "weight": 500,
+        "surface": 0.08233,
+        "width": 1440,
+        "text": "Its centrepiece is the System De"
+    },
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "ink",
+        "px": 84,
+        "weight": 400,
+        "surface": 0.0071,
+        "width": 1440,
+        "text": "What is",
+        "outlined": true
+    },
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "ink",
+        "px": 17,
+        "weight": 500,
+        "surface": 0.00856,
+        "width": 1440,
+        "text": "VoidToInfinite (also Void to Inf"
+    },
+    {
+        "theme": "dark",
+        "zone": "barra",
+        "ink": "ink",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.06292,
+        "width": 1440,
+        "text": "Español"
+    },
+    {
+        "theme": "dark",
+        "zone": "barra",
+        "ink": "inverse",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.87424,
+        "width": 1440,
+        "text": "English"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "accent",
+        "px": 44.51,
+        "weight": 400,
+        "surface": 0.00856,
+        "width": 375,
+        "text": "algo"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "body",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 1440,
+        "text": "you@email.com"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 82,
+        "weight": 800,
+        "surface": 0.00795,
+        "width": 1440,
+        "text": "Let’s build"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 14,
+        "weight": 600,
+        "surface": 0.00874,
+        "width": 768,
+        "text": "Tu correo (opcional)"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.87424,
+        "width": 1440,
+        "text": "Write to me"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "textSubtle",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00874,
+        "width": 1440,
+        "text": "Optional: your own email app alr"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "violet",
+        "px": 127.1,
+        "weight": 400,
+        "surface": 0.00795,
+        "width": 1440,
+        "text": "infinite."
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "body",
+        "px": 20,
+        "weight": 400,
+        "surface": 0.00874,
+        "width": 1440,
+        "text": "Todo experto fue antes principia"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "bone",
+        "px": 84.27,
+        "weight": 400,
+        "surface": 0.12458,
+        "width": 768,
+        "text": "un nuevo comienzo"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "cream",
+        "px": 250,
+        "weight": 400,
+        "surface": 0.00303,
+        "width": 1440,
+        "text": "Play",
+        "outlined": true
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "ink",
+        "px": 20,
+        "weight": 700,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "Cuéntame tu idea"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "ink",
+        "px": 20,
+        "weight": 500,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "Your ideas deserve a place to li"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "violet",
+        "px": 22,
+        "weight": 700,
+        "surface": 0.01871,
+        "width": 1440,
+        "text": "Let's talk about learning"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "violet",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.01871,
+        "width": 375,
+        "text": "Let's talk about learning"
+    },
+    {
+        "theme": "dark",
+        "zone": "footer",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Together, we go beyond."
+    },
+    {
+        "theme": "dark",
+        "zone": "footer",
+        "ink": "ink",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "VoidToInfinite"
+    },
+    {
+        "theme": "dark",
+        "zone": "intro",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.05619,
+        "width": 1440,
+        "text": "Del vacío al infinito: un proyec"
+    },
+    {
+        "theme": "dark",
+        "zone": "intro",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.87424,
+        "width": 1440,
+        "text": "Read the story"
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 30,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 1440,
+        "text": "The destination is not infinity."
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 18,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 1440,
+        "text": "Every discovery creates a new qu"
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "violet",
+        "px": 86,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 1440,
+        "text": "Your journey has no final step."
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Volver al inicio"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 40,
+        "weight": 700,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Política de privacidad"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Esta política sigue el modelo de"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "textSubtle",
+        "px": 12,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Qué se guarda en tu equipo (alma"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "violet",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "hello@voidtoinfinite.com"
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "bone",
+        "px": 156,
+        "weight": 400,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "To"
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "cream",
+        "px": 188,
+        "weight": 400,
+        "surface": 0.00303,
+        "width": 1440,
+        "text": "Infinite",
+        "outlined": true
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "ink",
+        "px": 51.04,
+        "weight": 800,
+        "surface": 0.02486,
+        "width": 375,
+        "text": "Void"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "body",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.00802,
+        "width": 375,
+        "text": "VoidToInfinite is a project wher"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "ink",
+        "px": 86,
+        "weight": 800,
+        "surface": 0.00795,
+        "width": 1440,
+        "text": "From curiosity"
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "card",
+        "px": 40,
+        "weight": 400,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "System Design Kit"
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "card",
+        "px": 17,
+        "weight": 500,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "VoidToInfinite (also Void to Inf"
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "ink",
+        "px": 84,
+        "weight": 400,
+        "surface": 0.9067,
+        "width": 1440,
+        "text": "What is",
+        "outlined": true
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "ink",
+        "px": 16,
+        "weight": 500,
+        "surface": 0.84421,
+        "width": 375,
+        "text": "Aquí se aprende y se experimenta"
+    },
+    {
+        "theme": "light",
+        "zone": "barra",
+        "ink": "ink",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.5553,
+        "width": 1440,
+        "text": "Español"
+    },
+    {
+        "theme": "light",
+        "zone": "barra",
+        "ink": "inverse",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.01496,
+        "width": 1440,
+        "text": "English"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "accent",
+        "px": 44.51,
+        "weight": 400,
+        "surface": 0.86046,
+        "width": 375,
+        "text": "something"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "body",
+        "px": 18,
+        "weight": 400,
+        "surface": 0.84421,
+        "width": 1440,
+        "text": "Reach out via email: I’d love to"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 41.6,
+        "weight": 800,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "Construyamos"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.84421,
+        "width": 768,
+        "text": "Explora el código"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.01496,
+        "width": 1440,
+        "text": "Write to me"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "textSubtle",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 1440,
+        "text": "0 of 1200 characters"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "violet",
+        "px": 64.48,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "infinito."
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "body",
+        "px": 18,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 1440,
+        "text": "Learning, imagination and gaming"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "canvas",
+        "px": 84.27,
+        "weight": 400,
+        "surface": 0.10364,
+        "width": 768,
+        "text": "puede ser"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "card",
+        "px": 250,
+        "weight": 400,
+        "surface": 0.01494,
+        "width": 1440,
+        "text": "Play",
+        "outlined": true
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "ink",
+        "px": 216,
+        "weight": 400,
+        "surface": 0.2899,
+        "width": 1440,
+        "text": "Imagine"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "ink",
+        "px": 20,
+        "weight": 500,
+        "surface": 0.2899,
+        "width": 1440,
+        "text": "Your ideas deserve a place to li"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "violet",
+        "px": 32,
+        "weight": 800,
+        "surface": 0.85985,
+        "width": 375,
+        "text": "Three ways to keep moving."
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "violet",
+        "px": 18,
+        "weight": 700,
+        "surface": 0.94108,
+        "width": 1440,
+        "text": "Let's talk about playing"
+    },
+    {
+        "theme": "light",
+        "zone": "footer",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "Together, we go beyond."
+    },
+    {
+        "theme": "light",
+        "zone": "footer",
+        "ink": "ink",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "VoidToInfinite"
+    },
+    {
+        "theme": "light",
+        "zone": "intro",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.49924,
+        "width": 1440,
+        "text": "From the void to infinity: a pro"
+    },
+    {
+        "theme": "light",
+        "zone": "intro",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.01496,
+        "width": 1440,
+        "text": "Read the story"
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 30,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 1440,
+        "text": "The destination is not infinity."
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 18,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 1440,
+        "text": "Every discovery creates a new qu"
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "violet",
+        "px": 86,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 1440,
+        "text": "Your journey has no final step."
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "Volver al inicio"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "brandText",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Resumen (primera capa)"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 40,
+        "weight": 700,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "Política de privacidad"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Por eso este sitio no muestra un"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "textSubtle",
+        "px": 11,
+        "weight": 600,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Índice"
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "canvas",
+        "px": 156,
+        "weight": 400,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "To"
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "card",
+        "px": 188,
+        "weight": 400,
+        "surface": 0.01494,
+        "width": 1440,
+        "text": "Infinite",
+        "outlined": true
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "ink",
+        "px": 196,
+        "weight": 800,
+        "surface": 0.94853,
+        "width": 1440,
+        "text": "Void"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "body",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.84421,
+        "width": 375,
+        "text": "VoidToInfinite is a project wher"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "ink",
+        "px": 40,
+        "weight": 800,
+        "surface": 0.85985,
+        "width": 375,
+        "text": "From curiosity"
+    }
+]

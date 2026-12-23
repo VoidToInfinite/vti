@@ -3,6 +3,10 @@
  * en el instante del click, y dónde queda ESA MISMA sección después de que
  * las dos ramas de tema hayan re-maquetado la página entera.
  *
+ * Desde el 2026-12-22 los dos temas miden lo mismo y el conmutador no mueve el
+ * scroll. Lo siguen usando el cambio de idioma y la recarga; lo que sigue es la
+ * historia de por qué se escribió.
+ *
  * ## Por qué existe este módulo (el dato, no la intuición)
  *
  * Las cuatro secciones de la home ramifican VEHÍCULO por tema (tarjeta

@@ -11,7 +11,7 @@ import { TITLE_SEPARATOR } from "@/seo/metadata";
 
 /*
  * `app/global-not-found.tsx` importa `RootDocument`, que llama a
- * `Hanken_Grotesk(...)`/`JetBrains_Mono(...)` en el TOP-LEVEL de su módulo. El
+ * las fuentes en el TOP-LEVEL de su módulo. El
  * plugin de Next que sustituye esas llamadas por metadatos de fuente reales
  * solo existe dentro de `next build`/`next dev`, así que bajo Vitest la
  * importación revienta con «(0 , Hanken_Grotesk) is not a function» (visto en
@@ -24,18 +24,19 @@ import { TITLE_SEPARATOR } from "@/seo/metadata";
  * `vi.mock` se iza por encima de los `import` estáticos, así que la
  * importación de abajo se resuelve ya con el doble puesto.
  */
-vi.mock("next/font/google", () => ({
-  Hanken_Grotesk: () => ({
-    className: "fuente-cuerpo",
-    variable: "--font-body-doble",
-    style: { fontFamily: "Hanken Grotesk" },
-  }),
-  JetBrains_Mono: () => ({
-    className: "fuente-mono",
-    variable: "--font-mono-doble",
-    style: { fontFamily: "JetBrains Mono" },
-  }),
-}));
+vi.mock("next/font/google", () => {
+  const font = () => ({
+    className: "fuente",
+    variable: "fuente-variable",
+    style: { fontFamily: "Fuente" },
+  });
+  return {
+    Anton: font,
+    Bricolage_Grotesque: font,
+    Hanken_Grotesk: font,
+    Jersey_10: font,
+  };
+});
 
 import { metadata } from "./global-not-found";
 import { NotFoundRoute } from "./NotFoundRoute";
@@ -59,16 +60,7 @@ import { resolveNotFoundLocale } from "./NotFoundLocaleShell";
  * el mismo DOM que montaba `<NotFound />`.
  */
 
-/*
- * Task 35: desde esta tarea el árbol de la 404 monta también `Navbar` y
- * `Footer` (ver el docblock de `NotFoundRoute.tsx`), así que renderizarlo
- * necesita los mismos stubs de entorno que `app/home-page.flujo.test.tsx` y
- * `app/legal-pages.test.tsx` para las mismas dos APIs ausentes en jsdom:
- * `matchMedia` (varios hooks del árbol de Navbar la consultan al montar,
- * envuelta en try/catch en algunos sitios pero no en todos) y
- * `IntersectionObserver` (`Footer` monta `SectionBeam`, que usa `useReveal`
- * SIEMPRE desde la spec de estrellas 2026-08-07, no solo en oscuro).
- */
+/* `Navbar` consulta `matchMedia` al montar y jsdom no lo trae. */
 function stubMatchMedia(): void {
   vi.stubGlobal(
     "matchMedia",
@@ -83,14 +75,6 @@ function stubMatchMedia(): void {
 
 beforeEach(() => {
   stubMatchMedia();
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
 });
 
 afterEach(async () => {

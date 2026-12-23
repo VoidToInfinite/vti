@@ -28,7 +28,7 @@ import { describe, it, expect } from "vitest";
  * Restaurado el fichero, los nueve `it` vuelven a verde.
  *
  * Candado de FUENTE, no de render (H1: leer código real antes de decidir).
- * `app/RootDocument.tsx` invoca `Hanken_Grotesk(...)`/`JetBrains_Mono(...)` de
+ * `app/RootDocument.tsx` invoca sus cuatro fuentes de
  * `next/font/google` en el TOP-LEVEL del módulo, así que un simple
  * `import("./RootDocument")` ya ejecuta esas llamadas al cargar el fichero.
  * Probado en vivo en este mismo entorno de Vitest (jsdom +
@@ -160,7 +160,7 @@ describe("app/RootDocument.tsx — anti-flash de tema (Task 9, mecanismo Task 31
     /*
      * Se comprueba el MECANISMO (`dangerouslySetInnerHTML` alimentado por el
      * constructor del script), no la línea entera formateada: desde la Ola A.1
-     * (2026-08-16) la llamada recibe `EYE_PRELOADS` y Prettier la parte en
+     * (2026-08-16) la llamada recibe `HERO_PRELOADS` y Prettier la parte en
      * varias líneas, así que exigir el literal exacto convertía este candado en
      * un test de formato. Lo que NO puede cambiar sin que esto se entere es que
      * el `<script>` siga recibiendo su contenido del constructor y no de otra
@@ -170,12 +170,8 @@ describe("app/RootDocument.tsx — anti-flash de tema (Task 9, mecanismo Task 31
     expect(scriptTag?.[0]).toMatch(/__html:\s*buildThemeBootstrapScript\(/);
     expect(
       scriptTag?.[0],
-      "el script de arranque dejó de recibir las precargas del arte oscuro (Ola A.1): sin ellas el LCP oscuro vuelve a 10,4 s",
-    ).toContain("EYE_PRELOADS");
-    expect(
-      scriptTag?.[0],
-      "el script de arranque dejó de recibir las precargas del arte claro (2026-08-17): desde que el HTML estático no emite los <img> de Aura, ésta es la única precarga que le queda al visitante claro",
-    ).toContain("AURA_PRELOADS");
+      "el script de arranque dejó de recibir las precargas del hero",
+    ).toContain("HERO_PRELOADS");
   });
 });
 

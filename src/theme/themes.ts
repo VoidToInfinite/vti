@@ -1,13 +1,12 @@
 import type { ThemeDefinition } from "./theme.types";
-import { color } from "./tokens/color";
-import { semanticLight, semanticDark } from "./tokens/semantic";
+import { semantic } from "./tokens/semantic";
 import { type as typeTokens } from "./tokens/type";
 import { space, inlineSpace } from "./tokens/space";
 import { radius } from "./tokens/radius";
 import { elevation } from "./tokens/elevation";
 import { zIndex } from "./tokens/zIndex";
 import { motion } from "./tokens/motion";
-import { glassLight, glassDark } from "./tokens/glass";
+import { glass } from "./tokens/glass";
 import { grid } from "./tokens/grid";
 import { focusRing } from "./tokens/focus";
 
@@ -23,7 +22,7 @@ import { focusRing } from "./tokens/focus";
  * Es una MUDANZA, no un rediseño: los cuatro valores son los mismos. Lo que
  * cambia es que ahora los dos temas comparten la MISMA referencia, así que
  * una divergencia silenciosa entre ramas ya no es representable (candado en
- * `themes.test.ts`, con `toBe`, el mismo criterio que ya ataba `palette`).
+ * `themes.test.ts`, con `toBe`).
  *
  * EN `em`, NO EN `px` (frente F, 2026-09-05), y con el MISMO valor a la raíz
  * por defecto: 37.5em = 600, 48em = 768, 62em = 992, 75em = 1200, todos
@@ -75,14 +74,12 @@ import { focusRing } from "./tokens/focus";
  * layout: son pistas de selección de pista para el navegador.
  */
 const breakPoint = {
-  sm: "screen and (min-width: 37.5em)",
   md: "screen and (min-width: 48em)",
-  lg: "screen and (min-width: 62em)",
-  xl: "screen and (min-width: 75em)",
 } as const;
 
 const shared = {
-  palette: color,
+  semantic,
+  glass,
   type: typeTokens,
   space,
   inlineSpace,
@@ -98,16 +95,12 @@ const shared = {
 export const basicLightTheme: ThemeDefinition = {
   name: "light",
   isLight: true,
-  semantic: semanticLight,
-  glass: glassLight,
   ...shared,
 };
 
 export const basicDarkTheme: ThemeDefinition = {
   name: "dark",
   isLight: false,
-  semantic: semanticDark,
-  glass: glassDark,
   ...shared,
 };
 

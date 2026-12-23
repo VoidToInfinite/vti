@@ -62,31 +62,19 @@ Cálido, íntimo, en segunda persona, de frases cortas y con gusto por la parado
 El español es la versión canónica: idioma por defecto del sitio, el que se prerrenderiza en el HTML, el de la metadata y el de los documentos legales. El inglés es una traducción fiel salvo **dos divergencias verificadas vigentes** (dos más se cerraron durante la implementación de la auditoría premium, ver abajo):
 
 1. **Tagline del pie.** ES: «Sigue siempre adelante.» (`Common.Footer.tagline`) — EN: «Together, we go beyond.» Son dos declaraciones de marca distintas, no una traducción la una de la otra.
-2. **Rol título/badge invertido en las identidades de Features.** En inglés, `title` lleva el sustantivo («Learning», «Imagination», «Gaming») y `badge` el verbo («Learn», «Create», «Play»); en español es al revés: `title` lleva el verbo («Aprende», «Imagina», «Juega») y `badge` el sustantivo («Aprendizaje», «Imaginación», «Juego»). Esto además se filtra al menú «Descubre» del navbar en español, que termina listando imperativos como si fueran nombres de destino.
+2. **Rol título/badge en Features — CERRADA el 2026-12-22.** Los títulos ingleses pasan a verbo (Learn, Imagine, Play), como los españoles (Aprende, Imagina, Juega).
 3. **Verbo de los CTA de Features — CERRADA el 2026-08-09.** EN usaba «Explore» y ES «Empieza a» («Empieza a aprender / imaginar / jugar»): un verbo de exploración frente a uno de inicio no prometen lo mismo, y la versión canónica era la que prometía de más. La Tarea 5 de la implementación de la auditoría alineó el ES con el EN: hoy ambos exploran — «Explora el aprendizaje / la imaginación / el juego» frente a «Explore Learning / Imagination / Gaming» (verificado contra `src/i18n/locales/{es,en}/home.json`). El destino de los tres CTA sigue siendo `#contact` (decisión 13, §10 — abierta).
 4. **Rayas EN sin equivalente en ES — CERRADA el 2026-08-09.** `home.json` en inglés usaba el em-dash (`—`) en 5 valores (`story.pillars.practice.body`, `features.gaming.body`, `contact.bodySecond`, `contact.ctaAria`, `contact.form.submitAria`) donde el ES equivalente, clave a clave, usaba dos puntos o coma — no eran traducciones de la misma puntuación, sino dos registros distintos para el mismo inciso. La Tarea 5 reescribió los 5 valores EN con la puntuación nativa del inciso en inglés (coma o dos puntos, fiel al ES de cada clave), dejando `home.json` en los dos idiomas a cero rayas. `legal.json` queda fuera de este cierre: el inglés legal se reescribió sin rayas por decisión del orquestador (3 incisos, sin pérdida de fidelidad normativa) y el español legal conserva sus 6 rayas como incisos RAE legítimos, exención nombrada en el candado de `locales.test.ts`.
 
-### Claro vs. oscuro: el tema como modo de contenido
+### Claro vs. oscuro
 
-**Nota de alcance (2026-08-12, Task 25 + fix wave C):** esta subsección y la tabla de abajo describen el estado de contenido PRE-unificación de temas. Las Tasks 15-16 del plan premium F1-F5 (2026-08-11, decisión D-C del dueño) unificaron el contenido entre los dos temas — hoy las cuatro secciones comparten un único árbol de copy/estructura; solo el vehículo (tarjeta vs. deck) y el arte de fondo siguen ramificando por tema. Ver `DESIGN.md` §4 para la tabla real vigente. La resincronización completa de esta sección (y de §2/§8/§9, mismo problema) quedó declarada explícitamente como seguimiento pendiente por la Task 25 (`task-25-report.md` §3) — fuera del alcance mecánico de esa tarea y de la fix wave C que añade esta nota; no se reescribe aquí para no duplicar la fuente de verdad de `DESIGN.md` §4.
-
-El tema no es solo una paleta: cada tema cambia qué contenido existe, no solo cómo se ve.
-
-| Sección | Claro | Oscuro |
-| --- | --- | --- |
-| Hero | Aura pastel, copia a la izquierda | Ojo cósmico, copia centrada |
-| Story | 4 tarjetas de pilar + statement | Deck de 6 diapositivas; cierra con nota |
-| Journey | Tarjeta con 6 pasos y ruta punteada | Deck de 8 diapositivas |
-| Features | Kicker + h2 + intro + 3 tarjetas con CTA | Solo kicker + 3 bloques (sin h2 ni intro) |
-| Contact | Chip de correo + CTA mailto + figura | Formulario + tarjeta de Discord + tarjeta de GitHub |
-
-Lectura de producto: el tema oscuro es la versión con más recorrido narrativo y más salidas reales (comunidad, código); el tema claro —el que ve todo el mundo por defecto, porque es el tema inicial del sitio— es la versión con menos.
+El tema es solo piel: mismo texto, mismas salidas y misma longitud. Cambian tintas e imágenes (`DESIGN.md` §2).
 
 ## 5. Mapa de mensajes por sección
 
 | Sección | Kicker (ES) | Mensaje central ES | Mensaje central EN |
 | --- | --- | --- | --- |
-| Hero | — (`Home.hero.kicker` se retiró, Task 14 del plan premium F3, 2026-08-11: sustituida por `Home.hero.tagline`, la línea descriptiva «Del vacío al infinito: un proyecto para aprender, imaginar y jugar.», que SÍ se renderiza bajo la marca, fuera del `<h1>`) | «Tu presente ya es tu futuro, solo falta que sigas definiéndolo.» + «Del vacío al infinito: un proyecto para aprender, imaginar y jugar.» | «Your present is already your future: you just have to keep defining it.» + «From the void to infinity: a project for learning, imagining and playing.» |
+| Hero | — | La marca. La frase «Del vacío al infinito: un proyecto para aprender, imaginar y jugar.» abre Story | The brand. «From the void to infinity: a project for learning, imagining and playing.» opens Story |
 | Story | «¿Por qué VoidToInfinite?» | «De la curiosidad a la creación.» | «From curiosity to creation.» |
 | Journey | «Inspiración» | «Tu viaje no tiene un último paso.» + «El destino no es el infinito. El viaje lo es.» | «Your journey has no final step.» + «The destination is not infinity. The journey is.» |
 | Features | «Características» | «Tres formas de seguir avanzando.» (unificado en los dos temas desde Task 15, 2026-08-11 — corregido 2026-08-12, fix wave C: esta fila seguía marcándolo "solo tema claro") | «Three ways to keep moving.» (unificado en los dos temas) |
@@ -124,13 +112,11 @@ Esto no es una declaración de intenciones: es descriptivamente cierto del propi
 - Los tres CTA de Features entregan un `mailto:` vía `#contact`. El verbo se alineó a «Explora…» el 2026-08-09 (rebaja la promesa incumplida: explorar ya no promete un producto que empezar), pero el destino real de los tres sigue siendo la decisión 13 (§10).
 - ~~GitHub y Discord solo existen en el tema oscuro; el pie no tiene enlaces sociales en ningún tema. El tema por defecto del sitio es el claro, así que la mayoría de visitantes nunca ve estos dos destinos.~~ **Resuelto parcialmente (Tarea 6, 2026-08-09):** el grupo «Comunidad» del navbar y del pie (Discord + GitHub) es visible en **los dos temas**, así que el tema por defecto ya no oculta estos dos destinos. Lo que sigue vigente: dentro de la sección Contacto en sí, las tarjetas de Discord/GitHub solo existen en la rama oscura (Tarea 6 no tocó `Contact.tsx`).
 - ~~El campo «Tu correo» del formulario de Contacto (tema oscuro) viene precargado con la dirección de VoidToInfinite, no con un campo vacío: la etiqueta dice «tuyo», el valor es el ajeno.~~ **Resuelto (Tarea 1, 2026-08-09):** el campo arranca vacío (`useState("")`), valida el formato antes de navegar y revela un panel de confirmación con la dirección real de VTI tras un envío válido — ver `PRODUCT.md` §6.
-- `LEGAL_ENTITY` (`src/config/legal.ts`) está entera en `POR_COMPLETAR`: las páginas legales están estructuralmente completas pero **no son publicables**, y los propios documentos lo declaran en su propio texto (ver notas de `/privacidad` y `/aviso-legal`).
+- ~~`LEGAL_ENTITY` (`src/config/legal.ts`) está entera en `POR_COMPLETAR` y las páginas legales no son publicables.~~ **Resuelto (2026-08-13, §10);** la nota de `/privacidad` que aún lo decía se retiró el 2026-12-23.
 
 **MEDIA**
 
-- Features en tema oscuro pierde el `<h2>` y la frase-tesis que sí tiene el tema claro.
 - El pie cuenta cosas distintas según el idioma (tagline divergente, §4).
-- Título y badge están invertidos entre idiomas en Features, lo que además afecta al menú «Descubre» del navbar en español, que lista imperativos como si fueran nombres de sección.
 - «VTI - SDK» aparece en navbar y pie sin que ningún texto del sitio explique qué es (decisión 14, §10).
 - Features tiene 12 bullets de beneficio (4 por cada uno de los tres bloques) y ninguno se apoya en una prueba verificable (decisión 15, §10).
 - ~~El inglés es invisible para los rastreadores: no hay rutas `/en` indexables (decisión 19, §10).~~ **Superado desde el 2026-08-18** (corregido aquí el 2026-09-28, al auditar el SEO contra producción): las tres rutas inglesas están en el sitemap, responden `index, follow` y llevan `hreflang` recíproco con `x-default`. El porqué está en el docblock de `app/sitemap.ts`; ver también la nota de la decisión 19.
@@ -144,13 +130,13 @@ Esto no es una declaración de intenciones: es descriptivamente cierto del propi
 
 ## 9. Recorrido del visitante y preguntas sin responder
 
-Orden real del DOM (`HomeSections.tsx`): **Story → Journey → Features → Contact**, precedido por Hero.
+Orden real del DOM desde el 2026-12-22: **Hero → Story → Features → Journey → Contact**. «¿Qué es VoidToInfinite?» salió de la portada el 2026-12-23 y es la página `/que-es` (`/en/what-is`), enlazada desde la barra, la hoja móvil y el pie.
 
-- **Hero:** nombre de marca + promesa emocional + línea descriptiva + un único CTA («Leer la historia»). La tagline de categoría que se probó dentro del `<h1>` el 2026-08-08 («Aprendizaje · Imaginación · Juego», `Home.hero.kicker`) se retiró el mismo día por decisión del usuario y quedó huérfana en los locales. Task 14 del plan premium F3 (2026-08-11) resolvió el hallazgo SEO de fondo (un `<h1>` que no describía de qué trataba el sitio): la clave `Home.hero.kicker` se retira y se sustituye por `Home.hero.tagline` («Del vacío al infinito: un proyecto para aprender, imaginar y jugar.» / «From the void to infinity: a project for learning, imagining and playing.», decisión D-A del dueño), renderizada bajo la marca, fuera del `<h1>`. El párrafo `Home.hero.support` («Aunque el infinito está en todas partes...») salió del hero y aterrizó en la apertura de Story, renombrado a `Home.story.support` — el pliegue a 375×812 queda marca + subtítulo + línea + CTA, medido dentro del viewport en los dos temas.
+- **Hero:** solo la marca, `VOID · TO · INFINITE`, cada palabra en una materia. La promesa, la línea descriptiva y el CTA «Leer la historia» abren Story.
 - **Story:** la mejor pieza de escritura del sitio; responde el «por qué» existe VoidToInfinite.
 - **Journey:** filosofía dirigida al visitante sobre su propio recorrido. Tras dos secciones seguidas de inspiración, empieza a pesar la pregunta implícita «¿y qué hacéis vosotros, concretamente?».
 - **Features:** la primera vez que el sitio suena a producto con funcionalidad — y es también su punto de fuga, porque su promesa más alta (hoy «Explora el aprendizaje / la imaginación / el juego», suavizada desde el «Empieza a…» original el 2026-08-09) sigue resolviendo en un simple `mailto:`.
-- **Contact:** tono cálido de cierre; en el tema claro, la sección en sí no muestra ninguna prueba de que el proyecto existe fuera de esta misma landing — pero desde la Tarea 6 (2026-08-09) el visitante ha podido cruzarse antes con el grupo «Comunidad» del navbar o del pie (Discord + GitHub, visibles en los dos temas), así que el dato ya no depende por completo de llegar a la rama oscura de esta sección.
+- **Contact:** tono cálido de cierre, con formulario, correo y enlace a la comunidad en los dos temas.
 
 Preguntas que el sitio deja sin responder al final del recorrido: ¿quiénes sois? ¿desde cuándo existe VoidToInfinite? ¿qué habéis hecho ya, concretamente? ¿el aprendizaje que se promete es un producto, es contenido, o es una intención? ¿qué es el SDK? ¿participar es gratis? ¿puedo unirme, y a qué exactamente?
 

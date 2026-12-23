@@ -53,8 +53,8 @@
             "legalNotice": "Legal Notice"
         },
         "ThemeToggle": {
-            "switchToLight": "Dark theme active: switch to light theme, which recomposes the whole page with the sections as cards and a shorter read",
-            "switchToDark": "Light theme active: switch to dark theme, which recomposes the whole page with the sections as slides and a longer read"
+            "switchToLight": "Dark theme active: switch to light theme",
+            "switchToDark": "Light theme active: switch to dark theme"
         },
         "SkipLink": {
             "label": "Skip to content"
@@ -69,6 +69,9 @@
             "home": {
                 "title": "Creative project in design and technology",
                 "description": "VoidToInfinite is Daniel Mosquera's creative project: learning and experimenting with design and technology while building a design system from scratch."
+            },
+            "about": {
+                "description": "Daniel Mosquera's personal creative project for learning and experimenting with design and technology. Its centrepiece is a design system in the making."
             }
         }
     },

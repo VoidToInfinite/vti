@@ -3,6 +3,11 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { renderWithProviders, screen } from "@/test/test-utils";
 import { basicDarkTheme, basicLightTheme } from "@/theme/themes";
 import { contrastRatio } from "@/theme/tokens/contrast";
+import {
+  semanticDark,
+  semanticLight,
+  type SemanticColors,
+} from "@/theme/tokens/semantic";
 import { Field, Input } from "./Input";
 
 /** Mismo patrón que Button.test.tsx/Navbar.test.tsx: lee el CSSOM real
@@ -408,10 +413,10 @@ describe("Input / Field", () => {
         // SELECTOR, pero sí dos puntos en cada declaración: filtrar por
         // `includes(":")` descartaba justo la que se busca.
         const reposo = reglas.find((regla) =>
-          /border:\s*1px\s+solid\s+oklch\(/.test(regla),
+          /border:\s*1px\s+solid\s+var\(/.test(regla),
         );
         const colorReposo = (reposo?.match(
-          /border:\s*1px\s+solid\s+(oklch\([^)]+\))/,
+          /border:\s*1px\s+solid\s+(var\([^)]+\))/,
         ) ?? [])[1];
         const colorFoco = colorDe(bloqueFocus as string);
 
@@ -421,9 +426,12 @@ describe("Input / Field", () => {
         ).toBeTruthy();
         expect(colorFoco, "no se leyó el color del borde en foco").toBeTruthy();
 
-        const relleno = theme.semantic.surface;
-        const cReposo = contrastRatio(colorReposo as string, relleno);
-        const cFoco = contrastRatio(colorFoco, relleno);
+        const colores = theme.isLight ? semanticLight : semanticDark;
+        const valor = (variable: string): string =>
+          colores[variable.slice(8, -1) as keyof SemanticColors];
+        const relleno = colores.surface;
+        const cReposo = contrastRatio(valor(colorReposo as string), relleno);
+        const cFoco = contrastRatio(valor(colorFoco), relleno);
 
         // Reposo por encima del umbral de 1.4.11 para el contorno de un
         // control, y foco estrictamente por encima del reposo.

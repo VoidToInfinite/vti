@@ -78,7 +78,7 @@ describe("selección del censo por entorno de build", () => {
  * sintéticos, más la AUDITORÍA COMPLETA del censo versionado. Y cuando la
  * máquina tiene un `out/` a mano —la del desarrollador, no la de CI— el
  * último bloque compara además el build real contra ese censo. Mismo patrón
- * que `check-dark-art-weight.test.mjs` y `detect-anti-patterns.test.mjs` con
+ * que `check-text-contrast.test.mjs` y `detect-anti-patterns.test.mjs` con
  * sus scripts.
  *
  * VALIDADO CON BUG INYECTADO, uno por candado, sobre el build servido en

@@ -1,232 +1,388 @@
 "use client";
 
 import type { ReactElement } from "react";
-import styled, { css } from "styled-components";
 import { useTranslation } from "react-i18next";
-import { FOOTER_DARK_BG } from "@/components/layout/Footer/footer.layers";
-import { StarField } from "@/components/scenes/starField/StarField";
-import { useReveal } from "@/hooks/useReveal";
-import { useTheme } from "@/theme/ThemeProvider";
-import { motion } from "@/theme/tokens/motion";
+import styled, { css } from "styled-components";
+import { Layers } from "@/components/scenes/materia/Layers";
+import {
+  clearPlates,
+  grain,
+  skinImage,
+} from "@/components/scenes/materia/materia.styles";
+import { dark } from "@/theme/dark";
+import { broad, grid, medium, wide } from "@/theme/tokens/grid";
+import { materia, materiaInk } from "@/theme/tokens/materia";
+import { space } from "@/theme/tokens/space";
+import { type } from "@/theme/tokens/type";
+import { FIGURE_LAYERS, VISION_LAYERS } from "./about.layers";
+import { oddHour } from "./aboutHour";
 
-/**
- * Sección «¿Qué es VoidToInfinite?» — el bloque de hechos citable (F3.3, F3.4
- * y F3.5 del plan premium, 2026-08-13).
- *
- * HUBO OTRA `About` AQUÍ, Y SE ELIMINÓ. La spec
- * `2026-07-28-landing-v2-secciones-design.md` (D1) retiró una sección `About`
- * que ocupaba EXACTAMENTE esta posición, entre `Features` y `Contact`. Su
- * motivo: "el mockup no tiene sección About; su función de declaración de
- * marca la cubre el tagline del footer". Ese motivo sigue siendo válido para
- * lo que aquella sección hacía — y por eso esta NO lo hace.
- *
- * La diferencia no es cosmética: aquella era una DECLARACIÓN DE MARCA, que en
- * efecto ya vive en el pie. Esta es un BLOQUE DE HECHOS VERIFICABLES, que no
- * existe en ninguna otra parte del sitio y que el mockup no podía prever
- * porque su encargo es posterior (F3.3 del plan premium, con los datos de la
- * Fase 0 que el dueño no había aportado cuando se dibujó el mockup). D1 no se
- * ignora: se enmienda a propósito, con el motivo escrito y con el mockup
- * dejando de ser la fuente de verdad SOLO para este bloque.
- *
- * POR QUÉ ES UNA SECCIÓN PROPIA Y NO UN BLOQUE DENTRO DE STORY. Story ramifica
- * en dos vehículos —tarjeta acotada en claro, deck de diapositivas en
- * oscuro— y meter contenido nuevo ahí obliga a operar las dos ramas a la vez,
- * que es exactamente el coste que `CLAUDE.md` §5.1 avisa. Una sección nueva es
- * código aislado: no toca ninguna de las cuatro existentes.
- *
- * FONDO DE ESTRELLAS DESDE EL 2026-09-13, por decisión del dueño: About lleva
- * el MISMO fondo que el pie -- su color por tema (`FOOTER_DARK_BG` en oscuro,
- * `semantic.surfaceSunken` en claro) y el mismo campo de 24 estrellas
- * titilantes (`StarField`, extraído del `Footer` para montarse en los dos
- * sitios). Como About va justo antes del pie, las dos piezas se leen como una
- * sola banda estrellada; el haz (`SectionBeam`) sigue marcando la costura con
- * el pie. El color no se ramifica por sección: se decide con la misma regla que
- * `ScFooter`, y `About.test.tsx` compara las dos declaraciones en cada tema
- * para que no puedan divergir (regla 13 de `RULES.md`). Lo que sigue de esta
- * sección NO cambia: el contenido es uno solo, sin deck y sin rama por tema;
- * lo único que conoce el tema es el fondo, igual que en el pie.
- *
- * POR QUÉ ES PLANA A PROPÓSITO (el contenido; el fondo, ver el párrafo
- * anterior). Es la única sección del sitio sin escena ilustrada, sin deck y
- * sin ramificación de contenido por tema — y eso no es una carencia, es el
- * vehículo correcto para lo que hace:
- *
- *   1. Es un bloque de HECHOS VERIFICABLES, no de narrativa. El contrato de
- *      F3.3 es que sea citable por un buscador o un asistente; una diapositiva
- *      que aparece con scroll no lo es, un `<h2>` seguido de sus `<p>` sí.
- *   2. Tras Story, Journey y Features —tres secciones cargadas y la tercera
- *      rejilla consecutiva que las auditorías del 2026-08-08 señalaron—, un
- *      bloque tranquilo es un cambio de ritmo, no un hueco.
- *   3. Desde la unificación de contenido (Tasks 15-16, D-C) el tema es piel.
- *      Esta sección lleva esa decisión al extremo honesto: el mismo contenido
- *      en los dos temas, porque un hecho no cambia según el tema. La piel sí
- *      cambia desde el 2026-09-13, y solo en el fondo: la del pie.
- *
- * VERACIDAD, que aquí no es un adorno. Cada afirmación del copy sale de una
- * respuesta del dueño registrada en `PRODUCT.md` §10 (puntos 12, 14, 15, 16
- * y 21) y ninguna se puede escribir «porque queda bien». El texto actual es
- * el que el dueño entregó el 2026-09-13 (cinco párrafos), pasado por una
- * revisión de estilo que conserva sus afirmaciones y concreta las vagas: su
- * «respetuosa con quien la visita» se sostiene con los tres hechos de
- * privacidad que ya estaban atados por test. Ese texto ya no nombra el año
- * de inicio (punto 17), y el candado de cifras lo admite sin exigirlo:
- *
- *   - NO se afirma que exista una plataforma: el punto 12 dice que no existe.
- *   - NO se enlaza `dev.voidtoinfinite.com` como prueba: se verificó el
- *     2026-08-13 y es un placeholder sin contenido. Se menciona el SDK como
- *     recorrido EN CONSTRUCCIÓN («se está construyendo»), que es lo que es.
- *   - NO hay cifras de comunidad, descargas ni usuarios: el punto 21 dice que
- *     no existen y la regla es que no se inventan. La ausencia de prueba
- *     social fabricada es de lo poco que las tres auditorías elogian sin
- *     reservas.
- *   - La afirmación de privacidad es la única del sitio comprobable con el
- *     código delante, y está atada por `no-external-hosts.test.ts`.
- *
- * `padding`: el término INLINE lee `inlineSpace`, no `space` (ver su docblock
- * en `tokens/space.ts`): con la raíz por defecto vale exactamente lo mismo, y
- * con la fuente al 200 % deja de doblarse cuando el viewport ya no da más de
- * sí. El término de BLOQUE sigue en `space`: la altura no compite con el
- * viewport.
- */
+/** Lo que ocupa la barra flotante por encima del cartel, con su aire. */
+const BAR = `calc(var(--nav-height) + var(--nav-gap) + ${space[4]})`;
 
-/* Fondo: la MISMA regla que `ScFooter` (`Footer.tsx`) -- casi negro del pie en
-   oscuro y `surfaceSunken` en claro --, con `$dark` decidido igual que allí
-   (`themeName === "dark"`). `position: relative` ya estaba y ahora además
-   ancla el campo de estrellas (`position: absolute; inset: 0`) a esta sección. */
-const ScAbout = styled.section<{ $dark: boolean }>`
-  position: relative;
-  z-index: 2;
-  display: grid;
-  /* Pista UNICA declarada, y declarada como minmax(0, 1fr) (WCAG 2.1 SC 1.4.4,
-     critica externa #13). Sin grid-template-columns esta seccion creaba una
-     pista IMPLICITA de tamano auto, cuyo minimo es el min-content de su
-     contenido: con la raiz al 200% el h2 aportaba 412px de min-content dentro
-     de una caja de 294px y la pista crecia con el -- texto fuera del viewport
-     sin scroll horizontal que lo recupere (html declara overflow-x: clip,
-     regla 21). Una pista auto se estira igualmente hasta llenar el hueco libre
-     cuando cabe, asi que a raiz 16px el ancho no cambia (342px antes y
-     despues); lo unico que cambia es su minimo. */
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  /* overflow-wrap se hereda: una declaracion aqui cubre el h2 y los tres
-     parrafos. Sin ella, acotar la pista solo mueve el recorte -- el termino de
-     marca del titulo sigue siendo mas ancho que su caja al 200%.
-
-     El valor pasa de break-word a anywhere en la critica #19, por el mismo
-     motivo y con la misma medicion que documenta ScStory. */
-  overflow-wrap: anywhere;
-  ${({ $dark, theme }) =>
-    $dark
-      ? css`
-          background-color: ${FOOTER_DARK_BG};
-        `
-      : css`
-          background-color: ${theme.data.semantic.surfaceSunken};
-        `}
-  padding: ${({ theme }) => theme.data.space[9]}
-    ${({ theme }) => theme.data.inlineSpace[5]};
+/** Campo azul del cartel. El tono por tema llega en `--field`: un selector de
+ *  tema aquí no casaría dentro de `oddHour`, que ya empieza por `:root`. */
+const blueField = css`
+  background: var(--field) ${grain};
+  color: ${materiaInk.cream};
 `;
 
-/* `position: relative` SIN `z-index`: con el campo de estrellas absoluto como
-   hermano ANTERIOR en el DOM, los dos quedan posicionados con `z-index: auto`
-   en el mismo paso de pintado, y ahí el orden del marcado decide -- el texto
-   por encima de las estrellas. Sin posicionar, este bloque se pintaría ANTES
-   que las estrellas (orden de pintado de CSS 2.1, `task/lessons.md`,
-   2026-08-07). No hace falta un `z-index` literal nuevo. */
-const ScInner = styled.div`
+/** Contorno del color del papel: separa el rótulo de los puntos del arte. */
+const outline = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [0.7, 0.7],
+  [-0.7, 0.7],
+  [0.7, -0.7],
+  [-0.7, -0.7],
+]
+  .map(([x, y]) => `${x * 0.018}em ${y * 0.018}em ${materia.canvas}`)
+  .join(", ");
+
+/*
+ * Un solo contenido y dos composiciones. Horas pares: papel a la izquierda,
+ * franja vertical y campo azul a la derecha. Horas impares: rótulo de lado a
+ * lado sobre el arte y campo azul debajo. En pantallas estrechas las dos
+ * apilan papel, franja y azul. En la de horas pares el lienzo se ajusta
+ * también al alto (`--s`), para que el cartel entre entero en la pantalla.
+ */
+const ScPoster = styled.section`
+  --field: ${materiaInk.blue};
+
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.data.space[5]};
-  width: 100%;
-  max-width: 66ch;
+  isolation: isolate;
+  display: grid;
+  grid-template: "title" auto "intro" auto "stripe" auto "kit" 1fr / minmax(
+      0,
+      1fr
+    );
+  min-height: 100svh;
+  overflow: clip;
+  background-position: top;
+  background-size: 100vw auto;
+  color: ${materia.ink};
+  font-size: ${type.canvas.poster};
+  font-weight: 500;
+  line-height: 1.5;
+  hyphens: manual;
+  ${skinImage("papel")}
 
-  /* Entrada por opacidad y desplazamiento, las dos únicas propiedades que el
-     sistema anima. El estado base es el VISIBLE: si el JavaScript no llega a
-     ejecutarse, el texto se lee igual -- el mismo criterio que el fallback de
-     scripting none en GlobalStyles. Un bloque de hechos que depende de un
-     observador para existir no es citable.
+  /* De noche el azul baja para no deslumbrar. */
+  ${dark(`--field: color-mix(in srgb, ${materiaInk.blue} 55%, ${materia.canvas});`)}
 
-     Sin comillas de ningún tipo en este comentario: un backtick cierra el
-     template y rompe el build (lección repetida tres veces en este repo). */
-  opacity: 1;
-  transform: none;
+  p {
+    max-width: ${grid.measure};
+  }
 
-  @media (prefers-reduced-motion: no-preference) {
-    &[data-revealed="false"] {
-      opacity: 0;
-      transform: translateY(16px);
-    }
+  ${wide} {
+    --s: min(100vw / 1440, 100svh / 900);
 
-    &[data-revealed="true"] {
-      opacity: 1;
-      transform: none;
-      transition:
-        opacity ${motion.duration.slow} ${motion.easing.decelerate},
-        transform ${motion.duration.slow} ${motion.easing.decelerate};
+    grid-template:
+      "title stripe kit" auto
+      "intro stripe kit" 1fr / minmax(0, 976fr)
+      minmax(0, 64fr) minmax(0, 400fr);
+
+    ${oddHour} {
+      --s: calc(100vw / 1440);
+
+      grid-template:
+        "title title" 1fr
+        "stripe stripe" auto
+        "intro kit" auto / minmax(0, 656fr) minmax(0, 784fr);
     }
   }
 `;
 
-/* SIN KICKER, y no por olvido: la primera versión de esta sección llevaba uno
-   («En corto») y lo cazó el detector de anti-patrones — un kicker fuera de
-   Story y Features es un tercero, y la dieta de kickers es decisión sancionada
-   del dueño (D-E). Se retiró en vez de pedir excepción: el propio h2 es una
-   pregunta que ya dice qué es el bloque, así que el kicker no añadía
-   información, solo una línea más antes del contenido. */
-
-/* `h2` explícito: el reset global de `GlobalStyles` lleva `h1..h6` a
-   `font-size: 1em`, así que un encabezado sin tamaño propio se pinta a
-   tamaño de cuerpo -- el mismo defecto que la Task 3 arregló en la 404. */
-const ScTitle = styled.h2`
+const ScTitle = styled.h1`
+  position: relative;
+  z-index: 1;
+  grid-area: title;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin: 0;
-  color: ${({ theme }) => theme.data.semantic.text};
-  font-size: ${({ theme }) => theme.data.type.scale.h2.size};
-  font-weight: ${({ theme }) => theme.data.type.scale.h2.weight};
-  line-height: ${({ theme }) => theme.data.type.scale.h2.lineHeight};
-  letter-spacing: ${({ theme }) => theme.data.type.scale.h2.tracking};
+  padding: ${BAR} var(--m) ${space[4]};
+  font: 400 ${type.canvas.posterLead} / ${type.leading.print} ${type.fontPrint};
+  overflow-wrap: normal;
+  text-shadow: ${outline};
+  ${clearPlates}
+
+  ${oddHour} {
+    justify-content: space-between;
+    min-height: 74vw;
+
+    ${medium} {
+      min-height: 68vw;
+    }
+  }
+
+  ${wide} {
+    padding-bottom: calc(24 * var(--s));
+
+    ${oddHour} {
+      min-height: calc(580 * var(--s));
+      padding-bottom: 0;
+    }
+  }
 `;
 
-const ScParagraph = styled.p`
-  margin: 0;
-  color: ${({ theme }) => theme.data.semantic.textMuted};
-  font-size: ${({ theme }) => theme.data.type.scale.body.size};
-  line-height: ${({ theme }) => theme.data.type.scale.body.lineHeight};
+const ScName = styled.span`
+  font-size: ${type.canvas.posterName};
+  line-height: 1.05;
+  white-space: nowrap;
+  ${clearPlates}
+
+  ${medium} {
+    width: min-content;
+    font-size: ${type.canvas.posterSplitNarrow};
+    white-space: normal;
+
+    ${oddHour} {
+      width: auto;
+      font-size: ${type.canvas.posterName};
+      white-space: nowrap;
+    }
+  }
+
+  ${wide} {
+    font-size: ${type.canvas.posterSplit};
+
+    ${oddHour} {
+      font-size: ${type.canvas.posterName};
+    }
+  }
 `;
 
-/* Orden de lectura de los párrafos del bloque, uno por clave de
-   `Home.about` (todas salvo `title`). `About.test.tsx` compara los `<p>`
-   pintados, en orden, contra las claves del JSON en los dos idiomas: una
-   clave nueva sin pintar, o una pintada sin copy, se pone en rojo. */
-const ABOUT_PARAGRAPH_KEYS = [
-  "what",
-  "approach",
-  "sdk",
-  "status",
-  "proof",
-] as const;
+const ScIntro = styled.div`
+  grid-area: intro;
+  display: grid;
+  gap: ${space[4]};
+  align-content: start;
+  padding: 0 var(--m) ${space[5]};
+
+  ${medium} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: ${space[5]};
+    padding-right: 28vw;
+    padding-bottom: ${space[6]};
+
+    ${oddHour} {
+      padding-right: var(--m);
+    }
+  }
+
+  ${wide} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: ${space[4]};
+    padding-right: calc(230 * var(--s));
+
+    ${oddHour} {
+      padding-block: ${space[5]};
+      padding-right: calc(28 * var(--s));
+      ${blueField}
+    }
+  }
+
+  ${broad} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(36 * var(--s));
+
+    ${oddHour} {
+      gap: calc(32 * var(--s));
+    }
+  }
+`;
+
+const ScStripe = styled.i`
+  grid-area: stripe;
+  min-height: ${space[5]};
+  background: ${materiaInk.pink} ${grain};
+
+  ${oddHour} {
+    min-height: ${space[3]};
+  }
+`;
+
+const ScKit = styled.div`
+  grid-area: kit;
+  display: grid;
+  gap: ${space[4]} ${space[6]};
+  align-content: start;
+  padding: ${space[4]} var(--m) ${space[6]};
+  ${blueField}
+
+  ${medium} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: ${space[5]};
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+
+    > :first-child p {
+      max-width: none;
+    }
+  }
+
+  ${wide} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: ${space[5]};
+    padding: ${BAR} calc(100vw / 36) ${space[4]};
+
+    ${oddHour} {
+      gap: ${space[4]};
+      padding: ${space[5]} var(--m) ${space[5]} calc(20 * var(--s));
+    }
+  }
+
+  ${broad} {
+    ${oddHour} {
+      grid-template-columns: minmax(0, 380fr) minmax(0, 268fr);
+      grid-template-rows: auto 1fr;
+      column-gap: calc(32 * var(--s));
+
+      > :first-child {
+        grid-area: 1 / 1 / 3;
+      }
+    }
+  }
+`;
+
+const ScKitTitle = styled.h2`
+  margin: 0 0 ${space[2]};
+  font: 400 ${type.canvas.posterKit} / ${type.leading.kit} ${type.fontPrint};
+`;
+
+const ScStatus = styled.p`
+  font-weight: 700;
+`;
+
+/** Figura, de pie sobre el borde inferior y a caballo de la franja. */
+const ScFigure = styled.div`
+  --u: calc(100vw / 1168);
+
+  position: absolute;
+  right: 2.6vw;
+  bottom: -2.8vw;
+  display: none;
+  grid-area: title / title / intro / intro;
+  width: calc(305 * var(--u));
+  height: calc(860 * var(--u));
+  pointer-events: none;
+
+  img {
+    mix-blend-mode: var(--e-plate-blend);
+  }
+
+  ${medium} {
+    display: block;
+
+    ${oddHour} {
+      display: none;
+    }
+  }
+
+  ${wide} {
+    --u: calc(0.92 * var(--s));
+
+    right: calc(-85 * var(--s));
+    bottom: calc(-10 * var(--s));
+  }
+`;
+
+/** Orbe u ojo detrás del rótulo. En escritorio cuelga del borde de la franja,
+ *  que lo recorta; en estrecho las manos se pierden antes del texto. */
+const ScVision = styled.div`
+  position: absolute;
+  inset: auto -7.7vw -8vw;
+  display: none;
+  grid-area: title;
+  aspect-ratio: 1640 / 923;
+  pointer-events: none;
+
+  ${oddHour} {
+    display: block;
+  }
+
+  img {
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  img[src*="manos"] {
+    mask-image: linear-gradient(black 68%, transparent 88%);
+  }
+
+  ${medium} {
+    inset-inline: -6vw;
+    bottom: -3vw;
+  }
+
+  ${wide} {
+    --u: var(--s);
+
+    inset: 0;
+    aspect-ratio: auto;
+    overflow: clip;
+
+    img {
+      top: calc(100% + (var(--y) - 580) * var(--u));
+      left: calc(var(--x) * var(--u));
+      width: calc(var(--w) * var(--u));
+    }
+
+    img[src*="manos"] {
+      mask-image: none;
+    }
+  }
+`;
+
+/** Punto por el que el nombre puede partirse en dos líneas. */
+const BREAK_AFTER = "VoidTo";
 
 export function About(): ReactElement {
   const { t } = useTranslation("home");
-  const { ref, revealed } = useReveal<HTMLDivElement>();
-  const { themeName } = useTheme();
-
+  const title = t("Home.about.title");
+  const [lead, rest] = title.split(BREAK_AFTER);
   return (
-    <ScAbout
+    <ScPoster
       id="about"
       aria-labelledby="about-title"
-      $dark={themeName === "dark"}
     >
-      <StarField />
-      <ScInner
-        ref={ref}
-        data-revealed={revealed}
+      {/* Con el `<wbr>` hay lectores que anuncian «VoidTo Infinite». */}
+      <ScTitle
+        id="about-title"
+        aria-label={title}
       >
-        <ScTitle id="about-title">{t("Home.about.title")}</ScTitle>
-        {ABOUT_PARAGRAPH_KEYS.map((key) => (
-          <ScParagraph key={key}>{t(`Home.about.${key}`)}</ScParagraph>
-        ))}
-      </ScInner>
-    </ScAbout>
+        <span>{lead}</span>
+        <ScName>
+          {BREAK_AFTER}
+          <wbr />
+          {rest}
+        </ScName>
+      </ScTitle>
+      <ScIntro>
+        <p>{t("Home.about.what")}</p>
+        <p>{t("Home.about.approach")}</p>
+      </ScIntro>
+      <ScStripe aria-hidden="true" />
+      <ScKit>
+        <div>
+          <ScKitTitle>{t("Home.about.kit")}</ScKitTitle>
+          <p>{t("Home.about.sdk")}</p>
+        </div>
+        <ScStatus>{t("Home.about.status")}</ScStatus>
+        <p>{t("Home.about.proof")}</p>
+      </ScKit>
+      <ScFigure aria-hidden="true">
+        <Layers layers={FIGURE_LAYERS} />
+      </ScFigure>
+      <ScVision aria-hidden="true">
+        <Layers layers={VISION_LAYERS} />
+      </ScVision>
+    </ScPoster>
   );
 }

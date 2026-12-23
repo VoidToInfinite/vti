@@ -4,7 +4,7 @@ import { themes } from "./themes";
 describe("themes", () => {
   it("light y dark exponen los grupos de token nuevos", () => {
     for (const t of [themes.light, themes.dark]) {
-      expect(t.semantic.brand).toMatch(/^oklch\(/);
+      expect(t.semantic.brand).toBe("var(--c-brand)");
       expect(t.space[5]).toBe("1.5rem");
       expect(t.motion.easing.standard).toContain("cubic-bezier");
       expect(t.type.scale.h1.size).toBe("2.5rem");
@@ -59,7 +59,7 @@ describe("themes", () => {
     const RAIZ_DE_FABRICA_PX = 16;
 
     /** El ancho en píxeles que cada escalón tenía y tiene que seguir teniendo. */
-    const EQUIVALENCIA_PX = { sm: 600, md: 768, lg: 992, xl: 1200 } as const;
+    const EQUIVALENCIA_PX = { md: 768 } as const;
 
     (
       Object.keys(EQUIVALENCIA_PX) as Array<keyof typeof EQUIVALENCIA_PX>
@@ -96,16 +96,12 @@ describe("themes", () => {
    * (mismos valores) no habría bastado como candado: era exactamente lo que
    * cumplían las dos copias duplicadas mientras nadie tocara una sola de
    * ellas. `toBe` exige la MISMA referencia, es decir, que el bloque viva en
-   * `shared` y no pueda divergir por construcción -- el mismo criterio con el
-   * que ya estaba atada `palette` justo aquí abajo.
+   * `shared` y no pueda divergir por construcción.
    */
   it("los dos temas comparten la MISMA referencia de breakPoint (vive en shared, no duplicado por tema)", () => {
     expect(themes.light.breakPoint).toBe(themes.dark.breakPoint);
     expect(themes.light.breakPoint).toEqual({
-      sm: "screen and (min-width: 37.5em)",
       md: "screen and (min-width: 48em)",
-      lg: "screen and (min-width: 62em)",
-      xl: "screen and (min-width: 75em)",
     });
   });
 
@@ -115,8 +111,7 @@ describe("themes", () => {
     expect(lightKeys).toEqual(darkKeys);
   });
 
-  it("los nuevos grupos de paleta y grid son consistentes entre temas (tokens compartidos)", () => {
-    expect(themes.light.palette).toBe(themes.dark.palette);
+  it("los nuevos grupos de grid y zIndex son consistentes entre temas (tokens compartidos)", () => {
     expect(themes.light.grid).toEqual(themes.dark.grid);
     expect(themes.light.zIndex).toEqual(themes.dark.zIndex);
   });

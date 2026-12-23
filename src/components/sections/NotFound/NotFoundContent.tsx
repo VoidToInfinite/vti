@@ -6,13 +6,9 @@ import { useTranslation } from "react-i18next";
 import { navLocale } from "@/config/navigation";
 import { routePath } from "@/config/site";
 import styled from "styled-components";
+import { skinImage } from "@/components/scenes/materia/materia.styles";
 import { Button } from "@/components/ui/Button/Button";
 import { Typography } from "@/components/ui/Typography/Typography";
-import {
-  ctaGradient,
-  gradientShift,
-} from "@/components/layout/Brand/BrandName";
-import { AMBIENT } from "@/motion/vocabulary";
 
 /*
  * Cuerpo de cliente de la 404 (auditoria SEO 2026-08-08, mismo patron que
@@ -153,74 +149,21 @@ const ScMain = styled.main`
    reenvía `className` a `ScTypography` (`Typography.tsx`: el componente
    desestructura `className` y lo pasa explícito), así que esta capa solo
    añade el color, sin reimplementar tamaño/peso/interlineado. */
-const ScMessage = styled(Typography)`
-  color: ${({ theme }) => theme.data.semantic.textMuted};
+/** La figura de papel de «Aprende»: enlaza la 404 con la portada. */
+const ScFigure = styled.div`
+  flex: none;
+  width: 6.5rem;
+  aspect-ratio: 523 / 1156;
+  background-size: 100% 100%;
+  ${skinImage("aprende-figura")}
 `;
 
-/*
- * LA SALIDA SE PARECE A LAS OTRAS DOS SALIDAS DEL SITIO (crítica externa
- * #15, hallazgo C 4).
- *
- * LO MEDIDO: este CTA se pintaba con el relleno sólido por defecto de
- * `Button` (`oklch(0.737 0.158 235.851)`, `padding: 0 24px`) mientras que el
- * botón primario real del sitio -- el «Leer la historia» del hero
- * (`ScCtaPrimary`, `Hero.tsx`) y el de envío de Contacto (`ScSubmitButton`,
- * `Contact.tsx`) -- lleva `ctaGradient` y `padding: 0 32px`. Dos acciones
- * primarias con dos aspectos distintos: quien aterriza en un error ve un
- * botón que no ha visto en ninguna otra parte del sitio, justo cuando lo que
- * necesita es reconocer que sigue dentro de él.
- *
- * SE COMPONE, NO SE COPIA. El degradado no se vuelve a escribir: se importa
- * `ctaGradient` de `BrandName.tsx`, la MISMA fuente que consumen los otros
- * dos -- con su parada de 65 % resuelta por rama para pasar AA sobre
- * `semantic.onBrand`, medida y con candado en `BrandName.contrast.test.ts`.
- * El `padding` no se escribe tampoco: sale de `size="lg"` (`space[6]`), el
- * mismo tamaño que usa el CTA del hero.
- *
- * LA FORMA ES LA DE CONTACTO, no la del hero, y la diferencia es deliberada:
- * el hero mete el degradado DENTRO de `prefers-reduced-motion: no-preference`
- * (bajo `reduce` su CTA vuelve al relleno sólido), Contacto lo declara fuera
- * y apaga solo la animación. Aquí manda el mismo motivo que la corrección:
- * bajo `reduce` esta salida tiene que seguir siendo reconocible como la
- * acción primaria del sitio, así que pierde el movimiento y conserva el
- * degradado estático. Los dos casos pasan AA -- el sólido está auditado en
- * `contrast.test.ts` y el degradado en `BrandName.contrast.test.ts` --, así
- * que la elección es de identidad visual, no de contraste.
- *
- * NO se copia `ctaGlow` (el resplandor pulsante del hero): es una llamada de
- * atención para la primera pantalla de la portada, no para una página de
- * error, y además no está exportado -- traerlo aquí obligaría a tocar
- * `Hero.tsx`.
- *
- * El `:hover` reafirma `ctaGradient` con el MISMO selector que declara
- * `Button.tsx` en su variante `solid` (`&:hover:not(:disabled)`): esa regla
- * usa la propiedad ABREVIADA `background`, que resetea `background-image` a
- * `none`: sin esta reafirmación el degradado desaparecía al pasar el cursor.
- * Lección ya pagada dos veces en el repo (`task/lessons.md` 2026-07-26, y los
- * docblocks de `ScCtaPrimary`/`ScSubmitButton`); se aplica igual aquí porque
- * es el mismo primitivo y el mismo orden de inyección.
- */
-const ScBackHome = styled(Button)`
-  ${ctaGradient}
+const ScTitle = styled(Typography)`
+  font-family: ${({ theme }) => theme.data.type.fontPaper};
+`;
 
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ${gradientShift} ${AMBIENT.floatMs}ms linear infinite alternate;
-  }
-
-  /* SIN COMILLAS DE NINGÚN TIPO en este comentario: vive DENTRO del template
-     literal de styled-components, donde un backtick lo cierra y rompe el
-     build (regla 23 de RULES.md, task/lessons.md 2026-07-25 y 2026-08-16).
-     El apagado explícito no confía en el colapso global: el reset de
-     GlobalStyles fuerza animation-iteration-count: 1, que no detiene una
-     animación infinita -- la deja parada en un fotograma arbitrario. Mismo
-     guard, y por el mismo motivo, que ScSubmitButton en Contact.tsx. */
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-
-  &:hover:not(:disabled) {
-    ${ctaGradient}
-  }
+const ScMessage = styled(Typography)`
+  color: ${({ theme }) => theme.data.semantic.textMuted};
 `;
 
 export function NotFoundContent(): ReactElement {
@@ -246,7 +189,8 @@ export function NotFoundContent(): ReactElement {
           `as` explícito -- `variant="h1"` ya resuelve por defecto al
           elemento `<h1>` real (`defaultElement`, `Typography.tsx`), mismo
           heading semántico que antes. */}
-      <Typography variant="h1">{t("notFound.title")}</Typography>
+      <ScFigure aria-hidden="true" />
+      <ScTitle variant="h1">{t("notFound.title")}</ScTitle>
       <ScMessage variant="body">{t("notFound.message")}</ScMessage>
       {/*
        * Salida como ACCIÓN CLARA (Task 35, punto 1 del brief), no un enlace
@@ -258,20 +202,12 @@ export function NotFoundContent(): ReactElement {
        * docblock de `PRESS` en `vocabulary.ts`: `activeScale: 0.98`,
        * `durationMs: 100`, la misma curva), además de fondo sólido, radio,
        * halo de foco y hover-lift, sin reinventar nada de eso aquí.
-       * `forwardedAs={Link}`, no `as={Link}`: navegación de cliente real
+       * `as={Link}`: navegación de cliente real
        * dentro del export estático (`output: "export"`, ver CLAUDE.md), igual
        * que el enlace que sustituye -- `Button` ya soporta esta forma (su
        * propio docblock: "Override del elemento. as='a' + href para CTAs que
        * navegan").
        *
-       * `as` pasó a `forwardedAs` al envolver `Button` con `styled()` (ver el
-       * docblock de `ScBackHome`), y NO es un detalle de estilo: es el gotcha
-       * que `Hero.tsx` ya documenta medido en este repo -- con `as` en una
-       * capa `styled(Button)`, styled-components lo intercepta y renderiza el
-       * elemento PELADO con la clase del envoltorio, descartando `Button`
-       * entero (tamaños, variantes, `ScLabel`, spinner). `forwardedAs` se lo
-       * entrega a `Button` por su propio prop, que es quien sabe qué hacer
-       * con él.
        */}
       {/* La salida conserva el IDIOMA de la URL que fallo (critica externa
           #13): desde esta misma ola `/en/lo-que-sea` responde en ingles, y
@@ -280,21 +216,17 @@ export function NotFoundContent(): ReactElement {
           correccion arreglo. Mismo camino que LegalHeader/LegalDocument:
           `routePath` + `navLocale`, sin literales "/en".
 
-          NO lleva `prefetch={false}` como los otros seis <Link> del sitio, y
-          no por olvido: `ButtonProps` extiende `ButtonHTMLAttributes`, que no
-          conoce esa prop, asi que pasarla es error de tipos aunque el
-          `...rest` la reenviaria bien en runtime. Cerrarlo exige tipado
-          polimorfico real en `Button` (as={ElementType} con las props del
-          elemento destino), refactor del primitivo que no cabe en esta ola.
-          Coste de dejarlo: una peticion 404 de prefetch RSC por visita a una
-          404 -- la pagina menos visitada del sitio. */}
-      <ScBackHome
-        forwardedAs={Link}
+          Sin precarga, como los demás <Link>: en el export estático pide
+          un fichero que no existe. Va por spread porque `ButtonProps` no
+          conoce la prop. */}
+      <Button
+        as={Link}
+        {...{ prefetch: false }}
         size="lg"
         href={routePath("home", navLocale(i18n.language))}
       >
         {t("notFound.backToHome")}
-      </ScBackHome>
+      </Button>
     </ScMain>
   );
 }

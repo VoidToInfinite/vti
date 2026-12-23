@@ -29,20 +29,16 @@ export const alt = `${SITE.name} — ${SITE.description}`;
  * mismo algoritmo, con las mismas matrices de Björn Ottosson, que ya usa
  * `src/theme/tokens/contrast.ts`) de tokens concretos del tema oscuro, no
  * colores inventados a ojo:
- *   - fondo (inicio del degradado): color.secondary[1100]
- *     (= semanticDark.bg)                                    → #280739
- *   - fondo (fin del degradado):    color.neutral[1100]       → #1A1A1C
- *   - acento de marca:              color.primary[500] (brand) → #02B7FF
- *   - texto del wordmark:           color.neutral[50]
- *     (= semanticDark.text)                                   → #FAFAFA
- *   - línea de apoyo:               color.neutral[400]
- *     (= semanticDark.textSubtle)                              → #B7B7BB
+ *   - fondo (degradado): materiaDark.canvas → #150B3A, materiaDark.paper → #171033
+ *   - acento de marca:   materiaDark.violet                 → #B79BFF
+ *   - wordmark:          materiaDark.ink                    → #F3EEFF
+ *   - línea de apoyo:    materiaDark.body                   → #C9BEEA
  */
-const BG_FROM = "#280739";
-const BG_TO = "#1A1A1C";
-const BRAND = "#02B7FF";
-const TEXT = "#FAFAFA";
-const TEXT_SUBTLE = "#B7B7BB";
+const BG_FROM = "#150B3A";
+const BG_TO = "#171033";
+const BRAND = "#B79BFF";
+const TEXT = "#F3EEFF";
+const TEXT_SUBTLE = "#C9BEEA";
 
 /**
  * Imagen Open Graph/Twitter generada en el build (D9, H4): 1200×630, fondo

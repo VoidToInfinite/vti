@@ -114,8 +114,9 @@ describe("SITE", () => {
 });
 
 describe("ROUTES", () => {
-  it("expone exactamente las tres rutas públicas", () => {
+  it("expone exactamente las rutas públicas", () => {
     expect(Object.keys(ROUTES).sort()).toEqual([
+      "about",
       "home",
       "legalNotice",
       "privacy",
@@ -153,7 +154,7 @@ describe("ROUTES", () => {
  *     misma ruta harían que el export escribiera un solo fichero para dos
  *     páginas, y que el grupo `hreflang` apuntara dos idiomas a la misma URL.
  */
-describe("las seis rutas públicas (ROUTES_BY_LOCALE)", () => {
+describe("las rutas públicas (ROUTES_BY_LOCALE)", () => {
   const todas = LOCALES.flatMap((locale) =>
     (Object.keys(ROUTES) as (keyof typeof ROUTES)[]).map((key) => ({
       key,
@@ -163,8 +164,8 @@ describe("las seis rutas públicas (ROUTES_BY_LOCALE)", () => {
   );
 
   it("hay exactamente una ruta por página y por idioma", () => {
-    expect(todas).toHaveLength(6);
-    expect(new Set(todas.map((r) => r.path)).size).toBe(6);
+    expect(todas).toHaveLength(8);
+    expect(new Set(todas.map((r) => r.path)).size).toBe(8);
   });
 
   it.each(todas)(
@@ -179,7 +180,7 @@ describe("las seis rutas públicas (ROUTES_BY_LOCALE)", () => {
      la URL pública de `/en` es `/en` y no `/en/`. Un prefijo con barra final
      produciría `/en//privacy` al componer, y una canónica que no coincide con
      el sitemap es justo lo que un rastreador lee como contenido duplicado. */
-  it.each(["privacy", "legalNotice"] as const)(
+  it.each(["about", "privacy", "legalNotice"] as const)(
     "la ruta inglesa de %s cuelga del prefijo /en sin barra doble",
     (key) => {
       expect(
@@ -192,14 +193,14 @@ describe("las seis rutas públicas (ROUTES_BY_LOCALE)", () => {
   /* Slugs TRADUCIDOS, no `/en/privacidad`: una URL inglesa con sustantivo
      castellano contradice el `hreflang="en"` que esa misma página declara
      (P2 medido por la crítica). */
-  it.each(["privacy", "legalNotice"] as const)(
+  it.each(["about", "privacy", "legalNotice"] as const)(
     "el slug inglés de %s no reutiliza el castellano",
     (key) => {
       expect(routePath(key, "en")).not.toContain(routePath(key, "es"));
     },
   );
 
-  it("resolveRoute reconoce las seis, y solo esas", () => {
+  it("resolveRoute reconoce todas, y solo esas", () => {
     for (const { key, locale, path } of todas) {
       expect(resolveRoute(path)).toEqual({ key, locale });
     }

@@ -1,13 +1,13 @@
 {
-    "medido": "2026-09-29",
-    "origen": "out/ (9 páginas)",
+    "medido": "2026-12-23",
+    "origen": "out/ (11 páginas)",
     "presupuestoBytes": 290000,
     "compresion": {
         "calidad": 4,
         "umbral": 1024,
         "origen": "compression@1.8.1 (serve@14.2.6)"
     },
-    "totalDescargadoBrotli": 259430,
+    "totalDescargadoBrotli": 218478,
     "polyfillNomoduleBrotli": 40495,
     "duplicacionCrudaBytes": 0,
     "modulosDuplicados": 0,
@@ -20,59 +20,45 @@
             "pistas": []
         },
         {
-            "firma": "333a7f81dc9c",
-            "modulos": 3,
-            "brotli": 49245,
-            "crudo": 208679,
-            "pistas": [
-                "Sol",
-                "aura.parts",
-                "eye.parts",
-                "Wormhole",
-                "HeroBackdrop",
-                "Hero"
-            ]
-        },
-        {
-            "firma": "5c5e7f16abf8",
-            "modulos": 73,
-            "brotli": 43434,
-            "crudo": 159325,
+            "firma": "43f56851c84b",
+            "modulos": 80,
+            "brotli": 44771,
+            "crudo": 165132,
             "pistas": []
-        },
-        {
-            "firma": "c4417bbdf228",
-            "modulos": 5,
-            "brotli": 22243,
-            "crudo": 64024,
-            "pistas": ["default", "getI18nInstance", "initI18n"]
         },
         {
             "firma": "a4654fc98bda",
             "modulos": 3,
-            "brotli": 21773,
-            "crudo": 66016,
+            "brotli": 22131,
+            "crudo": 66790,
             "pistas": ["legalPage.parts", "LegalDocument"]
+        },
+        {
+            "firma": "c4417bbdf228",
+            "modulos": 5,
+            "brotli": 20583,
+            "crudo": 60276,
+            "pistas": ["default", "getI18nInstance", "initI18n"]
         },
         {
             "firma": "470e98acb6dc",
             "modulos": 1,
-            "brotli": 20261,
-            "crudo": 73018,
+            "brotli": 19434,
+            "crudo": 68249,
             "pistas": [
                 "SkipLink",
                 "IconButton",
                 "BackToTop",
+                "BrandName",
                 "LanguageSelector",
-                "ThemeToggle",
-                "NavSheet"
+                "ThemeToggle"
             ]
         },
         {
-            "firma": "8ba7e9785a5e",
-            "modulos": 5,
-            "brotli": 15563,
-            "crudo": 37370,
+            "firma": "37afbce81c57",
+            "modulos": 4,
+            "brotli": 14898,
+            "crudo": 35877,
             "pistas": [
                 "initReactI18next",
                 "useTranslation",
@@ -83,74 +69,67 @@
             ]
         },
         {
-            "firma": "0ef5e9facd73",
-            "modulos": 13,
-            "brotli": 9532,
-            "crudo": 25143,
+            "firma": "e536dcbec62e",
+            "modulos": 2,
+            "brotli": 12323,
+            "crudo": 45347,
+            "pistas": ["Hero", "Paper", "Story", "Journey", "Imagine", "Learn"]
+        },
+        {
+            "firma": "c0e2986f6af0",
+            "modulos": 19,
+            "brotli": 10867,
+            "crudo": 27596,
             "pistas": [
-                "BrandName",
                 "Button",
                 "Typography",
                 "VisuallyHidden",
-                "ctaGradient",
-                "gradientShift"
-            ]
-        },
-        {
-            "firma": "12489baff9be",
-            "modulos": 9,
-            "brotli": 7841,
-            "crudo": 23672,
-            "pistas": [
-                "sectionBeam.parts",
-                "StarField",
-                "Logo",
-                "AURA_ANCHOR_X",
-                "AURA_ASPECT",
-                "AURA_LAYERS"
-            ]
-        },
-        {
-            "firma": "216f69f8377c",
-            "modulos": 28,
-            "brotli": 7499,
-            "crudo": 27487,
-            "pistas": []
-        },
-        {
-            "firma": "26a9e9d2d245",
-            "modulos": 6,
-            "brotli": 6151,
-            "crudo": 16725,
-            "pistas": [
-                "BrandName",
-                "NotFoundContent",
-                "Button",
-                "Typography",
-                "NotFoundLocaleShell",
-                "resolveNotFoundLocale"
-            ]
-        },
-        {
-            "firma": "ae0cca77103a",
-            "modulos": 11,
-            "brotli": 5092,
-            "crudo": 12647,
-            "pistas": [
-                "VisuallyHidden",
+                "focusAnchorTarget",
                 "focusNavAnchorTarget",
-                "NAV_GROUPS",
-                "navBarMoreGroupsFor",
-                "navBarSectionsFor",
-                "navBarWideSectionsFor"
+                "navLinkProps"
             ]
+        },
+        {
+            "firma": "1ab05a75bf70",
+            "modulos": 30,
+            "brotli": 7824,
+            "crudo": 28952,
+            "pistas": []
         },
         {
             "firma": "sin-modulos",
             "modulos": 0,
-            "brotli": 4395,
+            "brotli": 4391,
             "crudo": 10946,
             "pistas": ["default"]
+        },
+        {
+            "firma": "eb7ccc0878d1",
+            "modulos": 5,
+            "brotli": 4300,
+            "crudo": 13021,
+            "pistas": [
+                "Layers",
+                "About",
+                "Tear",
+                "place",
+                "clearPlates",
+                "driftBlock"
+            ]
+        },
+        {
+            "firma": "fb15ff0cad71",
+            "modulos": 4,
+            "brotli": 4076,
+            "crudo": 10439,
+            "pistas": [
+                "isMountedBranchEffective",
+                "scheduleBranchSettledCorrection",
+                "FRAGMENT_LANDING_SETTLE_MS",
+                "useFragmentLanding",
+                "applyStoredReadingPosition",
+                "captureReadingAnchor"
+            ]
         },
         {
             "firma": "0af040cfbeef",
@@ -160,38 +139,66 @@
             "pistas": []
         },
         {
-            "firma": "65a906d76057",
-            "modulos": 11,
-            "brotli": 3588,
-            "crudo": 12628,
-            "pistas": []
+            "firma": "e59434916b94",
+            "modulos": 5,
+            "brotli": 2540,
+            "crudo": 6335,
+            "pistas": [
+                "NotFoundContent",
+                "NotFoundLocaleShell",
+                "resolveNotFoundLocale",
+                "clearPlates",
+                "driftBlock",
+                "drifts"
+            ]
         },
         {
-            "firma": "2def7dc1d5c6",
-            "modulos": 3,
-            "brotli": 1758,
-            "crudo": 3691,
-            "pistas": ["NotFoundContent", "DocumentMeta", "useDocumentMeta"]
+            "firma": "d494ea9ca57f",
+            "modulos": 4,
+            "brotli": 2329,
+            "crudo": 5797,
+            "pistas": [
+                "NotFoundContent",
+                "clearPlates",
+                "driftBlock",
+                "drifts",
+                "grain",
+                "hyphenated"
+            ]
         },
         {
-            "firma": "d209e951feff",
+            "firma": "f102a0356a10",
+            "modulos": 4,
+            "brotli": 2110,
+            "crudo": 5215,
+            "pistas": [
+                "Layers",
+                "Tear",
+                "place",
+                "clearPlates",
+                "driftBlock",
+                "drifts"
+            ]
+        },
+        {
+            "firma": "ada56f4af7a5",
             "modulos": 2,
-            "brotli": 575,
-            "crudo": 1106,
-            "pistas": ["DocumentMeta", "useDocumentMeta"]
+            "brotli": 1947,
+            "crudo": 5356,
+            "pistas": []
         },
         {
             "firma": "89549a39ed92",
             "modulos": 2,
-            "brotli": 568,
-            "crudo": 1050,
+            "brotli": 569,
+            "crudo": 1048,
             "pistas": ["PrivacyDocument", "useDocumentMeta"]
         },
         {
             "firma": "1f7f51d2314f",
             "modulos": 2,
-            "brotli": 566,
-            "crudo": 1058,
+            "brotli": 567,
+            "crudo": 1056,
             "pistas": ["LegalNoticeDocument", "useDocumentMeta"]
         }
     ],
@@ -199,65 +206,79 @@
         {
             "ruta": "404.html",
             "chunksDescargados": 12,
-            "descargadoBrotli": 211321,
+            "descargadoBrotli": 206585,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14]
+            "refs": [0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 13, 16]
         },
         {
             "ruta": "_not-found.html",
             "chunksDescargados": 12,
-            "descargadoBrotli": 211321,
+            "descargadoBrotli": 206585,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14]
+            "refs": [0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 13, 16]
         },
         {
             "ruta": "aviso-legal.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 231949,
+            "descargadoBrotli": 226743,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 18]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 16, 18]
         },
         {
             "ruta": "en.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 259430,
+            "descargadoBrotli": 218478,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 16]
+            "refs": [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 16]
         },
         {
             "ruta": "en/404.html",
             "chunksDescargados": 12,
-            "descargadoBrotli": 211368,
+            "descargadoBrotli": 206374,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 15]
+            "refs": [0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 14, 16]
         },
         {
             "ruta": "en/legal-notice.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 231949,
+            "descargadoBrotli": 226743,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 18]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 16, 18]
         },
         {
             "ruta": "en/privacy.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 231951,
+            "descargadoBrotli": 226745,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 17]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 16, 17]
+        },
+        {
+            "ruta": "en/what-is.html",
+            "chunksDescargados": 12,
+            "descargadoBrotli": 208345,
+            "polyfillBrotli": 40495,
+            "refs": [0, 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 16]
         },
         {
             "ruta": "index.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 259430,
+            "descargadoBrotli": 218478,
             "polyfillBrotli": 40495,
-            "refs": [0, 1, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 16]
+            "refs": [0, 1, 3, 4, 5, 6, 7, 8, 9, 11, 12, 15, 16]
         },
         {
             "ruta": "privacidad.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 231951,
+            "descargadoBrotli": 226745,
             "polyfillBrotli": 40495,
-            "refs": [0, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14, 17]
+            "refs": [0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 16, 17]
+        },
+        {
+            "ruta": "que-es.html",
+            "chunksDescargados": 12,
+            "descargadoBrotli": 208345,
+            "polyfillBrotli": 40495,
+            "refs": [0, 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 16]
         }
     ]
 }

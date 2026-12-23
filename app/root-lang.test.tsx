@@ -17,28 +17,26 @@ import { renderToStaticMarkup } from "react-dom/server";
  * `vi.mock` se iza por encima de los `import` estáticos, así que los tres
  * ficheros de convención de abajo se cargan ya con el doble puesto.
  */
-vi.mock("next/font/google", () => ({
-  Hanken_Grotesk: () => ({
-    className: "fuente-cuerpo",
-    variable: "--font-body-doble",
-    style: { fontFamily: "Hanken Grotesk" },
-  }),
-  JetBrains_Mono: () => ({
-    className: "fuente-mono",
-    variable: "--font-mono-doble",
-    style: { fontFamily: "JetBrains Mono" },
-  }),
-}));
+vi.mock("next/font/google", () => {
+  const font = () => ({
+    className: "fuente",
+    variable: "fuente-variable",
+    style: { fontFamily: "Fuente" },
+  });
+  return {
+    Anton: font,
+    Bricolage_Grotesque: font,
+    Hanken_Grotesk: font,
+    Jersey_10: font,
+  };
+});
 
 import EsLayout from "./(es)/layout";
 import EnLayout from "./en/layout";
 import GlobalNotFound from "./global-not-found";
 
 /*
- * DOS APIS QUE JSDOM NO IMPLEMENTA y que el árbol real consulta al montar:
- * `matchMedia` (`ThemeProvider`, y varios hooks del árbol de `Navbar`) e
- * `IntersectionObserver` (`Footer` monta `SectionBeam`, que usa `useReveal`).
- * Mismos stubs mínimos que `app/not-found.test.tsx` y `app/providers.test.tsx`.
+ * `matchMedia` no existe en jsdom y `ThemeProvider` y `Navbar` lo consultan.
  * `renderToStaticMarkup` no ejecuta efectos, pero sí el cuerpo de cada
  * componente, y alguno los lee durante el render.
  */
@@ -51,14 +49,6 @@ beforeEach(() => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     })),
-  );
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
   );
 });
 

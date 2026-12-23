@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { scheduleBranchSettledCorrection } from "./branchSettledCorrection";
 import { FRAGMENT_LANDING_SETTLE_MS } from "./useFragmentLanding";
+import { writeStoredPosition } from "./useReloadLanding";
 import {
   applyStoredReadingPosition,
   captureReadingAnchor,
@@ -178,6 +179,11 @@ export function useHistoryScrollRestoration(pathname: string): void {
       const { navigationType } = event as Event & { navigationType?: string };
       lastNavigationType =
         typeof navigationType === "string" ? navigationType : null;
+      // Atrás y Adelante colocan, no viajan: sin esto, el `smooth` global
+      // barre el documento entero (crítica #26). Dura hasta el próximo gesto.
+      if (lastNavigationType === "traverse") {
+        document.documentElement.style.scrollBehavior = "auto";
+      }
       // Un registro agrupado por frame que siga pendiente se cancela: su rAF
       // correria ya con la clave y el DOM de la entrada de LLEGADA.
       if (frameId !== null) {
@@ -195,6 +201,10 @@ export function useHistoryScrollRestoration(pathname: string): void {
         cancelCorrection === null
       ) {
         records.set(historyEntryKey(), snapshot());
+        // La memoria muere si la página siguiente enlaza con una carga entera;
+        // al volver por ese camino lee esta copia `useReloadLanding`. Un
+        // `replace` no abandona nada: Next hace uno al llegar, aún en y=0.
+        if (lastNavigationType !== "replace") writeStoredPosition();
       }
     }
 
@@ -224,12 +234,21 @@ export function useHistoryScrollRestoration(pathname: string): void {
       armIfRouteMounted();
     }
 
+    function restoreSmoothScroll(): void {
+      document.documentElement.style.removeProperty("scroll-behavior");
+    }
+
     armIfRouteMountedRef.current = armIfRouteMounted;
+    window.addEventListener("pointerdown", restoreSmoothScroll);
+    window.addEventListener("keydown", restoreSmoothScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("popstate", onPopState);
     navigation?.addEventListener?.("navigate", onNavigate);
     return () => {
       armIfRouteMountedRef.current = null;
+      restoreSmoothScroll();
+      window.removeEventListener("pointerdown", restoreSmoothScroll);
+      window.removeEventListener("keydown", restoreSmoothScroll);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("popstate", onPopState);
       navigation?.removeEventListener?.("navigate", onNavigate);

@@ -53,7 +53,6 @@ describe("inlineSpace: relleno del eje inline acotado al viewport", () => {
       4: "min(1rem, 5vw)",
       5: "min(1.5rem, 7.5vw)",
       6: "min(2rem, 10vw)",
-      7: "min(3rem, 15vw)",
     });
     expect(MIN_VIEWPORT_PX).toBe(320);
   });

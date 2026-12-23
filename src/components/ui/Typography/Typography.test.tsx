@@ -14,7 +14,7 @@ describe("Typography", () => {
   it("permite override de elemento con as", () => {
     renderWithProviders(
       <Typography
-        variant="h3"
+        variant="h2"
         as="p"
       >
         P
@@ -50,20 +50,11 @@ describe("Typography", () => {
    * mapa de `Typography` sin actualizar esta tabla sale en rojo. Es el mismo
    * criterio de contrato cerrado que la regla 40 pide del recuento de
    * `type.test.ts`: los dos sitios se tocan a la vez o no se toca ninguno.
-   *
-   * `h4` renderiza `<p>`, no `<h4>`: ver el docblock del hueco que dejó
-   * `h5: "h5"` en `Typography.tsx` para el censo y para por qué un `<h5>`
-   * bajo el `<h3>` de Features sería un salto de nivel.
    */
   const ELEMENTO_POR_DEFECTO: Record<TypeVariant, string> = {
-    deckClosing: "P",
-    display: "H1",
     h1: "H1",
     h2: "H2",
-    h3: "H3",
     wordmark: "SPAN",
-    h4: "P",
-    deckBody: "P",
     body: "P",
     bodySm: "P",
     caption: "SPAN",
@@ -84,7 +75,7 @@ describe("Typography", () => {
 
   /*
    * La otra mitad del candado anterior: que NINGUNA variante fuera de las
-   * cuatro de titular cree un encabezado. Sin esto, un mapa que devolviera
+   * dos de titular cree un encabezado. Sin esto, un mapa que devolviera
    * `h6` para `caption` seguiría en verde arriba mientras la tabla lo
    * declarase -- aquí se afirma la propiedad de accesibilidad (¿hay
    * encabezado?), no la etiqueta.
@@ -103,7 +94,7 @@ describe("Typography", () => {
   it("'as' tiene prioridad incluso sobre el elemento por defecto de un titular", () => {
     renderWithProviders(
       <Typography
-        variant="display"
+        variant="h1"
         as="p"
       >
         Display forzado a párrafo
@@ -130,12 +121,12 @@ describe("Typography", () => {
     expect(screen.getByTestId("x").tagName).toBe("P");
   });
 
-  it("variant h3 con as p renderiza <p> y no crea un encabezado", () => {
+  it("variant h2 con as p renderiza <p> y no crea un encabezado", () => {
     // Patron exacto del subtitulo del Hero: escala de titular sin anadir un
     // segundo encabezado a la pagina.
     renderWithProviders(
       <Typography
-        variant="h3"
+        variant="h2"
         as="p"
         data-testid="hero-subtitle"
       >
@@ -203,7 +194,7 @@ describe("Typography", () => {
    * Sin esta mitad, borrar la interpolacion entera de `ScTypography` dejaria
    * el bloque completo en verde.
    */
-  it.each(["display", "h1", "h2", "h3", "h4"] as const)(
+  it.each(["h1", "h2"] as const)(
     "critica #14: el titular %s SI conserva el equilibrado de linea",
     (variant) => {
       renderWithProviders(

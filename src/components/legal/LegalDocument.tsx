@@ -146,6 +146,7 @@ interface StorageTableLabels {
   kind: string;
   duration: string;
   provider: string;
+  firstParty: string;
   /**
    * Rótulo de duración de lo que NO caduca por sí solo y sobrevive al cierre
    * de la pestaña. Convive con `session`, y elegir entre los dos es lo único
@@ -419,7 +420,9 @@ function StorageBlock({
       tabIndex={0}
     >
       <ScTable>
-        <ScCaption>{captionText}</ScCaption>
+        <ScCaption>
+          <span>{captionText}</span>
+        </ScCaption>
         <thead>
           <tr>
             <ScTh scope="col">{labels.id}</ScTh>
@@ -442,7 +445,7 @@ function StorageBlock({
                 <ScStorageKind>{entry.kind}</ScStorageKind>
               </ScTd>
               <ScTd>{durationLabelFor(entry)}</ScTd>
-              <ScTd>{entry.provider}</ScTd>
+              <ScTd>{labels.firstParty}</ScTd>
             </tr>
           ))}
         </tbody>
@@ -584,6 +587,10 @@ export function LegalDocument({ docKey }: LegalDocumentProps): ReactElement {
   const versionLabel = t("Legal.common.versionLabel");
   const updatedLabel = t("Legal.common.updatedLabel");
   const { version, updated } = LEGAL_VERSIONS[docKey];
+  const updatedText = new Intl.DateTimeFormat(activeI18n.language, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(updated));
 
   /*
    * EL TÍTULO DE LA PESTAÑA SIGUE AL IDIOMA (Ola D, 2026-08-16).
@@ -655,7 +662,8 @@ export function LegalDocument({ docKey }: LegalDocumentProps): ReactElement {
       </ScBackLink>
       <ScTitle>{doc.title}</ScTitle>
       <ScVersionMeta>
-        {versionLabel} {version} · {updatedLabel}: {updated}
+        {versionLabel} {version} · {updatedLabel}:{" "}
+        <time dateTime={updated}>{updatedText}</time>
       </ScVersionMeta>
       <ScToc aria-label={tocLabel}>
         <ScTocHeading>{tocLabel}</ScTocHeading>
