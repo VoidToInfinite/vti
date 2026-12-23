@@ -4630,6 +4630,26 @@ function probeNoScript() {
         h1: document.querySelectorAll("h1").length,
         mainChars: main ? main.textContent.trim().length : 0,
         headerLinks: header ? header.querySelectorAll("a").length : 0,
+        /* Lo que la cabecera pinta por debajo de su propia caja: un cristal sin
+           ancestro posicionado se estira hasta la ventana entera y tapa la
+           primera pantalla (critica #25). El DOM solo no lo delata. */
+        headerSpill: header
+            ? [...header.querySelectorAll("*")]
+                  .filter((el) => {
+                      const s = getComputedStyle(el);
+                      const r = el.getBoundingClientRect();
+                      return (
+                          s.visibility !== "hidden" &&
+                          s.opacity !== "0" &&
+                          r.width > 0 &&
+                          r.bottom > header.getBoundingClientRect().bottom + 1
+                      );
+                  })
+                  .map((el) => {
+                      const r = el.getBoundingClientRect();
+                      return `${el.tagName} ${Math.round(r.width)}x${Math.round(r.height)}`;
+                  })
+            : [],
         tocLinks: toc.length,
         tocAlive: toc.filter(
             (a) => !!document.getElementById(a.getAttribute("href").slice(1)),
@@ -7486,6 +7506,10 @@ async function auditarSuperficie(browser, base, theme, surface) {
         fallos.push(`sin JavaScript la superficie sirve ${sinJs.h1} h1`);
     if (sinJs.mainChars === 0)
         fallos.push("sin JavaScript el cuerpo llega vacio");
+    if (sinJs.headerSpill.length)
+        fallos.push(
+            `sin JavaScript la cabecera pinta fuera de su caja y tapa el contenido: ${sinJs.headerSpill.join(", ")}`,
+        );
     if (sinJs.headerLinks === 0)
         fallos.push("sin JavaScript la cabecera llega sin un solo enlace");
     if (surface.kind === "legal" && sinJs.tocAlive !== sinJs.tocLinks)
