@@ -566,7 +566,7 @@ export const DECLARED_UNION_TWIN_GROUPS = 1;
  * pasa de 3 módulos (3.263 B) a ninguno. Nada de esto sale de código del sitio:
  * el árbol de `src/` y `app/` no cambia en esta entrega.
  */
-export const BASELINE_CHUNKS = 19;
+export const BASELINE_CHUNKS = 18;
 
 /**
  * Páginas HTML que el build emite y que el censo declara. La segunda atadura de
@@ -601,8 +601,8 @@ export const BASELINE_PAGES = 9;
  * también en el diff de este fichero.
  */
 export const BASELINE_DIGESTS = Object.freeze({
-    win32: "4583fdabaa12ac92",
-    linux: "4e60be4efbf5bee1",
+    win32: "2fb971278dd31de5",
+    linux: "a3e457d80ac7a372",
 });
 
 /** La página cuyo total es el que cita el presupuesto de la crítica externa. */

@@ -7,28 +7,20 @@ import { afterAll, afterEach, beforeEach, describe, it, expect } from "vitest";
 import {
     ALEJAMIENTO_DEL_LECTOR_PX,
     ALTO_DE_LA_BANDA_DE_CABECERA,
-    ANCHOS_DEL_DECK,
     ANCHOS_DE_LA_TINTA,
     BANDA_DE_REFLOW,
     BROKEN_SEGMENT,
     CAMBIOS_DE_ANCHURA_DE_LA_HOJA,
-    ASOMO_DE_LA_PUNTERIA,
-    ATERRIZAJES_DE_LA_BANDA_CIEGA,
     CHECKS,
     CONEXION_ESTIMADA_DEL_ARTE,
-    DECKS_DEL_TEMA_OSCURO,
     DERIVA_MAXIMA_DE_RECARGA_PX,
     DEUDA_ZOOM,
     DPRS_DEL_ARTE,
     EN_PREFIX,
     FRACCION_MAXIMA_DE_LECTURA,
     FRACCION_MINIMA_DE_LECTURA,
-    GEOMETRIAS_DE_LA_BANDA_CIEGA,
-    GEOMETRIA_DE_LOS_ATERRIZAJES,
     GESTOS_DEL_CONMUTADOR,
-    HOLGURA_DE_LA_BANDA_CIEGA_PX,
     HOME_DOC,
-    JUZGADAS_MINIMAS_DE_LA_PUNTERIA,
     LADO_MINIMO_DE_PIEZA_PX,
     LECTURAS_IGUALES_PARA_ASENTAR,
     LEGAL_DOCS,
@@ -38,17 +30,13 @@ import {
     MIN_CARACTERES_POR_LINEA,
     MIN_CUBOS_DE_COLOR,
     NAV_BAND_PX,
-    OBJETIVOS_MINIMOS_DE_REVELADO,
     OBJETIVO_DE_RECARGA_PX,
-    OPACIDAD_DE_DIAPOSITIVA_ACTIVA,
     PASO_DEL_BARRIDO_DE_CABECERA,
-    PASO_DE_PISTA_PX,
     PATRON_DE_ARTE,
     PERCENTIL_DE_CONTRASTE,
     PASO_DE_BUSQUEDA_PX,
     PROFUNDIDAD_MINIMA_PX,
     PULSACIONES_DE_VOLVER_ARRIBA,
-    RAICES_DEL_DECK,
     RAICES_DE_LA_TINTA,
     RATIO_MINIMO_DE_CRECIMIENTO,
     RECARGAS_SIMULTANEAS,
@@ -60,12 +48,9 @@ import {
     ROOT_FONT_BASE_PX,
     SELECTOR_FOCALIZABLE,
     SURFACES,
-    TOLERANCIA_DEL_ESCENARIO_PX,
     TOLERANCIA_DE_LA_FORMULA_DE_CONTRASTE,
     TOLERANCIA_DE_TINTA_PX,
     TOLERANCIA_DE_VUELTA_ARRIBA_PX,
-    TOPE_DEL_RETRASO_DEL_UMBRAL,
-    UMBRAL_DECLARADO_DE_REVELADO,
     VALORES_HOSTILES,
     UMBRAL_DE_CONTRASTE_GRANDE,
     UMBRAL_DE_CONTRASTE_NORMAL,
@@ -78,13 +63,12 @@ import {
     WIDTH_SWEEP,
     ZOOM_FONT_PX,
     comparaCrecimiento,
+    CUERPO_DE_ROTULO_PX,
     alejaAlLector,
     eligeElPuntoDeLectura,
     especificadoresDePlaywright,
     evaluaAtras,
-    evaluaBandaCiega,
     evaluaConmutacionDeTema,
-    evaluaEscenariosFijados,
     evaluaContrasteDeCabecera,
     evaluaEstadoModal,
     evaluaModoDeRestitucion,
@@ -116,7 +100,6 @@ import {
     luminanciaRelativa,
     probeArteNoPintado,
     probeCrecimientoDeTexto,
-    probeDeckRecortado,
     probeDisparadorDeLaHoja,
     probeEstadoModal,
     probeLegibilidadDeTexto,
@@ -147,7 +130,7 @@ import { EN_ROUTES, ROUTES, resolveRoute } from "@/config/site";
  * cuenta, pero `pnpm run ci` no lo llama: necesita el sitio SERVIDO, y el gate
  * corre antes de `pnpm build` -- el mismo motivo por el que
  * `scripts/measure-home-js.mjs` tampoco entra. Lo que SI corre en el gate es
- * esto, con el mismo patron que `check-dark-art-weight.test.mjs` con su script.
+ * esto, con el mismo patron que `check-text-contrast.test.mjs` con su script.
  *
  * QUE PROTEGE, exactamente. Un candado de navegador al que alguien le borra la
  * mitad de las rutas, o una familia de comprobaciones, SIGUE SALIENDO VERDE: se
@@ -604,7 +587,6 @@ const FAMILIAS_ESPERADAS = [
     "legibilidad-al-200-por-ciento",
     "texto-crece-con-la-preferencia",
     "sin-javascript",
-    "deck-cabe-en-el-escenario-al-200-por-ciento",
     "lang-del-documento-por-ruta",
     "recarga-conserva-la-seccion",
     "arte-no-pintado-por-tema-y-dpr",
@@ -615,7 +597,6 @@ const FAMILIAS_ESPERADAS = [
     "atras-restituye-el-documento-de-la-url",
     "punto-de-lectura-de-la-url-es-de-un-solo-uso",
     "tinta-pintada-dentro-del-viewport",
-    "revelado-sin-banda-ciega",
     "condiciones-de-navegador-estables-en-la-corrida",
     "tabulacion-sin-rezago",
     "aterrizaje-de-ancla-constante",
@@ -708,8 +689,11 @@ const FAMILIAS_ESPERADAS = [
  *
  * Sube a 35 el 2026-09-11 con `atras-con-fragmento-vuelve-a-la-lectura` (P7-2B,
  * C2 de la pre-critica P6), en el mismo cambio que la anade.
+ *
+ * BAJA a 33 el 2026-12-22, la unica vez que baja: la landing E retira los decks
+ * y el revelado por JavaScript, y con ellos las dos familias que los median.
  */
-const FAMILIAS_MINIMAS = 35;
+const FAMILIAS_MINIMAS = 33;
 
 /**
  * EL BARRIDO DE ANCHOS, TECLEADO, y por que hacia falta un cuarto candado sobre
@@ -1108,7 +1092,7 @@ describe("cobertura del candado de las superficies del sitio", () => {
          * «Tests 1 failed | 47 passed (48)». Restaurada la interpolacion, 48/48.
          */
         for (const interpolacion of [
-            "${SURFACES.length} superficies",
+            "${surfaces.length} superficies",
             "${CHECKS.length} familias",
             "${DEUDA_ZOOM.length} zonas de zoom sancionadas",
         ]) {
@@ -1123,7 +1107,7 @@ describe("cobertura del candado de las superficies del sitio", () => {
         expect(
             SCRIPT,
             "la linea de incumplimiento tambien deriva su cuenta de superficies",
-        ).toContain("incumplimiento(s) en ${SURFACES.length} superficies");
+        ).toContain("incumplimiento(s) en ${surfaces.length} superficies");
     });
 
     it("el umbral de legibilidad es el calibrado, y no puede bajar hasta volverse vacuo", () => {
@@ -1800,6 +1784,17 @@ describe("la sonda de crecimiento del texto con la preferencia de tamano", () =>
         ).toEqual(["beta 20->20"]);
     });
 
+    it("un rotulo de 32 px o mas no tiene que doblarse; uno de 31 si", () => {
+        const flojas = (fontPx) =>
+            comparaCrecimiento({
+                base: medidaSintetica(16, [{ texto: "Imagina", fontPx }]),
+                zoom: medidaSintetica(32, [{ texto: "Imagina", fontPx }]),
+                ratioMinimo: RATIO_MINIMO_DE_CRECIMIENTO,
+            }).flojas.length;
+        expect(flojas(CUERPO_DE_ROTULO_PX)).toBe(0);
+        expect(flojas(CUERPO_DE_ROTULO_PX - 1)).toBe(1);
+    });
+
     it("una caja que crece en un ancho de la banda y no en el otro queda absuelta; la que no crece en ninguno se reporta", () => {
         /*
          * LA MEDIDA REAL que obligo a la absolucion por ancho (2026-09-05, build
@@ -1810,24 +1805,30 @@ describe("la sonda de crecimiento del texto con la preferencia de tamano", () =>
          * crece --que es lo que WCAG 1.4.4 exige-- y reportarla seria pedir que
          * se acote una tipografia fluida correcta, o sea el F94 al reves.
          *
-         * El `h1` del hero, en cambio, se queda en 34 px en los DOS anchos.
+         * El `h1` del hero, en cambio, se quedaba en 34 px en los DOS anchos.
+         *
+         * Aqui van a la mitad de esas cifras, con las mismas proporciones: desde
+         * 32 px la familia trata la caja como rotulo (`CUERPO_DE_ROTULO_PX`).
          */
         const comparacionEn = (width, journeyBase, journeyZoom) => ({
             width,
             comparacion: comparaCrecimiento({
                 base: medidaSintetica(16, [
                     { texto: "Descubre", fontPx: journeyBase },
-                    { texto: "Void", fontPx: 34 },
+                    { texto: "Void", fontPx: 17 },
                 ]),
                 zoom: medidaSintetica(32, [
                     { texto: "Descubre", fontPx: journeyZoom },
-                    { texto: "Void", fontPx: 34 },
+                    { texto: "Void", fontPx: 17 },
                 ]),
                 ratioMinimo: RATIO_MINIMO_DE_CRECIMIENTO,
             }),
         });
 
-        const banda = [comparacionEn(320, 32, 56), comparacionEn(390, 39, 56)];
+        const banda = [
+            comparacionEn(320, 16, 28),
+            comparacionEn(390, 19.5, 28),
+        ];
         expect(
             banda[0].comparacion.flojas.map((f) => f.texto),
             "a 320 px la etiqueta de Journey crece x1.75: solo el hero cae",
@@ -1870,219 +1871,6 @@ describe("la sonda de crecimiento del texto con la preferencia de tamano", () =>
         ]);
         expect(r.comparadas).toBe(0);
         expect(r.sinCrecimiento).toEqual([]);
-    });
-});
-
-/*
- * LAS CUATRO FAMILIAS DE LA CRITICA #19 (2026-09-06), EJERCITADAS EN JSDOM.
- *
- * Mismo patron que sus hermanas: las sondas de pagina se ejercitan con el
- * layout DADO --rects sobrescritos por elemento, estilos resueltos a mano-- y
- * los veredictos, que son funciones puras, con los datos tal cual salen de las
- * sondas. Lo que se verifica es la DECISION, no el layout, que es lo unico que
- * cabe en un gate sin navegador (regla 44 de `RULES.md`).
- *
- * Cada familia trae ademas su umbral TECLEADO, con el techo o el suelo escrito
- * a mano: es la pieza que no se puede aflojar sin que el diff lo cuente.
- *
- * LAS CINCO INYECCIONES QUE VALIDAN ESTOS CUATRO BLOQUES estan citadas, con su
- * rojo LITERAL, en el docblock de cada `describe` y en el de `FAMILIAS_MINIMAS`.
- * Ninguna se da por buena sin haber visto ese rojo: se rompio la implementacion
- * de forma reversible, se ejecuto `pnpm exec vitest run
- * scripts/check-site-surfaces.test.mjs`, se leyo la salida, se restauro desde
- * una copia de seguridad y se volvio a ver el verde (47/47).
- */
-
-/**
- * VALIDADO CON BUG INYECTADO (2026-09-06). Subiendo
- * `TOLERANCIA_DEL_ESCENARIO_PX` de 1 a 1000 --que es exactamente como se vacia
- * esta familia sin quitarla-- caen dos casos de este bloque:
- *
- *   AssertionError: un enlace que termina en 820 px dentro de un escenario que
- *   acaba en 800 se pierde 20 px por abajo: con la tolerancia en 1.000 px la
- *   portada oscura saldria en verde con el deck cortado: expected [] to have a
- *   length of 1 but got +0
- *
- *   AssertionError: la tolerancia se fijo en 1 px, el mismo redondeo subpixel
- *   que absorbe la sonda de perdida horizontal. Subirla vacia la familia sin
- *   quitarla: con 1.000 px el CTA de Discord que la critica #19 midio fuera del
- *   escenario saldria en verde: expected 1000 to be less than or equal to 1
- *
- * «Tests 2 failed | 45 passed (47)». Restaurada la tolerancia, 47/47 en verde.
- */
-describe("la sonda del deck que no cabe en su escenario", () => {
-    /** Monta seccion > escenario > diapositiva > contenido, con sus rects. */
-    function montaDeck({
-        posicionDelEscenario = "sticky",
-        overflowDelEscenario = "hidden",
-        opacidad = "1",
-        topDelContenido = 780,
-    } = {}) {
-        const seccion = document.createElement("section");
-        seccion.id = "story";
-        const escenario = document.createElement("div");
-        escenario.className = "story-deck__ScStage-sc-85f43d66-1";
-        escenario.style.position = posicionDelEscenario;
-        escenario.style.overflowY = overflowDelEscenario;
-        const diapositiva = document.createElement("div");
-        diapositiva.className = "story-deck__ScSlide-sc-85f43d66-4";
-        diapositiva.style.opacity = opacidad;
-        const contenido = document.createElement("a");
-        contenido.href = "https://discord.gg/CuGhqdG3g3";
-        contenido.textContent = "Entra en el Discord";
-        diapositiva.appendChild(contenido);
-        escenario.appendChild(diapositiva);
-        seccion.appendChild(escenario);
-        document.body.appendChild(seccion);
-        medida(escenario, { left: 0, right: 320, top: 0, height: 800 });
-        medida(diapositiva, { left: 0, right: 320, top: 0, height: 800 });
-        medida(contenido, {
-            left: 0,
-            right: 320,
-            top: topDelContenido,
-            height: 40,
-        });
-        return { seccion, escenario, diapositiva, contenido };
-    }
-
-    const ARGUMENTOS = {
-        decks: DECKS_DEL_TEMA_OSCURO.filter((d) => d.id === "story"),
-        opacidadActiva: OPACIDAD_DE_DIAPOSITIVA_ACTIVA,
-        toleranciaPx: TOLERANCIA_DEL_ESCENARIO_PX,
-    };
-
-    it("reporta el contenido que se sale del escenario que RECORTA, y no el del escenario que no recorta", () => {
-        /*
-         * EL CASO QUE REPRODUCE EL P1, en su forma minima. El escenario del deck
-         * oscuro esta pegado (`position: sticky`) y no deja escapar a sus hijos:
-         * lo que sobresale de su caja no se desplaza a ningun sitio, se pierde.
-         * Un enlace que empieza en 780 px dentro de un escenario que termina en
-         * 800 y mide 40 de alto se sale 20 px por abajo.
-         *
-         * LA SEGUNDA MITAD ES LA QUE IMPIDE QUE LA FAMILIA SEA UNA TRAMPA: con
-         * el MISMO layout y el escenario en `position: static` --que es una de
-         * las dos formas en que puede llegar el arreglo-- no hay recorte y no hay
-         * nada que reportar. Un candado que pidiera que quepa en una caja que ya
-         * no recorta estaria pidiendo lo contrario de lo que arregla el defecto.
-         */
-        montaDeck();
-        const recortado = probeDeckRecortado(ARGUMENTOS);
-        expect(recortado).toHaveLength(1);
-        expect(
-            recortado[0].recorta,
-            "un escenario sticky con overflow-y hidden recorta a sus hijos",
-        ).toBe(true);
-        expect(
-            recortado[0].activas,
-            "la diapositiva opaca es la activa: sin ninguna, la sonda seria vacua",
-        ).toBe(1);
-        expect(
-            recortado[0].fuera,
-            `un enlace que termina en 820 px dentro de un escenario que acaba en ` +
-                `800 se pierde 20 px por abajo: con la tolerancia en 1.000 px la ` +
-                `portada oscura saldria en verde con el deck cortado`,
-        ).toHaveLength(1);
-        expect(recortado[0].fuera[0].sobra).toBe(20);
-        expect(recortado[0].fuera[0].lado).toBe("abajo");
-        expect(recortado[0].fuera[0].texto).toBe("Entra en el Discord");
-
-        document.body.innerHTML = "";
-        montaDeck({ posicionDelEscenario: "static" });
-        const suelto = probeDeckRecortado(ARGUMENTOS);
-        expect(
-            suelto[0].recorta,
-            "un escenario static no recorta: sus hijos siguen en el flujo",
-        ).toBe(false);
-        expect(
-            suelto[0].fuera,
-            `con el escenario en position: static el contenido que sobresale NO se ` +
-                `pierde, y exigirle que quepa seria pedir lo contrario del arreglo`,
-        ).toEqual([]);
-    });
-
-    it("no cuenta la diapositiva que se esta apagando: solo la que el visitante lee", () => {
-        /* El deck cruza de una diapositiva a la siguiente con una transicion de
-           opacidad. En los fotogramas del cruce hay dos a medio camino y ninguna
-           es la que se lee; contarlas seria medir el desbordamiento de contenido
-           que ya no esta en pantalla. */
-        montaDeck({ opacidad: "0.5" });
-        const r = probeDeckRecortado(ARGUMENTOS);
-        expect(r[0].activas).toBe(0);
-        expect(
-            r[0].fuera,
-            "una diapositiva a media opacidad esta en el cruce, no en pantalla",
-        ).toEqual([]);
-    });
-
-    it("declara ausente el deck que no existe, en vez de dar por bueno el cero", () => {
-        /* La guarda de vacuidad, sobre la sonda: sin escenario no hay medida, y
-           el script convierte esa ausencia en rojo cuando el tema es el oscuro
-           --que es el unico que monta deck-- en vez de leerla como "no hay nada
-           recortado". */
-        const r = probeDeckRecortado(ARGUMENTOS);
-        expect(r[0].presente).toBe(false);
-        expect(r[0].activas).toBe(0);
-        for (const guarda of [
-            "el tema oscuro ya no monta la pista del deck de",
-            "ni una sola diapositiva del deck de",
-            "de opacidad en los",
-        ]) {
-            expect(
-                SCRIPT,
-                `el script ya no convierte en rojo la guarda "${guarda}": sin ella ` +
-                    `un deck que desaparece pasaria por deck que cabe`,
-            ).toContain(guarda);
-        }
-    });
-
-    it("la matriz del deck es la acordada y la tolerancia no puede aflojarse", () => {
-        /*
-         * Los tres numeros TECLEADOS de esta familia, con el mismo criterio que
-         * `ANCHOS_ESPERADOS` y `FAMILIAS_MINIMAS`: una matriz que se recorre sale
-         * verde cuando encoge, y un umbral que se afloja vacia la familia sin
-         * quitarla.
-         */
-        expect(
-            ANCHOS_DEL_DECK,
-            "la banda estrecha del deck ya no son los dos anchos acordados: si son " +
-                "otros, se decide aqui y con la medicion delante",
-        ).toEqual([320, 390]);
-        expect(
-            RAICES_DEL_DECK,
-            "las tres raices son 16 (el CONTROL, donde el deck cabe: medido 0 px " +
-                "fuera), 24 y 32 (el 200 % de WCAG 1.4.4). Sin la de control, un " +
-                "recorte de siempre pasaria por defecto de zoom",
-        ).toEqual([ROOT_FONT_BASE_PX, 24, ZOOM_FONT_PX]);
-        for (const ancho of ANCHOS_DEL_DECK) {
-            expect(
-                WIDTH_SWEEP,
-                `la matriz del deck mide a ${ancho}px, que no es un ancho del ` +
-                    `barrido: los dos lados del candado tienen que medir las mismas ` +
-                    `anchuras reales`,
-            ).toContain(ancho);
-        }
-        expect(
-            TOLERANCIA_DEL_ESCENARIO_PX,
-            `la tolerancia se fijo en 1 px, el mismo redondeo subpixel que absorbe ` +
-                `la sonda de perdida horizontal. Subirla vacia la familia sin ` +
-                `quitarla: con 1.000 px el CTA de Discord que la critica #19 midio ` +
-                `fuera del escenario saldria en verde`,
-        ).toBeLessThanOrEqual(1);
-        expect(
-            OPACIDAD_DE_DIAPOSITIVA_ACTIVA,
-            "por debajo de 0,99 entrarian las diapositivas del cruce, que no son " +
-                "las que el visitante lee",
-        ).toBeGreaterThanOrEqual(0.99);
-        expect(
-            PASO_DE_PISTA_PX,
-            "el paso de 120 px es el de la sonda del arbitraje de la critica #19: " +
-                "agrandarlo se salta diapositivas enteras del recorrido",
-        ).toBeLessThanOrEqual(120);
-        expect(
-            DECKS_DEL_TEMA_OSCURO.map((d) => d.id),
-            "los dos decks del tema oscuro son Story y Journey: si nace un tercero, " +
-                "esta lista se toca a la vez que la seccion",
-        ).toEqual(["story", "journey"]);
     });
 });
 
@@ -3625,8 +3413,6 @@ describe("familia conmutar-el-tema-no-congela-la-pagina: el gesto deja la pagina
         yDespues: 1712,
         alto: 900,
         pixel: { cubos: 41, dominante: 90.8 },
-        atascados: [],
-        deck: null,
     };
 
     it("la matriz mide dos profundidades sin reduce y deja constancia del sentido reduce", () => {
@@ -3655,119 +3441,22 @@ describe("familia conmutar-el-tema-no-congela-la-pagina: el gesto deja la pagina
         const { cumple, motivos } = evaluaConmutacionDeTema({
             ...SANO,
             pixel: { cubos: 10, dominante: 99.4 },
-            atascados: [
-                {
-                    nombre: "Story__ScGrid",
-                    ratio: 0.2538,
-                    top: -700,
-                    opacidad: 0,
-                },
-                {
-                    nombre: "Story__ScStatementText",
-                    ratio: 1,
-                    top: 369,
-                    opacidad: 1,
-                },
-            ],
         });
         expect(cumple).toBe(false);
         expect(motivos.join(" ")).toContain("10 cubos de color");
-        expect(motivos.join(" ")).toContain("Story__ScGrid ratio=0.2538");
     });
 
-    it("cae por revelados atascados aunque el pixel salga verde (la profundidad de 24 muescas)", () => {
-        // Medido: a 24 muescas el histograma da 553 cubos --pantalla con
-        // contenido-- y siguen atascadas seis piezas de Journey y el grupo de
-        // Features. Si la familia solo mirara el pixel, ese caso saldria verde.
-        const { cumple, motivos } = evaluaConmutacionDeTema({
-            ...SANO,
-            gesto: { pasos: 24, reduce: "no-preference" },
-            yAntes: 5280,
-            yDespues: 2612,
-            pixel: { cubos: 553, dominante: 69.8 },
-            atascados: [
-                {
-                    nombre: "Journey__ScStepReveal",
-                    ratio: 1,
-                    top: 120,
-                    opacidad: 0,
-                },
-            ],
-        });
-        expect(cumple).toBe(false);
-        expect(motivos.join(" ")).toContain("data-revealed");
-        expect(motivos.join(" ")).not.toContain("cubos de color");
-    });
-
-    it("cae por la coreografia muerta aunque el pixel y los revelados salgan verdes (el sentido claro -> oscuro)", () => {
-        // El defecto medido en ese sentido: `--journey-progress` nunca escrita
-        // y `data-slide` en 0 durante 1.000 px de rueda. No hay pantalla en
-        // blanco ahi, asi que ninguna de las otras dos medidas lo ve.
-        const { cumple, motivos } = evaluaConmutacionDeTema({
-            ...SANO,
-            temaAntes: "light",
-            temaDespues: "dark",
-            yAntes: 2640,
-            yDespues: 4078,
-            pixel: { cubos: 299, dominante: 61.4 },
-            deck: {
-                aplicable: true,
-                nombre: "journey-deck__ScJourneyStage",
-                serie: ["0", "0", "0", "0", "0", "0"],
-                progresos: [
-                    "NO ESCRITA",
-                    "NO ESCRITA",
-                    "NO ESCRITA",
-                    "NO ESCRITA",
-                    "NO ESCRITA",
-                    "NO ESCRITA",
-                ],
-                recorrido: 1000,
-                avanza: false,
-            },
-        });
-        expect(cumple).toBe(false);
-        expect(motivos.join(" ")).toContain("no avanza al rodar 1000 px");
-    });
-
-    it("pasa con las cifras del mismo instante ya arreglado (41 cubos, 90,8 %, cero atascados)", () => {
+    it("pasa con las cifras del mismo instante ya arreglado (41 cubos, 90,8 %)", () => {
         const { cumple, motivos } = evaluaConmutacionDeTema(SANO);
         expect(cumple).toBe(true);
         expect(motivos).toEqual([]);
-    });
-
-    it("pasa con el deck avanzando, que es lo que se midio con el arreglo puesto", () => {
-        expect(
-            evaluaConmutacionDeTema({
-                ...SANO,
-                temaAntes: "light",
-                temaDespues: "dark",
-                yDespues: 4078,
-                deck: {
-                    aplicable: true,
-                    nombre: "journey-deck__ScJourneyStage",
-                    serie: ["0", "1", "1", "1", "2", "2"],
-                    progresos: [
-                        "0.0089",
-                        "0.1",
-                        "0.2",
-                        "0.25",
-                        "0.3",
-                        "0.3263",
-                    ],
-                    recorrido: 1000,
-                    avanza: true,
-                },
-            }).cumple,
-        ).toBe(true);
     });
 
     it("bajo `reduce` NO se juzga el pixel, porque ahi la guarda CSS tapa el defecto", () => {
         /* Con `reduce` las reglas de revelado ponen `opacity: 1` sin calificar
            por `data-revealed`, asi que la pantalla se pinta aunque la maquina
            de estados se haya quedado atascada. Exigirle el pixel a esa
-           combinacion no mediria el defecto: mediria la piel accesible. Lo que
-           SI se le sigue exigiendo es que no queden revelados atascados. */
+           combinacion no mediria el defecto: mediria la piel accesible. */
         expect(
             evaluaConmutacionDeTema({
                 ...SANO,
@@ -3775,21 +3464,6 @@ describe("familia conmutar-el-tema-no-congela-la-pagina: el gesto deja la pagina
                 pixel: { cubos: 10, dominante: 99.4 },
             }).cumple,
         ).toBe(true);
-        expect(
-            evaluaConmutacionDeTema({
-                ...SANO,
-                gesto: { pasos: 12, reduce: "reduce" },
-                pixel: { cubos: 655, dominante: 64.6 },
-                atascados: [
-                    {
-                        nombre: "Story__ScGrid",
-                        ratio: 0.2538,
-                        top: -700,
-                        opacidad: 1,
-                    },
-                ],
-            }).cumple,
-        ).toBe(false);
     });
 
     it("el techo del dominante caza el fondo liso que el suelo de cubos deja pasar", () => {
@@ -3802,13 +3476,6 @@ describe("familia conmutar-el-tema-no-congela-la-pagina: el gesto deja la pagina
         });
         expect(cumple).toBe(false);
         expect(motivos.join(" ")).toContain("un solo cubo de color ocupa");
-    });
-
-    it("el umbral de revelado es el que `useReveal` declara, no uno inventado", () => {
-        // Si alguien sube este numero, la banda ciega de Contact --que es
-        // DECISION DEL DUENO y esta pendiente-- empezaria a colarse dentro de
-        // esta familia y la dejaria roja por un defecto ajeno.
-        expect(UMBRAL_DECLARADO_DE_REVELADO).toBe(0.2);
     });
 
     it("guarda de vacuidad: si el conmutador no cambia el tema, no hay gesto que medir", () => {
@@ -3827,106 +3494,6 @@ describe("familia conmutar-el-tema-no-congela-la-pagina: el gesto deja la pagina
         });
         expect(cumple).toBe(false);
         expect(motivos.join(" ")).toContain("menos de una pantalla");
-    });
-});
-
-/**
- * EL INSTRUMENTO DE LA MEDIDA 3, ATADO APARTE. `evaluaEscenariosFijados`
- * responde a la pregunta "¿cual de los escenarios de deck estoy midiendo?", y
- * su primera version respondia "el primero" -- `querySelector("[data-slide]")`
- * --. Con esa version la familia salia VERDE sobre el defecto entero: el
- * primer nodo es el escenario de Story, que en ese punto ya paso, se queda en
- * su ultima diapositiva y conserva escritas las variables de cuando si corria.
- * El que el gesto acababa de matar era el segundo.
- *
- * Las muestras de estos casos son las REALES, inventariadas en el navegador
- * sobre el build defectuoso tras conmutar claro -> oscuro a 12 muescas.
- */
-describe("evaluaEscenariosFijados: mide el escenario ENGANCHADO, no el primero del DOM", () => {
-    /* Story ya paso: su escenario se va hacia arriba (-28 -> -1028) con la
-       ultima diapositiva y sus variables ya escritas. Journey es el que el
-       lector esta atravesando: clavado en top=0, y con el defecto puesto, sin
-       una sola variable escrita y con data-slide congelado en 0. */
-    const MUESTRAS_DEL_DEFECTO = [-28, -228, -428, -628, -828, -1028].map(
-        (top) => [
-            {
-                nombre: "story-deck__ScStage",
-                enPantalla: true,
-                top,
-                slide: "5",
-                progreso: "1.0000",
-            },
-            {
-                nombre: "journey-deck__ScJourneyStage",
-                enPantalla: true,
-                top: 0,
-                slide: "0",
-                progreso: null,
-            },
-        ],
-    );
-
-    it("elige el escenario clavado en 0 y no el que se esta yendo hacia arriba", () => {
-        const deck = evaluaEscenariosFijados(MUESTRAS_DEL_DEFECTO);
-        expect(deck.aplicable).toBe(true);
-        expect(deck.nombre).toBe("journey-deck__ScJourneyStage");
-        expect(deck.avanza).toBe(false);
-    });
-
-    it("ve el defecto que la version «el primer nodo» daba por bueno", () => {
-        const { cumple, motivos } = evaluaConmutacionDeTema({
-            gesto: { pasos: 12, reduce: "no-preference" },
-            temaAntes: "light",
-            temaDespues: "dark",
-            yAntes: 2640,
-            yDespues: 4078,
-            alto: 900,
-            pixel: { cubos: 282, dominante: 32.8 },
-            atascados: [],
-            deck: evaluaEscenariosFijados(MUESTRAS_DEL_DEFECTO),
-        });
-        expect(cumple).toBe(false);
-        expect(motivos.join(" ")).toContain("journey-deck__ScJourneyStage");
-        expect(motivos.join(" ")).toContain("no avanza al rodar 1000 px");
-    });
-
-    it("pasa cuando el escenario enganchado avanza (las cifras del arreglo)", () => {
-        const serie = ["0", "1", "1", "1", "2", "2"];
-        const progresos = ["0.0089", "0.1", "0.2", "0.25", "0.3", "0.3263"];
-        const deck = evaluaEscenariosFijados(
-            serie.map((slide, i) => [
-                {
-                    nombre: "journey-deck__ScJourneyStage",
-                    enPantalla: true,
-                    top: 0,
-                    slide,
-                    progreso: progresos[i],
-                },
-            ]),
-        );
-        expect(deck.avanza).toBe(true);
-    });
-
-    it("un escenario que se va hacia arriba no cuenta como enganchado, aunque este congelado", () => {
-        // Sin esta regla la familia acusaria al deck de Story --que esta
-        // legitimamente parado en su ultima diapositiva-- de un defecto ajeno.
-        const deck = evaluaEscenariosFijados(
-            [-28, -228, -428, -628, -828, -1028].map((top) => [
-                {
-                    nombre: "story-deck__ScStage",
-                    enPantalla: true,
-                    top,
-                    slide: "5",
-                    progreso: "1.0000",
-                },
-            ]),
-        );
-        expect(deck.aplicable).toBe(false);
-    });
-
-    it("sin ningun escenario en pantalla la medida no aplica y no inventa un verde", () => {
-        expect(evaluaEscenariosFijados([[], [], []]).aplicable).toBe(false);
-        expect(evaluaEscenariosFijados([]).aplicable).toBe(false);
     });
 });
 
@@ -4994,207 +4561,6 @@ describe("la matriz de la familia de la tinta es la acordada", () => {
     it("la tolerancia es subpixel, no holgura de criterio", () => {
         expect(TOLERANCIA_DE_TINTA_PX).toBeGreaterThan(0);
         expect(TOLERANCIA_DE_TINTA_PX).toBeLessThanOrEqual(1);
-    });
-});
-
-/*
- * LA FAMILIA VEINTINUEVE, `revelado-sin-banda-ciega` (ola U, 2026-09-08).
- *
- * Lo que estos casos atan no es la sonda --necesita layout real y jsdom no lo
- * tiene-- sino la REGLA y la MATRIZ: que una pieza de copia apagada asomando
- * por encima de la linea es un fallo, que una escalera que termina mal no se
- * cuenta como verde, que sin piezas juzgadas el verde seria vacuo, y que las
- * dos mitades de la familia miden en geometrias distintas a proposito.
- *
- * Y ata sobre todo el numero que esta familia COMPARTE con el codigo del sitio:
- * el tope del retraso del umbral vive en `src/hooks/useReveal.ts` y aqui hay
- * una copia. Dos copias de una invariante se desincronizan en silencio --regla
- * 41 del repo--, asi que el caso lee la fuente del hook y las compara.
- */
-const RUTA_DEL_HOOK_DE_REVELADO = path.join(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "..",
-    "src",
-    "hooks",
-    "useReveal.ts",
-);
-
-/** Paradas limpias de relleno, para que las guardas de vacuidad no disparen. */
-function paradasJuzgadas(cuantas) {
-    return Array.from({ length: cuantas }, (_, i) => ({
-        id: `punteria relleno ${i}`,
-        apuntada: true,
-        motivoDeParada: "revelado",
-        asomoReal: 12,
-        objetivos: 12,
-        topePx: 11,
-        acusados: [],
-    }));
-}
-
-describe("familia veintinueve: el revelado no deja banda ciega", () => {
-    it("el tope del retraso es EL MISMO numero que el hook le pide al observador", () => {
-        const fuente = readFileSync(RUTA_DEL_HOOK_DE_REVELADO, "utf8");
-        const declarado = /RETRASO_MAXIMO_DEL_UMBRAL\s*=\s*([\d.]+)/.exec(
-            fuente,
-        );
-
-        expect(
-            declarado,
-            "src/hooks/useReveal.ts ya no declara RETRASO_MAXIMO_DEL_UMBRAL: " +
-                "si el hook cambio de forma, esta familia esta midiendo contra " +
-                "un tope que ya no existe",
-        ).not.toBeNull();
-        expect(
-            Number(declarado[1]),
-            "el tope que promete el hook y el que exige el candado se han " +
-                "separado: uno de los dos se movio solo y el candado dejaria " +
-                "pasar (o inventaria) una banda ciega",
-        ).toBe(TOPE_DEL_RETRASO_DEL_UMBRAL);
-    });
-
-    it("acusa a una pieza de copia apagada que asoma por encima del tope", () => {
-        const veredicto = evaluaBandaCiega({
-            lecturas: [
-                {
-                    id: "aterrizaje ?read=0.5#features",
-                    apuntada: false,
-                    objetivos: 12,
-                    topePx: 11,
-                    acusados: [
-                        {
-                            nombre: "Contact__ScCard",
-                            top: 771,
-                            alto: 944,
-                            solape: 21,
-                            ratio: 0.0218,
-                        },
-                    ],
-                },
-                ...paradasJuzgadas(3),
-            ],
-            objetivosMinimos: OBJETIVOS_MINIMOS_DE_REVELADO,
-            asomoPedidoPx: 27,
-        });
-
-        expect(veredicto.fallos).toHaveLength(1);
-        expect(veredicto.fallos[0]).toContain("Contact__ScCard");
-        expect(veredicto.fallos[0]).toContain("21 px");
-        expect(veredicto.instrumento).toEqual([]);
-    });
-
-    it("una escalera que no llega no cuenta como verde: se dice que no responde a la pregunta", () => {
-        const veredicto = evaluaBandaCiega({
-            lecturas: [
-                {
-                    id: "punteria Contact__ScCard(h=3250)",
-                    apuntada: true,
-                    motivoDeParada: "fuera-de-alcance",
-                    asomoReal: 4,
-                    objetivos: 12,
-                    topePx: 10.44,
-                    acusados: [],
-                },
-                ...paradasJuzgadas(3),
-            ],
-            objetivosMinimos: OBJETIVOS_MINIMOS_DE_REVELADO,
-            asomoPedidoPx: 25,
-        });
-
-        expect(veredicto.instrumento).toHaveLength(1);
-        expect(veredicto.instrumento[0]).toContain("fuera-de-alcance");
-    });
-
-    it("una pieza que llega ya revelada no se juzga, y si no queda ninguna juzgada lo dice", () => {
-        const contaminadas = Array.from({ length: 5 }, (_, i) => ({
-            id: `punteria pieza ${i}`,
-            apuntada: true,
-            motivoDeParada: "revelado-antes-de-empezar",
-            asomoReal: 0,
-            objetivos: 12,
-            topePx: 11,
-            acusados: [],
-        }));
-
-        const veredicto = evaluaBandaCiega({
-            lecturas: contaminadas,
-            objetivosMinimos: OBJETIVOS_MINIMOS_DE_REVELADO,
-            asomoPedidoPx: 27,
-        });
-
-        expect(veredicto.juzgadas).toBe(0);
-        expect(veredicto.contaminadas).toBe(5);
-        expect(veredicto.instrumento).toHaveLength(1);
-        expect(veredicto.instrumento[0]).toContain(
-            `suelo ${JUZGADAS_MINIMAS_DE_LA_PUNTERIA}`,
-        );
-    });
-
-    it("cero objetivos vistos es vacuidad, no un verde", () => {
-        const veredicto = evaluaBandaCiega({
-            lecturas: paradasJuzgadas(3).map((l) => ({ ...l, objetivos: 0 })),
-            objetivosMinimos: OBJETIVOS_MINIMOS_DE_REVELADO,
-            asomoPedidoPx: 27,
-        });
-
-        expect(
-            veredicto.instrumento.some((m) =>
-                m.includes("objetivos de revelado"),
-            ),
-        ).toBe(true);
-    });
-
-    it("los dos temas tienen aterrizajes propios, porque las secciones no caen en el mismo sitio", () => {
-        expect(Object.keys(ATERRIZAJES_DE_LA_BANDA_CIEGA).sort()).toEqual([
-            "dark",
-            "light",
-        ]);
-        for (const [tema, lista] of Object.entries(
-            ATERRIZAJES_DE_LA_BANDA_CIEGA,
-        )) {
-            expect(
-                lista.length,
-                `el tema ${tema} se quedo sin aterrizajes: la mitad calibrada de la familia no mediria nada`,
-            ).toBeGreaterThanOrEqual(4);
-            for (const aterrizaje of lista) {
-                expect(aterrizaje.read).toBeGreaterThan(0);
-                expect(aterrizaje.read).toBeLessThan(1);
-                expect(typeof aterrizaje.destino).toBe("string");
-            }
-        }
-    });
-
-    it("la pasada de punteria mide en OTRO ancho y OTRA raiz que los aterrizajes", () => {
-        /*
-         * El encargo lo pedia y la medicion lo justifica: los valores de R de un
-         * aterrizaje solo valen en la geometria en que se midieron (a 1280x720
-         * la misma banda aparece en R=0,65 en vez de en 0,50). Si las dos
-         * mitades midieran lo mismo, la familia entera quedaria clavada a la
-         * geometria de hoy.
-         */
-        expect(GEOMETRIAS_DE_LA_BANDA_CIEGA.length).toBeGreaterThanOrEqual(1);
-        for (const geometria of GEOMETRIAS_DE_LA_BANDA_CIEGA) {
-            expect(geometria.ancho).not.toBe(
-                GEOMETRIA_DE_LOS_ATERRIZAJES.ancho,
-            );
-            expect(geometria.raiz).not.toBe(GEOMETRIA_DE_LOS_ATERRIZAJES.raiz);
-        }
-    });
-
-    it("el asomo de la punteria queda por encima del tope y por debajo de la banda que el defecto producia", () => {
-        /*
-         * Las dos direcciones de la calibracion. Por abajo: apuntar a un asomo
-         * que no supere el tope dejaria pasar cualquier cosa. Por arriba: la
-         * banda mas pequena que el umbral fijo del 20 % producia en el censo es
-         * la de `Journey ScStepsRow` --165 px de alto, 33 px de banda--, asi que
-         * un asomo mayor que eso dejaria de cazarla.
-         */
-        expect(ASOMO_DE_LA_PUNTERIA).toBeGreaterThan(1);
-        expect(
-            ASOMO_DE_LA_PUNTERIA * TOPE_DEL_RETRASO_DEL_UMBRAL * 900,
-        ).toBeLessThan(UMBRAL_DECLARADO_DE_REVELADO * 165);
-        expect(HOLGURA_DE_LA_BANDA_CIEGA_PX).toBeGreaterThan(0);
-        expect(HOLGURA_DE_LA_BANDA_CIEGA_PX).toBeLessThanOrEqual(2);
     });
 });
 

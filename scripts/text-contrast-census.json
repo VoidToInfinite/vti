@@ -1,0 +1,606 @@
+[
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "VoidToInfinite (también Void to "
+    },
+    {
+        "theme": "dark",
+        "zone": "about",
+        "ink": "ink",
+        "px": 24,
+        "weight": 800,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "¿Qué es VoidToInfinite?"
+    },
+    {
+        "theme": "dark",
+        "zone": "barra",
+        "ink": "ink",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.05912,
+        "width": 1440,
+        "text": "English"
+    },
+    {
+        "theme": "dark",
+        "zone": "barra",
+        "ink": "inverse",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.87424,
+        "width": 1440,
+        "text": "Español"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "accent",
+        "px": 44.51,
+        "weight": 400,
+        "surface": 0.00856,
+        "width": 375,
+        "text": "algo"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "¿Tienes una pregunta, una idea o"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 41.6,
+        "weight": 800,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "Construyamos"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 14,
+        "weight": 600,
+        "surface": 0.00853,
+        "width": 375,
+        "text": "Tu mensaje"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.87424,
+        "width": 375,
+        "text": "Escríbeme"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "textSubtle",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00844,
+        "width": 375,
+        "text": "Opcional: tu propia aplicación d"
+    },
+    {
+        "theme": "dark",
+        "zone": "contact",
+        "ink": "violet",
+        "px": 64.48,
+        "weight": 400,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "infinito."
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "body",
+        "px": 20,
+        "weight": 400,
+        "surface": 0.00874,
+        "width": 1440,
+        "text": "Todo experto fue antes principia"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "bone",
+        "px": 41.15,
+        "weight": 400,
+        "surface": 0.11865,
+        "width": 375,
+        "text": "un nuevo comienzo"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "cream",
+        "px": 120,
+        "weight": 400,
+        "surface": 0.00303,
+        "width": 375,
+        "text": "Juega",
+        "outlined": true
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "ink",
+        "px": 20,
+        "weight": 700,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "Cuéntame tu idea"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "ink",
+        "px": 20,
+        "weight": 500,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "Tus ideas merecen un lugar donde"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "violet",
+        "px": 23,
+        "weight": 700,
+        "surface": 0.01871,
+        "width": 1440,
+        "text": "Hablemos de aprender"
+    },
+    {
+        "theme": "dark",
+        "zone": "features",
+        "ink": "violet",
+        "px": 17,
+        "weight": 700,
+        "surface": 0.01775,
+        "width": 375,
+        "text": "Hablemos de aprender"
+    },
+    {
+        "theme": "dark",
+        "zone": "footer",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 375,
+        "text": "Sigue siempre adelante."
+    },
+    {
+        "theme": "dark",
+        "zone": "footer",
+        "ink": "ink",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.00792,
+        "width": 375,
+        "text": "VoidToInfinite"
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 25.6,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 375,
+        "text": "El destino no es el infinito. El"
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 375,
+        "text": "Cada descubrimiento crea una pre"
+    },
+    {
+        "theme": "dark",
+        "zone": "journey",
+        "ink": "violet",
+        "px": 51.2,
+        "weight": 400,
+        "surface": 0.01356,
+        "width": 375,
+        "text": "Tu viaje no tiene un último paso"
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "bone",
+        "px": 156,
+        "weight": 400,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "To"
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "cream",
+        "px": 48.96,
+        "weight": 400,
+        "surface": 0.00303,
+        "width": 375,
+        "text": "Infinite",
+        "outlined": true
+    },
+    {
+        "theme": "dark",
+        "zone": "section",
+        "ink": "ink",
+        "px": 51.04,
+        "weight": 800,
+        "surface": 0.02486,
+        "width": 375,
+        "text": "Void"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "VoidToInfinite es un proyecto do"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "ink",
+        "px": 40,
+        "weight": 800,
+        "surface": 0.00795,
+        "width": 375,
+        "text": "De la curiosidad"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.05619,
+        "width": 1440,
+        "text": "Del vacío al infinito: un proyec"
+    },
+    {
+        "theme": "dark",
+        "zone": "story",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.87424,
+        "width": 375,
+        "text": "Leer la historia"
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "Aquí se aprende y se experimenta"
+    },
+    {
+        "theme": "light",
+        "zone": "about",
+        "ink": "ink",
+        "px": 34,
+        "weight": 800,
+        "surface": 0.86046,
+        "width": 1440,
+        "text": "¿Qué es VoidToInfinite?"
+    },
+    {
+        "theme": "light",
+        "zone": "barra",
+        "ink": "ink",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.56048,
+        "width": 1440,
+        "text": "English"
+    },
+    {
+        "theme": "light",
+        "zone": "barra",
+        "ink": "inverse",
+        "px": 14,
+        "weight": 700,
+        "surface": 0.01496,
+        "width": 1440,
+        "text": "Español"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "accent",
+        "px": 87.74,
+        "weight": 400,
+        "surface": 0.86046,
+        "width": 1440,
+        "text": "algo"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.8517,
+        "width": 375,
+        "text": "Escríbeme por correo: me encanta"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 41.6,
+        "weight": 800,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "Construyamos"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "ink",
+        "px": 17,
+        "weight": 700,
+        "surface": 0.8517,
+        "width": 1440,
+        "text": "Únete a la comunidad"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.01496,
+        "width": 375,
+        "text": "Escríbeme"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "textSubtle",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.86046,
+        "width": 375,
+        "text": "Opcional: tu propia aplicación d"
+    },
+    {
+        "theme": "light",
+        "zone": "contact",
+        "ink": "violet",
+        "px": 64.48,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "infinito."
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "Todo experto fue antes principia"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "canvas",
+        "px": 41.15,
+        "weight": 400,
+        "surface": 0.09874,
+        "width": 375,
+        "text": "Cada idea"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "card",
+        "px": 120,
+        "weight": 400,
+        "surface": 0.01494,
+        "width": 375,
+        "text": "Juega",
+        "outlined": true
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "ink",
+        "px": 96,
+        "weight": 400,
+        "surface": 0.2899,
+        "width": 375,
+        "text": "Imagina"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "ink",
+        "px": 17,
+        "weight": 500,
+        "surface": 0.2899,
+        "width": 375,
+        "text": "Tus ideas merecen un lugar donde"
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "violet",
+        "px": 32,
+        "weight": 800,
+        "surface": 0.86046,
+        "width": 375,
+        "text": "Tres formas de seguir avanzando."
+    },
+    {
+        "theme": "light",
+        "zone": "features",
+        "ink": "violet",
+        "px": 17,
+        "weight": 700,
+        "surface": 0.94108,
+        "width": 375,
+        "text": "Únete a la partida"
+    },
+    {
+        "theme": "light",
+        "zone": "footer",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.89532,
+        "width": 375,
+        "text": "Sigue siempre adelante."
+    },
+    {
+        "theme": "light",
+        "zone": "footer",
+        "ink": "ink",
+        "px": 16,
+        "weight": 700,
+        "surface": 0.89532,
+        "width": 375,
+        "text": "VoidToInfinite"
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 25.6,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 375,
+        "text": "El destino no es el infinito. El"
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "ink",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 375,
+        "text": "Cada descubrimiento crea una pre"
+    },
+    {
+        "theme": "light",
+        "zone": "journey",
+        "ink": "violet",
+        "px": 51.2,
+        "weight": 400,
+        "surface": 0.94108,
+        "width": 375,
+        "text": "Tu viaje no tiene un último paso"
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "canvas",
+        "px": 156,
+        "weight": 400,
+        "surface": 0.13468,
+        "width": 1440,
+        "text": "To"
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "card",
+        "px": 48.96,
+        "weight": 400,
+        "surface": 0.01494,
+        "width": 375,
+        "text": "Infinite",
+        "outlined": true
+    },
+    {
+        "theme": "light",
+        "zone": "section",
+        "ink": "ink",
+        "px": 51.04,
+        "weight": 800,
+        "surface": 0.94853,
+        "width": 375,
+        "text": "Void"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "body",
+        "px": 17,
+        "weight": 400,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "VoidToInfinite es un proyecto do"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "ink",
+        "px": 40,
+        "weight": 800,
+        "surface": 0.85232,
+        "width": 375,
+        "text": "De la curiosidad"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "ink",
+        "px": 22,
+        "weight": 500,
+        "surface": 0.50225,
+        "width": 1440,
+        "text": "Del vacío al infinito: un proyec"
+    },
+    {
+        "theme": "light",
+        "zone": "story",
+        "ink": "inverse",
+        "px": 16,
+        "weight": 600,
+        "surface": 0.01496,
+        "width": 375,
+        "text": "Leer la historia"
+    }
+]

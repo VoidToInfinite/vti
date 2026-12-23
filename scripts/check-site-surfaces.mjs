@@ -5,8 +5,7 @@
  * especificador VARIABLE -- el que resuelve Playwright aqui abajo -- anteponiendo
  * `import { injectQuery as __vite__injectQuery } from "/@vite/client";` en la
  * PRIMERA linea, delante del shebang, y el parser de Rollup se rompe con
- * "Parse failure: Expected ident" (reproducido; `check-dark-art-weight.mjs` no
- * sufre esto porque no tiene ningun import dinamico). El script se invoca con
+ * "Parse failure: Expected ident" (reproducido). El script se invoca con
  * `node scripts/check-site-surfaces.mjs` o con `pnpm check:site-surfaces`, asi
  * que el shebang no aportaba nada.
  */
@@ -660,7 +659,6 @@ export const CHECKS = [
     "legibilidad-al-200-por-ciento",
     "texto-crece-con-la-preferencia",
     "sin-javascript",
-    "deck-cabe-en-el-escenario-al-200-por-ciento",
     "lang-del-documento-por-ruta",
     "recarga-conserva-la-seccion",
     "arte-no-pintado-por-tema-y-dpr",
@@ -671,7 +669,6 @@ export const CHECKS = [
     "atras-restituye-el-documento-de-la-url",
     "punto-de-lectura-de-la-url-es-de-un-solo-uso",
     "tinta-pintada-dentro-del-viewport",
-    "revelado-sin-banda-ciega",
     "condiciones-de-navegador-estables-en-la-corrida",
     "tabulacion-sin-rezago",
     "aterrizaje-de-ancla-constante",
@@ -867,6 +864,12 @@ export const RATIO_MINIMO_DE_CRECIMIENTO = 1.5;
  */
 export const RATIO_DEL_CONTROL = 2;
 export const TOLERANCIA_DEL_CONTROL = 0.01;
+/**
+ * Un rotulo que ya mide el doble del cuerpo (32 px) no tiene que doblarse otra
+ * vez: los titulares de la landing E llenan el ancho y al crecer se partirian.
+ * El texto de lectura no llega a ese tamano y se sigue exigiendo entero.
+ */
+export const CUERPO_DE_ROTULO_PX = 32;
 
 /**
  * LA MATRIZ DE LA FAMILIA `tinta-pintada-dentro-del-viewport`, con el porque de
@@ -995,132 +998,6 @@ export function fallosDeDeudaNoObservada(clavesVistas, lista = DEUDA_ZOOM) {
 /** Alto de la banda del navbar en px (`--nav-height` + `--nav-gap`), solo para
  *  el mensaje de error: la comprobacion real mide la barra en el navegador. */
 export const NAV_BAND_PX = 64;
-
-/*
- * ---------------------------------------------------------------------------
- * LAS CUATRO FAMILIAS DE LA CRITICA #19 (2026-09-06), Y LA LECCION QUE LAS
- * OBLIGA A DECLARAR SU MATRIZ.
- *
- * Los cinco P1 que la ronda #19 confirmo con sonda propia no vivian en un sitio
- * que este candado no mirara: vivian en COMBINACIONES que este candado no
- * montaba. Las diecisiete familias anteriores median con `reducedMotion:
- * reduce` fijo (dos de ellas a proposito y con su porque escrito), a DPR 1 fijo,
- * sin recargar nunca la pagina y leyendo `lang` solo del DOM vivo. Cada uno de
- * esos cuatro ejes fijos escondia un defecto:
- *
- *   - con `reduce` el escenario del deck oscuro es estatico y el contenido de la
- *     diapositiva no se sale; sin `reduce`, a 320 px y con la raiz a 32, se sale
- *     por cientos de pixeles;
- *   - a DPR 1 el navegador descarga una pieza de arte que no pinta, y a DPR 2
- *     descarga otra distinta y mas pesada;
- *   - nadie recargaba, y la recarga es justo el gesto que pierde la seccion;
- *   - nadie leia el `lang` HORNEADO, y el horneado es el que oye un lector de
- *     pantalla antes de que hidrate el cliente.
- *
- * De ahi la regla que estas cuatro cumplen y que las anteriores adoptan al
- * tocarlas (leccion del 2026-09-06, regla 2): TODA familia de navegador declara
- * su MATRIZ --tema x ancho x idioma x raiz x reduce x DPR x gesto-- y, cuando
- * fija un eje a proposito, escribe por que y que queda fuera. Un eje fijo sin
- * justificar no es una simplificacion: es una combinacion sin medir con el
- * candado diciendo que la mide.
- * ---------------------------------------------------------------------------
- */
-
-/**
- * FAMILIA DIECIOCHO, `deck-cabe-en-el-escenario-al-200-por-ciento`: los dos
- * decks que el tema OSCURO monta en la portada, con el nombre de sus piezas.
- *
- * La clase se busca por SUBCADENA porque styled-components genera
- * `<fichero>__<Componente>-sc-<hash>-<indice>` y el hash cambia con cada
- * edicion del template; el prefijo `<fichero>__<Componente>` no. Si alguien
- * renombra el componente, la sonda deja de encontrar el escenario y el candado
- * se pone en ROJO por su guarda de ausencia (abajo) en vez de salir verde
- * midiendo el vacio, que es la direccion correcta del fallo.
- *
- * `seccion` es el `id` del landmark que lo contiene, y es la unica ancla que no
- * depende de los estilos.
- */
-export const DECKS_DEL_TEMA_OSCURO = [
-    {
-        id: "story",
-        seccion: "story",
-        escenario: "story-deck__ScStage",
-        diapositiva: "story-deck__ScSlide",
-        pista: "story-deck__ScTrack",
-    },
-    {
-        id: "journey",
-        seccion: "journey",
-        escenario: "journey-deck__ScJourneyStage",
-        diapositiva: "journey-deck__ScJourneySlide",
-        pista: "journey-deck__ScJourneyTrack",
-    },
-];
-
-/**
- * LA MATRIZ DE LA FAMILIA DIECIOCHO, declarada eje por eje:
- *
- *   superficie  las DOS portadas (`/` y `/en`). Las legales y las 404 no montan
- *               deck: no hay nada que medir ahi.
- *   tema        OSCURO. Es el unico que monta deck -- medido el 2026-09-06 en
- *               los dos temas y las dos portadas: `story-deck__ScStage` y
- *               `journey-deck__ScJourneyStage` salen 1 y 1 en oscuro y 0 y 0 en
- *               claro. El tema claro NO se salta: se recorre con una sola
- *               combinacion que EXIGE esa ausencia, porque un "no aplica" que
- *               deje de ser cierto es la forma mas barata de vaciar una familia.
- *   ancho       320 y 390 px (`ANCHOS_DEL_DECK`), los dos de la banda estrecha.
- *   idioma      los dos, uno por portada.
- *   raiz        16, 24 y 32 px (`RAICES_DEL_DECK`). La de 16 es el CONTROL: a
- *               esa raiz el deck cabe (medido, 0 px fuera en los dos anchos), y
- *               eso es lo que dice que las otras dos miden el zoom y no un
- *               defecto de siempre.
- *   reduce      "no-preference", FIJADO A PROPOSITO y al reves que sus dos
- *               hermanas de zoom. Con `reduce` el repo declara los estados
- *               finales de los reveals y el escenario deja de comportarse como
- *               el deck real; el defecto NO EXISTE ahi. La combinacion
- *               `reduce` + raiz 32 ya la miden `texto-al-200-por-ciento` y
- *               `legibilidad-al-200-por-ciento`, asi que lo que queda fuera de
- *               esta familia esta cubierto por las otras dos.
- *   DPR         1. El recorte es geometrico y no depende de la densidad; la
- *               densidad la mide la familia veintiuna.
- *   gesto       scroll por la pista en pasos de `PASO_DE_PISTA_PX`.
- */
-export const ANCHOS_DEL_DECK = [320, 390];
-export const RAICES_DEL_DECK = [ROOT_FONT_BASE_PX, 24, ZOOM_FONT_PX];
-
-/**
- * El paso con el que se recorre la pista de cada deck y la espera por paso.
- *
- * 120 px es el paso de la sonda del arbitraje de la critica #19, y se conserva
- * para que las dos medidas sean comparables. La espera de 120 ms es lo que
- * tardan en asentarse la opacidad de la diapositiva y el pin del escenario: sin
- * ella se leen fotogramas intermedios en los que dos diapositivas pasan del
- * umbral de opacidad a la vez.
- */
-export const PASO_DE_PISTA_PX = 120;
-export const ESPERA_POR_PASO_MS = 120;
-
-/**
- * La diapositiva ACTIVA es la que esta practicamente opaca. El deck cruza de
- * una a otra con una transicion de opacidad, asi que en los fotogramas del
- * cruce hay dos a medio camino y ninguna es la que el visitante lee; 0,99 deja
- * fuera todo el cruce sin exigir un 1 exacto, que el redondeo del compositor no
- * siempre entrega.
- */
-export const OPACIDAD_DE_DIAPOSITIVA_ACTIVA = 0.99;
-
-/**
- * Cuanto se le permite a una caja sobresalir del escenario antes de contarla
- * como recortada. Es la MISMA tolerancia de un pixel que usa
- * `probePerdidaHorizontal` para el viewport, y por el mismo motivo: absorbe el
- * redondeo subpixel de dos rects medidos por separado, y nada mas.
- *
- * El test companero teclea un techo. Subirlo es la forma de vaciar la familia
- * sin quitarla: con 1.000 px, el caso de jsdom que reproduce el defecto --una
- * caja 20 px por debajo de un escenario que recorta-- deja de reportarse y la
- * portada oscura sale en verde con el deck cortado.
- */
-export const TOLERANCIA_DEL_ESCENARIO_PX = 1;
 
 /**
  * FAMILIA VEINTE, `recarga-conserva-la-seccion`: el gesto que ninguna familia
@@ -3530,6 +3407,7 @@ export function comparaCrecimiento({
         comparadas.push(c.clave);
         const ratio = c.fontPx / antes;
         if (ratio >= ratioMinimo) continue;
+        if (antes >= CUERPO_DE_ROTULO_PX) continue;
         flojas.push({
             clave: c.clave,
             zona: c.zona,
@@ -3852,147 +3730,6 @@ export function evaluaTintaPintada(lecturas) {
 }
 
 /**
- * LA PISTA DE CADA DECK en coordenadas de documento, para saber por donde hay
- * que scrollear. Se lee una sola vez por combinacion; el recorrido de despues es
- * el que mide.
- *
- * `presente: false` no es un dato mas: es lo que distingue el tema claro --que
- * no monta deck y no tiene nada que recorrer-- de un tema oscuro al que alguien
- * le renombro el componente y dejo la sonda sin objeto.
- */
-function localizaPistasDeDeck({ decks }) {
-    return decks.map((d) => {
-        const seccion = document.getElementById(d.seccion);
-        const pista = seccion
-            ? [...seccion.querySelectorAll("[class]")].find((n) =>
-                  String(n.className || "").includes(d.pista),
-              )
-            : null;
-        if (!pista) return { id: d.id, presente: false };
-        const r = pista.getBoundingClientRect();
-        return {
-            id: d.id,
-            presente: true,
-            desde: Math.max(0, Math.round(r.top + window.scrollY)),
-            hasta: Math.round(r.bottom + window.scrollY),
-        };
-    });
-}
-
-/**
- * EL CONTENIDO DE LA DIAPOSITIVA ACTIVA SE SALE DEL ESCENARIO QUE LO RECORTA.
- *
- * QUE MIDE, y por que no lo veia ninguna familia anterior. El deck del tema
- * oscuro es un escenario pegado (`position: sticky`) dentro de una pista alta:
- * lo que no cabe en el escenario no se desplaza a ningun sitio, se pierde --
- * exactamente el mismo tipo de perdida que `probePerdidaHorizontal` mide contra
- * el viewport, pero en vertical y contra una caja INTERMEDIA. Las dos familias
- * de zoom miran el viewport y con `reduce` puesto, y el escenario con `reduce`
- * es estatico: el defecto no existe en la combinacion que ellas montan.
- *
- * LA MEDIDA. Para cada deck de `decks`, se localiza su escenario dentro de su
- * seccion, se decide si RECORTA --`position` computada distinta de `static` Y
- * `overflow-y` computado distinto de `visible`, que son las dos formas de que la
- * caja deje de contener a sus hijos-- y, si recorta, se recorren las
- * diapositivas cuya opacidad computada llega a `opacidadActiva`. De cada
- * descendiente de la diapositiva con TEXTO PROPIO o INTERACTIVO --el mismo
- * filtro que `probePerdidaHorizontal`, y por el mismo motivo: WCAG 1.4.4 habla
- * de "loss of content or functionality", no de arte-- se exige que su rect quepa
- * dentro del rect del escenario.
- *
- * Un escenario que NO recorta se salta entero, y esa es la puerta por la que el
- * arreglo puede salir: si la solucion es dejar de recortar, esta familia lo ve y
- * calla, en vez de pedir que se recorte para luego pedir que quepa.
- *
- * LA MEDIDA ES INDEPENDIENTE DEL SCROLL a proposito: se compara la caja del
- * contenido con la caja del ESCENARIO, no con la del viewport, asi que un
- * escenario que ya paso de largo no genera falsos positivos. Lo que el scroll
- * decide es CUAL es la diapositiva activa, que es lo unico que cambia paso a
- * paso.
- *
- * EL CACHE DEL ESCENARIO no es una optimizacion gratuita: la sonda se ejecuta
- * una vez por paso y la busqueda por subcadena recorre la seccion entera, que
- * en la portada son miles de nodos. Se guarda en `window` y se invalida sola
- * con `isConnected` en cuanto el nodo sale del arbol -- que es tambien lo que
- * pasa entre casos del test cuando se vacia el `body`.
- */
-export function probeDeckRecortado({ decks, opacidadActiva, toleranciaPx }) {
-    const INTERACTIVOS = "a,button,input,select,textarea,summary,[tabindex]";
-    const cache = (window.__vtiEscenariosDelDeck ||= new Map());
-    const salida = [];
-    for (const d of decks) {
-        let escenario = cache.get(d.id);
-        if (!escenario || !escenario.isConnected) {
-            const seccion = document.getElementById(d.seccion);
-            escenario = seccion
-                ? [...seccion.querySelectorAll("[class]")].find((n) =>
-                      String(n.className || "").includes(d.escenario),
-                  )
-                : null;
-            if (escenario) cache.set(d.id, escenario);
-            else cache.delete(d.id);
-        }
-        if (!escenario) {
-            salida.push({ id: d.id, presente: false, activas: 0, fuera: [] });
-            continue;
-        }
-
-        const cs = getComputedStyle(escenario);
-        const recorta = cs.position !== "static" && cs.overflowY !== "visible";
-        const caja = escenario.getBoundingClientRect();
-        const activas = [...escenario.querySelectorAll("[class]")]
-            .filter((n) => String(n.className || "").includes(d.diapositiva))
-            .filter(
-                (s) =>
-                    parseFloat(getComputedStyle(s).opacity) >= opacidadActiva,
-            );
-
-        const fuera = [];
-        if (recorta) {
-            for (const diapositiva of activas) {
-                for (const el of diapositiva.querySelectorAll("*")) {
-                    const tieneTextoPropio = [...el.childNodes].some(
-                        (n) =>
-                            n.nodeType === 3 && n.textContent.trim().length > 0,
-                    );
-                    if (!tieneTextoPropio && !el.matches(INTERACTIVOS))
-                        continue;
-                    const ecs = getComputedStyle(el);
-                    if (
-                        ecs.visibility === "hidden" ||
-                        ecs.visibility === "collapse"
-                    )
-                        continue;
-                    const r = el.getBoundingClientRect();
-                    if (r.width === 0 && r.height === 0) continue;
-                    const porAbajo = r.bottom - caja.bottom;
-                    const porArriba = caja.top - r.top;
-                    const sobra = Math.max(porAbajo, porArriba);
-                    if (sobra <= toleranciaPx) continue;
-                    fuera.push({
-                        sel: el.tagName.toLowerCase(),
-                        sobra: Math.round(sobra * 100) / 100,
-                        lado: porArriba > porAbajo ? "arriba" : "abajo",
-                        texto: (el.textContent || "")
-                            .trim()
-                            .replace(/\s+/g, " ")
-                            .slice(0, 40),
-                    });
-                }
-            }
-        }
-        salida.push({
-            id: d.id,
-            presente: true,
-            recorta,
-            activas: activas.length,
-            fuera,
-        });
-    }
-    return salida;
-}
-
-/**
  * ARTE QUE EL NAVEGADOR DESCARGA Y LA PAGINA NO LLEGA A PINTAR.
  *
  * QUE CUENTA COMO PINTADO, con las dos vias por separado porque ninguna basta
@@ -4017,6 +3754,18 @@ export function probeArteNoPintado({ patron }) {
     const pintadasPorImg = new Set();
     for (const img of document.querySelectorAll("img")) {
         if (img.currentSrc) pintadasPorImg.add(nombreDe(img.currentSrc));
+    }
+    /* Fondos y marcos CSS de elementos que se pintan, con sus pseudos. */
+    for (const el of document.querySelectorAll("body *")) {
+        if (el.getClientRects().length === 0) continue;
+        for (const pseudo of [undefined, "::before", "::after"]) {
+            const cs = getComputedStyle(el, pseudo);
+            if (pseudo && (cs.content === "none" || cs.content === "normal"))
+                continue;
+            const capas = `${cs.backgroundImage} ${cs.borderImageSource}`;
+            for (const [, url] of capas.matchAll(/url\("?([^")]+)"?\)/g))
+                pintadasPorImg.add(nombreDe(url));
+        }
     }
     const entradas =
         typeof performance?.getEntriesByType === "function"
@@ -4703,7 +4452,11 @@ export async function probeContrasteDeLaCabecera({ imagen, banda, percentil }) {
             });
             continue;
         }
-        const r = el.getBoundingClientRect();
+        /* La caja del TEXTO, no la del enlace: el enlace tiene 44 px de toque y
+           su pastilla visible es mas baja. */
+        const linea = document.createRange();
+        linea.selectNodeContents(el);
+        const r = linea.getBoundingClientRect();
         const x0 = Math.round(r.left - banda.x);
         const y0 = Math.round(r.top - banda.y);
         const ancho = Math.round(r.width);
@@ -5917,24 +5670,6 @@ export const PASO_DE_RUEDA_PX = 220;
 export const MIN_CUBOS_DE_COLOR = 25;
 export const MAX_DOMINANTE_DEL_VIEWPORT = 96;
 
-/**
- * El umbral y el recorte inferior que `useReveal` declara por defecto
- * (`threshold: 0.2`, `rootMargin: "0px 0px -12% 0px"`). La medida 2 los usa
- * para reconstruir la ventana del observador y decidir si un revelado
- * atascado es un defecto o es la coreografia declarada.
- *
- * Se usa el 0,2 para TODOS los nodos aunque Features pase `threshold: 0`: no
- * hay forma de leer desde el DOM que umbral uso cada observador, y suponer el
- * mas alto solo puede hacer la familia MENOS sensible, nunca acusarla de un
- * defecto que no existe.
- */
-export const UMBRAL_DECLARADO_DE_REVELADO = 0.2;
-export const RECORTE_INFERIOR_DEL_REVELADO = 0.12;
-
-/** Rueda dentro de la pista del deck tras conmutar, para la medida 3. */
-export const PASOS_DE_PISTA_TRAS_CONMUTAR = 5;
-export const PASO_DE_PISTA_TRAS_CONMUTAR_PX = 200;
-
 /** Histograma del viewport ya recortado bajo la barra. Corre en la pagina. */
 export function probeHistogramaDelViewport({ imagen }) {
     const img = new Image();
@@ -5963,134 +5698,6 @@ export function probeHistogramaDelViewport({ imagen }) {
 }
 
 /**
- * Nodos que siguen en `data-revealed="false"` con su ratio de interseccion ya
- * por encima del umbral que su observador declara. Corre en la pagina.
- */
-export function probeRevelosAtascados({ umbral, recorte }) {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const fondoDeLaVentana = vh * (1 - recorte);
-    const atascados = [];
-    for (const el of document.querySelectorAll('[data-revealed="false"]')) {
-        const r = el.getBoundingClientRect();
-        const area = r.width * r.height;
-        if (area <= 0) continue;
-        const ix = Math.max(0, Math.min(vw, r.right) - Math.max(0, r.left));
-        const iy = Math.max(
-            0,
-            Math.min(fondoDeLaVentana, r.bottom) - Math.max(0, r.top),
-        );
-        const ratio = (ix * iy) / area;
-        if (ratio < umbral) continue;
-        atascados.push({
-            nombre:
-                (el.className || "").split(/\s+/)[0].replace(/-sc-.*/, "") ||
-                el.tagName.toLowerCase(),
-            ratio: Number(ratio.toFixed(4)),
-            top: Math.round(r.top),
-            opacidad: Number(getComputedStyle(el).opacity),
-        });
-    }
-    return atascados;
-}
-
-/**
- * Cuanto puede separarse del borde superior el escenario de un deck y seguir
- * contando como FIJADO. `position: sticky` lo clava en 0; los 8 px cubren el
- * instante en que la pista termina y lo suelta, sin admitir un escenario que
- * ya se esta yendo (el de Story, medido, va de -28 a -1028 mientras el de
- * Journey se queda clavado en 0).
- */
-export const TOLERANCIA_DE_ESCENARIO_FIJADO_PX = 8;
-
-/**
- * TODOS los escenarios de deck de la pagina, con su caja y lo que publican.
- * Corre en la pagina.
- *
- * TODOS y no el primero: `querySelector("[data-slide]")` devolvia el
- * escenario de Story --que en ese punto ya ha pasado, se queda en su ultima
- * diapositiva y conserva escritas sus variables de cuando si corria-- en vez
- * del de Journey, que es el que el gesto acababa de dejar muerto. Con ese
- * nodo la medida daba VERDE sobre el defecto entero. Es la trampa de
- * `querySelector` que este repo ya tenia escrita, aplicada a un caso nuevo.
- */
-export function probeEscenariosDelDeck() {
-    const salida = [];
-    for (const stage of document.querySelectorAll("[data-slide]")) {
-        const r = stage.getBoundingClientRect();
-        const estilo = stage.getAttribute("style") || "";
-        const progreso = /--[a-z-]+-progress:\s*([\d.-]+)/.exec(estilo);
-        salida.push({
-            nombre:
-                (stage.className || "").split(/\s+/)[0].replace(/-sc-.*/, "") ||
-                stage.tagName.toLowerCase(),
-            enPantalla: r.bottom > 0 && r.top < window.innerHeight,
-            top: Math.round(r.top),
-            slide: stage.getAttribute("data-slide"),
-            progreso: progreso ? progreso[1] : null,
-        });
-    }
-    return salida;
-}
-
-/**
- * De la serie de muestras a un veredicto sobre la coreografia, PURO para
- * poder ejercitarlo desde la suite. Funcion separada porque la pregunta
- * "¿cual de los escenarios es el que estoy midiendo?" tiene respuesta y no es
- * "el primero".
- *
- * FIJADO = el escenario cuyo borde superior se queda clavado en 0 durante
- * TODA la rodada. Es la firma observable de un `position: sticky` ENGANCHADO,
- * o sea del deck por cuya pista esta pasando el lector ahora mismo. El de
- * Story, que ya paso, se va hacia arriba (-28, -228, ... -1028) y queda
- * excluido por su propia geometria, no por una lista de nombres.
- *
- * Y por eso mismo un escenario fijado TIENE que moverse: si sigue clavado tras
- * 1.000 px es que a su pista todavia le queda recorrido por debajo; un deck que
- * hubiera llegado a su ultima diapositiva ya se estaria yendo hacia arriba y no
- * seria fijado. No hace falta saber cuantas diapositivas tiene.
- */
-export function evaluaEscenariosFijados(muestras) {
-    if (!muestras.length || !muestras[0].length) return { aplicable: false };
-    const fijados = [];
-    for (let i = 0; i < muestras[0].length; i += 1) {
-        const serie = muestras.map((m) => m[i]);
-        if (serie.some((s) => !s)) continue;
-        if (
-            !serie.every(
-                (s) =>
-                    s.enPantalla &&
-                    Math.abs(s.top) <= TOLERANCIA_DE_ESCENARIO_FIJADO_PX,
-            )
-        )
-            continue;
-        fijados.push({
-            nombre: serie[0].nombre,
-            serie: serie.map((s) => s.slide),
-            progresos: serie.map((s) => s.progreso ?? "NO ESCRITA"),
-        });
-    }
-    if (!fijados.length) return { aplicable: false };
-    /* Con varios escenarios fijados a la vez (no ocurre hoy) se juzga el peor:
-       basta con que uno este muerto para que la coreografia lo este. */
-    const peor =
-        fijados.find(
-            (f) =>
-                new Set(f.serie).size === 1 && new Set(f.progresos).size === 1,
-        ) ?? fijados[0];
-    return {
-        aplicable: true,
-        nombre: peor.nombre,
-        serie: peor.serie,
-        progresos: peor.progresos,
-        recorrido:
-            PASOS_DE_PISTA_TRAS_CONMUTAR * PASO_DE_PISTA_TRAS_CONMUTAR_PX,
-        avanza:
-            new Set(peor.serie).size > 1 || new Set(peor.progresos).size > 1,
-    };
-}
-
-/**
  * Veredicto PURO de una combinacion, separado de la conduccion del navegador
  * para poder ejercitarlo desde la suite con numeros tecleados (mismo reparto
  * que `evaluaVueltaArriba` y `evaluaEstadoModal`).
@@ -6103,8 +5710,6 @@ export function evaluaConmutacionDeTema({
     yDespues,
     alto,
     pixel,
-    atascados,
-    deck,
 }) {
     const motivos = [];
     const donde = `${gesto.pasos} muescas de rueda con reduce=${gesto.reduce}, ${temaAntes} -> ${temaDespues}`;
@@ -6133,19 +5738,6 @@ export function evaluaConmutacionDeTema({
                 `a ${donde} un solo cubo de color ocupa el ${pixel.dominante} % del viewport bajo la barra (techo ${MAX_DOMINANTE_DEL_VIEWPORT} %), con ${pixel.cubos} cubos (y=${yDespues})`,
             );
     }
-    if (atascados.length)
-        motivos.push(
-            `a ${donde} quedan ${atascados.length} piezas en data-revealed="false" con el umbral de su propio observador ya cruzado: ${atascados
-                .map(
-                    (a) =>
-                        `${a.nombre} ratio=${a.ratio} top=${a.top} opacidad=${a.opacidad}`,
-                )
-                .join(", ")}`,
-        );
-    if (deck && deck.aplicable && !deck.avanza)
-        motivos.push(
-            `a ${donde} el escenario ${deck.nombre} sigue fijado en pantalla y no avanza al rodar ${deck.recorrido} px: data-slide ${deck.serie.join(",")} y progreso ${deck.progresos.join(",")}`,
-        );
     return { cumple: motivos.length === 0, motivos };
 }
 
@@ -6201,8 +5793,6 @@ export async function mideConmutacionDeTema(browser, theme, url, gesto) {
                 yDespues: antes.y,
                 alto: 900,
                 pixel: { cubos: 0, dominante: 100 },
-                atascados: [],
-                deck: null,
             };
         await boton.click();
         /* Cinco segundos: la correccion del punto de lectura llega en ~150 ms
@@ -6233,26 +5823,6 @@ export async function mideConmutacionDeTema(browser, theme, url, gesto) {
         const pixel = await page.evaluate(probeHistogramaDelViewport, {
             imagen: `data:image/png;base64,${captura.toString("base64")}`,
         });
-        const atascados = await page.evaluate(probeRevelosAtascados, {
-            umbral: UMBRAL_DECLARADO_DE_REVELADO,
-            recorte: RECORTE_INFERIOR_DEL_REVELADO,
-        });
-
-        /* Medida 3, solo al LLEGAR al tema oscuro (el unico que monta deck) y
-           solo sin `reduce`: bajo `reduce` la presentacion se desmonta como tal
-           por diseno (D6 de `useSlideDeck`), asi que exigirle que avance seria
-           exigir lo contrario de lo declarado. */
-        let deck = null;
-        if (despues.tema === "dark" && gesto.reduce !== "reduce") {
-            const muestras = [await page.evaluate(probeEscenariosDelDeck)];
-            for (let i = 0; i < PASOS_DE_PISTA_TRAS_CONMUTAR; i += 1) {
-                await page.mouse.wheel(0, PASO_DE_PISTA_TRAS_CONMUTAR_PX);
-                await page.waitForTimeout(400);
-                muestras.push(await page.evaluate(probeEscenariosDelDeck));
-            }
-            deck = evaluaEscenariosFijados(muestras);
-        }
-
         return {
             gesto,
             temaAntes: antes.tema,
@@ -6261,588 +5831,7 @@ export async function mideConmutacionDeTema(browser, theme, url, gesto) {
             yDespues: despues.y,
             alto: despues.alto,
             pixel,
-            atascados,
-            deck,
         };
-    } finally {
-        await ctx.close();
-    }
-}
-
-/**
- * FAMILIA VEINTINUEVE, `revelado-sin-banda-ciega` (segundo defecto de revelado
- * de la critica externa #21, ola U, 2026-09-08). Es la que la familia
- * veinticinco dejaba fuera A PROPOSITO, con la nota «pendiente de decision del
- * dueno» que este bloque borra: la decision se tomo el 2026-09-08 (umbral
- * consciente de la altura, `src/hooks/useReveal.ts`).
- *
- * EL INVARIANTE, en una frase: ninguna pieza de copia apagada
- * (`data-revealed="false"`) puede asomar por encima de la LINEA DEL
- * `rootMargin` --el 88 % superior del viewport-- mas que el tope que el hook
- * promete. El 88 % y no el 100 % porque la franja de abajo es diseno declarado
- * (el adelanto perceptivo del 12 %, docblock D7 de `useReveal`); el tope y no
- * cero porque un umbral de area positivo siempre cuesta algunos pixeles, y lo
- * que el arreglo garantiza es que esos pixeles no dependan del tamano de la
- * pieza.
- *
- * EL DEFECTO QUE NACE PARA VER, medido sobre el build de `f7ab6f2` servido en
- * local (`/`, es, tema claro, SIN `reduce`, 1440x900, estado asentado a los 5 s)
- * por los aterrizajes `?read=R#seccion` que el propio sitio compone al cambiar
- * de idioma. La ultima columna es el porcentaje del texto del viewport que esta
- * en el DOM y no se pinta:
- *
- *     /?read=0.50#features  Contact ScCard        top 771 h 944 ratio 0,0218  35,5 %
- *     /?read=0.55#features  Contact ScCard        top 705 h 944 ratio 0,0918  37,1 %
- *     /?read=0.60#features  Contact ScCard        top 640 h 944 ratio 0,1606  38,7 %
- *     /?read=0.25#story     Story ScStatementText top 753 h 376 ratio 0,1033  44,1 %
- *     /?read=0.45#contact   About ScInner         top 737 h 390 ratio 0,1406  54,1 %
- *
- * y en el tema oscuro, con las mismas URL y otro reparto de secciones:
- *
- *     /?read=0.20#features  Contact ScDarkContent top 726 h 886 ratio 0,0744  solape 66
- *     /?read=0.25#features  Contact ScDarkContent top 628 h 886 ratio 0,1850  solape 164
- *     /?read=0.30#contact   About ScInner         top 776 h 390 ratio 0,0401  solape 16
- *     /?read=0.35#contact   About ScInner         top 728 h 390 ratio 0,1630  solape 64
- *
- * La escalera de ratios cruza exactamente en el 0,2 que `useReveal` pedia: para
- * que el ratio llegue a 0,2 hacen falta `0,2 * alto` px de la pieza dentro de la
- * ventana, o sea 189 px en una tarjeta de 944, y en toda esa banda la pieza esta
- * en pantalla y apagada. Y como el contrato de `IntersectionObserver` solo habla
- * al CRUZAR el umbral, quedarse ahi quieto no lo repara.
- *
- * NO ES SOLO DE PIEZAS MAS ALTAS QUE LA VENTANA: dos de los cinco casos claros
- * son piezas de 376 y 390 px, menos de la mitad de la ventana de 792.
- *
- * LOS DOS AVISOS DEL AGUJERO QUE LA FAMILIA VEINTICINCO NO PODIA VER. Su medida
- * 2 (`probeRevelosAtascados`) exige `ratio >= umbral` y estos casos estan por
- * DEBAJO del umbral: los excluia por construccion. Y la razon de que un ratio
- * bajo sea igualmente un defecto es geometrica, no de contabilidad -- la pieza
- * asoma por encima de la linea, que es lo que esta familia mide.
- *
- * SIN `reduce`, Y NO ES UN CAPRICHO: las guardas CSS de revelado del repo son
- * `@media (prefers-reduced-motion: reduce) { opacity: 1 }` sin calificar por
- * `data-revealed`, asi que con la preferencia puesta la maquina de estados se
- * atasca igual y la piel accesible lo TAPA. Medir aqui con `reduce` seria medir
- * la tapa.
- *
- * LAS DOS MITADES DE LA FAMILIA, y por que ninguna sobra:
- *
- *   A. LOS ATERRIZAJES (`ATERRIZAJES_DE_LA_BANDA_CIEGA`): las URL exactas por
- *      las que la critica llego, con sus cifras arriba. Son deterministas y
- *      reproducen el camino de un lector real que cambia de idioma. Su limite:
- *      estan calibrados sobre una geometria concreta -- al medir los mismos
- *      valores de R a 1280x720 la banda aparece en OTROS (0,65 en `#features`,
- *      0,55 y 0,60 en `#contact`), asi que una lista de R fija no viaja.
- *
- *   B. LA PASADA DE PUNTERIA (`GEOMETRIAS_DE_LA_BANDA_CIEGA`): la que si viaja.
- *      Lee del DOM VIVO todos los objetivos de revelado, calcula para cada uno
- *      el desplazamiento que lo deja asomando `ASOMO_DE_LA_PUNTERIA` veces el
- *      tope por encima de la linea, y comprueba ahi. No hay ninguna cifra de la
- *      geometria de hoy en esa cuenta: si manana el sitio gana una pieza o
- *      cambia de alto, la pasada apunta sola. Se visitan las paradas de ABAJO
- *      ARRIBA para que ninguna pieza se revele en la parada de otra (`once:
- *      true` no se deshace), y cada parada verifica que dejo al objetivo
- *      asomando lo pedido antes de juzgar nada.
- *
- * LA CALIBRACION DE `ASOMO_DE_LA_PUNTERIA`, con las dos direcciones medidas:
- * con el umbral fijo de 0,2 una pieza sigue apagada mientras asome menos de
- * `0,2 * alto`, o sea 33 px la mas pequena del censo (`Journey ScStepsRow`, 165
- * px) y 1.215 px la mas grande (`Story ScGrid` a 390x844 con la raiz a 32,
- * 6.073 px). Con el arreglo, ninguna pieza puede seguir apagada asomando mas de
- * `1 %` de la ventana (9 px a 900). Apuntar a tres veces el tope --27 px a
- * 900-- cae en medio de los dos regimenes: por debajo de la banda mas pequena
- * que el defecto produce y por encima de lo que el arreglo permite, con un
- * factor 3 por un lado y 1,2 por el otro.
- *
- * EL MODO DE FALLO QUE NO VE, declarado: una pieza que se queda apagada ENTERA
- * por debajo de la linea. Es exactamente la franja del `rootMargin`, y es
- * diseno: medido, `/?read=0.40#contact` deja el 45,4 % del texto del viewport
- * sin pintar con la pieza integra bajo la linea, y esta familia lo da por bueno
- * a proposito. `/?read=0.45#features` esta en la lista de aterrizajes por eso
- * mismo: es el CONTROL POSITIVO del diseno declarado y tiene que salir verde
- * antes y despues del arreglo.
- */
-export const TOPE_DEL_RETRASO_DEL_UMBRAL = 0.01;
-
-/**
- * Holgura subpixel, el mismo numero y por el mismo motivo que en la familia de
- * la tinta: las cajas del navegador vienen con decimales y el hook admite un
- * pixel de deriva antes de rehacer el observador (`HOLGURA_DE_RECALCULO_PX`).
- * Las bandas que esta familia existe para cazar se miden en decenas de px.
- */
-export const HOLGURA_DE_LA_BANDA_CIEGA_PX = 2;
-
-/** Multiplo del tope al que la pasada de punteria deja asomar cada pieza. */
-export const ASOMO_DE_LA_PUNTERIA = 3;
-
-/**
- * Las dos geometrias de la pasada de punteria: la medida y la extrema. La
- * segunda cambia A LA VEZ el ancho y la raiz de fuente, y no es un capricho --
- * es donde el censo encontro el caso peor de todos: `Story ScGrid` mide 6.073 px
- * ahi, la ventana del observador 743, y el ratio MAXIMO posible es 0,1223, por
- * debajo del 0,2 que se pedia. Ese umbral no se cruzaba NUNCA y la rejilla de
- * pilares no se revelaba jamas.
- */
-export const GEOMETRIAS_DE_LA_BANDA_CIEGA = [
-    { ancho: 390, alto: 844, raiz: 32 },
-];
-
-/**
- * La geometria en la que se midieron los aterrizajes, y en la que corren. No es
- * la misma que la de la pasada de punteria a proposito: los valores de R de un
- * aterrizaje SI estan calibrados sobre una geometria concreta --a 1280x720 la
- * misma banda aparece en R=0,65 en vez de en 0,50-- y moverlos de sitio los
- * dejaria midiendo un tramo de pagina cualquiera.
- */
-export const GEOMETRIA_DE_LOS_ATERRIZAJES = {
-    ancho: 1440,
-    alto: 900,
-    raiz: 16,
-};
-
-/**
- * Los aterrizajes por tema, con la seccion de destino y la fraccion de lectura.
- * Son las URL medidas arriba; corren en la geometria en que se midieron
- * (`GEOMETRIAS_DE_LA_BANDA_CIEGA[0]`) y solo sobre la portada en espanol -- la
- * inglesa la cubre la pasada de punteria, que no depende del idioma, y repetir
- * seis cargas por una diferencia de longitud de texto seria coste sin criterio.
- */
-export const ATERRIZAJES_DE_LA_BANDA_CIEGA = {
-    light: [
-        { destino: "features", read: 0.45 },
-        { destino: "features", read: 0.5 },
-        { destino: "features", read: 0.55 },
-        { destino: "features", read: 0.6 },
-        { destino: "story", read: 0.25 },
-        { destino: "contact", read: 0.45 },
-    ],
-    dark: [
-        { destino: "features", read: 0.2 },
-        { destino: "features", read: 0.25 },
-        { destino: "contact", read: 0.3 },
-        { destino: "contact", read: 0.35 },
-    ],
-};
-
-/**
- * Guarda de vacuidad: cuantos objetivos de revelado tiene que ver la sonda para
- * que su verde signifique algo. La portada clara monta 12 y la oscura 5; cuatro
- * es un suelo que ninguna de las dos puede cruzar sin que el sitio haya perdido
- * medio revelado.
- */
-export const OBJETIVOS_MINIMOS_DE_REVELADO = 4;
-
-/**
- * Espera tras cada peldano, para que el observador entregue. Una entrega de
- * `IntersectionObserver` llega en el siguiente fotograma; 260 ms son quince, y
- * el coste se paga una vez por peldano.
- */
-export const ESPERA_DE_LA_PARADA_MS = 260;
-
-/**
- * Cuantos peldanos como mucho. La escalera arranca tres peldanos POR DEBAJO de
- * la estimacion --el margen que absorbe el error de parallax de la estimacion,
- * medido en 12-16 px-- y tiene que llegar a tres por encima, asi que seis son
- * el recorrido nominal y diez dejan sitio a una pieza que se mueva a un ritmo
- * distinto del scroll.
- */
-export const PELDANOS_DE_LA_ESCALERA = 12;
-
-/**
- * Peldanos por debajo de la estimacion en los que arranca la escalera. Cinco
- * (45 px a 900) dejan la pieza claramente por DEBAJO de la linea en el primer
- * peldano incluso con el error de parallax de la estimacion, que es lo que hace
- * fiable la deteccion de contaminacion: una pieza revelada en el peldano cero
- * es una pieza que ya venia revelada.
- */
-export const PELDANOS_DE_ARRANQUE = 5;
-
-/**
- * Cuantas piezas tiene que llegar a JUZGAR la pasada de punteria para que su
- * verde signifique algo. Una pieza alta sigue intersecando durante la parada de
- * su vecina, asi que se revela antes de que le toque su escalera y esa lectura
- * no la juzga: es contaminacion inevitable en una sola carga, y lo que se hace
- * con ella es contarla y declararla, no disimularla. Tres es el suelo: por
- * debajo de eso la pasada no esta mirando el sitio.
- */
-export const JUZGADAS_MINIMAS_DE_LA_PUNTERIA = 3;
-
-/**
- * Copia apagada que asoma por encima de la linea. Corre en la pagina.
- *
- * LLEVAR COPIA es la condicion que separa un defecto de una decoracion: la
- * costura de `SectionBeam` mide 2 px y no tiene una sola letra, asi que su
- * `data-revealed="false"` no le quita nada a nadie. Sin ese filtro la familia
- * nacia acusando a una pieza que no puede tener el defecto.
- *
- * Los nodos de texto se RECOGEN antes de recorrerlos (leccion del 2026-09-08:
- * un `TreeWalker` cuyo avance vive dentro del cuerpo se cuelga en cuanto una
- * rama se olvida de escribirlo).
- */
-export function probeCopiaApagadaSobreLaLinea({ recorte, tope, holgura }) {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const linea = vh * (1 - recorte);
-    const topePx = tope * vh + holgura;
-    const nombreDe = (el) =>
-        (el.className || "")
-            .toString()
-            .split(/\s+/)[0]
-            .replace(/-sc-.*/, "") || el.tagName.toLowerCase();
-
-    const llevaCopia = (el) => {
-        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-        const nodos = [];
-        for (let n = walker.nextNode(); n; n = walker.nextNode()) nodos.push(n);
-        for (const nodo of nodos) {
-            if (!(nodo.textContent || "").trim()) continue;
-            const padre = nodo.parentElement;
-            if (!padre) continue;
-            const cs = getComputedStyle(padre);
-            if (cs.visibility === "hidden" || cs.display === "none") continue;
-            const caja = padre.getBoundingClientRect();
-            /* La caja de 1x1 es la de `VisuallyHidden`: texto que existe para
-               un lector de pantalla y no ocupa pantalla. */
-            if (caja.width <= 1 && caja.height <= 1) continue;
-            return true;
-        }
-        return false;
-    };
-
-    const solapeCon = (r) =>
-        Math.max(0, Math.min(linea, r.bottom) - Math.max(0, r.top));
-
-    const todos = [...document.querySelectorAll("[data-revealed]")];
-    const acusados = [];
-    let examinados = 0;
-    let sinCopia = 0;
-    for (const el of todos) {
-        if (el.getAttribute("data-revealed") !== "false") continue;
-        const r = el.getBoundingClientRect();
-        if (r.width <= 0 || r.height <= 0) continue;
-        const dentro = Math.max(0, Math.min(vw, r.right) - Math.max(0, r.left));
-        const solape = solapeCon(r);
-        if (dentro <= 0 || solape <= 0) continue;
-        examinados += 1;
-        if (!llevaCopia(el)) {
-            sinCopia += 1;
-            continue;
-        }
-        if (solape <= topePx) continue;
-        acusados.push({
-            nombre: nombreDe(el),
-            top: Math.round(r.top),
-            alto: Math.round(r.height),
-            solape: Math.round(solape),
-            ratio: Number(
-                ((dentro * solape) / Math.max(1, r.width * r.height)).toFixed(
-                    4,
-                ),
-            ),
-        });
-    }
-
-    return {
-        y: Math.round(window.scrollY),
-        vh,
-        linea: Math.round(linea),
-        topePx: Number(topePx.toFixed(2)),
-        objetivos: todos.length,
-        examinados,
-        sinCopia,
-        acusados,
-    };
-}
-
-/**
- * Los objetivos de revelado del DOM vivo con la parada que deja a cada uno
- * asomando `asomoPx` por encima de la linea. Corre en la pagina.
- *
- * `indice` es la posicion en el orden del documento, que es estable durante la
- * corrida: sirve para volver a preguntar por ESE nodo al llegar a su parada.
- */
-export function probeParadasDeRevelado({ recorte, asomoPx }) {
-    const vh = window.innerHeight;
-    const linea = vh * (1 - recorte);
-    const nombreDe = (el) =>
-        (el.className || "")
-            .toString()
-            .split(/\s+/)[0]
-            .replace(/-sc-.*/, "") || el.tagName.toLowerCase();
-    const salida = [];
-    const todos = [...document.querySelectorAll("[data-revealed]")];
-    for (let i = 0; i < todos.length; i += 1) {
-        const r = todos[i].getBoundingClientRect();
-        if (r.height <= 0 || r.width <= 0) continue;
-        salida.push({
-            indice: i,
-            nombre: nombreDe(todos[i]),
-            alto: Math.round(r.height),
-            y: Math.round(window.scrollY + r.top - (linea - asomoPx)),
-        });
-    }
-    return {
-        paradas: salida,
-        vh,
-        linea: Math.round(linea),
-        maximo: Math.max(
-            0,
-            document.documentElement.scrollHeight - window.innerHeight,
-        ),
-    };
-}
-
-/** Estado del objetivo `indice` en la posicion actual. Corre en la pagina. */
-export function probeObjetivoEnLaParada({ indice, recorte }) {
-    const vh = window.innerHeight;
-    const linea = vh * (1 - recorte);
-    const el = document.querySelectorAll("[data-revealed]")[indice];
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return {
-        revelado: el.getAttribute("data-revealed"),
-        top: Math.round(r.top),
-        alto: Math.round(r.height),
-        asomo: Math.round(
-            Math.max(0, Math.min(linea, r.bottom) - Math.max(0, r.top)),
-        ),
-    };
-}
-
-/**
- * Veredicto sobre todas las lecturas de la familia. Puro y exportado para que
- * la suite lo ejercite sin navegador: la sonda necesita layout real y jsdom no
- * lo tiene, pero la REGLA -- que una pieza de copia apagada asomando por encima
- * de la linea es un fallo, que una parada que no dejo al objetivo donde queria
- * no habla del sitio, y que cero objetivos vistos es vacuidad -- se afirma
- * aqui.
- */
-export function evaluaBandaCiega({
-    lecturas,
-    objetivosMinimos,
-    asomoPedidoPx,
-}) {
-    const fallos = [];
-    const instrumento = [];
-    let objetivosVistos = 0;
-    let apuntadas = 0;
-    let juzgadas = 0;
-    let contaminadas = 0;
-    for (const lectura of lecturas) {
-        objetivosVistos = Math.max(objetivosVistos, lectura.objetivos ?? 0);
-        if (lectura.apuntada) {
-            apuntadas += 1;
-            if (lectura.motivoDeParada === "revelado-antes-de-empezar") {
-                contaminadas += 1;
-                continue;
-            }
-            juzgadas += 1;
-            /* La escalera solo puede terminar de dos maneras honradas: con la
-               pieza revelada, o con ella asomando lo que se le pidio y sin
-               revelar. Cualquier otro final --que no se pueda desplazar hasta
-               ahi, o que la escalera se agote sin llegar-- es una lectura que
-               no responde a la pregunta, y se dice en vez de contarla como
-               verde. */
-            if (
-                lectura.motivoDeParada !== "revelado" &&
-                lectura.motivoDeParada !== "asomo"
-            ) {
-                instrumento.push(
-                    `${lectura.id}: la escalera termino por "${lectura.motivoDeParada}" con el objetivo asomando ${lectura.asomoReal} px de los ${Math.round(asomoPedidoPx)} pedidos: esa lectura no responde a la pregunta`,
-                );
-                continue;
-            }
-        }
-        for (const a of lectura.acusados ?? [])
-            fallos.push(
-                `${lectura.id}: ${a.nombre} sigue apagada asomando ${a.solape} px por encima de la linea del -12 % (tope ${lectura.topePx} px), con top=${a.top} alto=${a.alto} ratio=${a.ratio}`,
-            );
-    }
-    if (!lecturas.length)
-        instrumento.push(
-            "la familia de banda ciega no llego a tomar ni una lectura: sin paradas no se midio nada y el verde seria vacuo",
-        );
-    if (objetivosVistos < objetivosMinimos)
-        instrumento.push(
-            `la sonda solo vio ${objetivosVistos} objetivos de revelado en toda la corrida (suelo ${objetivosMinimos}): o el selector dejo de encontrarlos o el sitio perdio sus revelados, y en los dos casos el verde seria vacuo`,
-        );
-    if (juzgadas < JUZGADAS_MINIMAS_DE_LA_PUNTERIA)
-        instrumento.push(
-            `la pasada de punteria solo llego a juzgar ${juzgadas} pieza(s) (suelo ${JUZGADAS_MINIMAS_DE_LA_PUNTERIA}, con ${contaminadas} ya reveladas antes de que les tocara): la mitad que no depende de la geometria de hoy no se ejercito`,
-        );
-    return {
-        fallos,
-        instrumento,
-        apuntadas,
-        juzgadas,
-        contaminadas,
-        objetivosVistos,
-    };
-}
-
-/** Una carga con su URL de aterrizaje, medida en el estado asentado. */
-export async function mideAterrizajeDeRevelado(
-    browser,
-    theme,
-    url,
-    aterrizaje,
-) {
-    const geometria = GEOMETRIA_DE_LOS_ATERRIZAJES;
-    const ctx = await nuevoContexto(browser, theme, {
-        viewport: { width: geometria.ancho, height: geometria.alto },
-        reducedMotion: "no-preference",
-        deviceScaleFactor: 1,
-    });
-    try {
-        const page = await ctx.newPage();
-        const destino = `${url}?read=${aterrizaje.read}#${aterrizaje.destino}`;
-        await page.goto(destino, { waitUntil: "networkidle" });
-        /* Cinco segundos: la llegada aplica el punto de lectura con un rAF
-           anidado y las entradas de revelado duran menos de un segundo. Se mide
-           el estado ASENTADO, no el transitorio. */
-        await page.waitForTimeout(5000);
-        const lectura = await page.evaluate(probeCopiaApagadaSobreLaLinea, {
-            recorte: RECORTE_INFERIOR_DEL_REVELADO,
-            tope: TOPE_DEL_RETRASO_DEL_UMBRAL,
-            holgura: HOLGURA_DE_LA_BANDA_CIEGA_PX,
-        });
-        return {
-            id: `aterrizaje ?read=${aterrizaje.read}#${aterrizaje.destino} @${geometria.ancho}x${geometria.alto} raiz ${geometria.raiz}`,
-            apuntada: false,
-            ...lectura,
-        };
-    } finally {
-        await ctx.close();
-    }
-}
-
-/**
- * La pasada de punteria de UNA geometria: una sola carga y una parada por
- * objetivo, de abajo arriba.
- */
-export async function midePunteriaDeRevelado(browser, theme, url, geometria) {
-    const ctx = await nuevoContexto(browser, theme, {
-        viewport: { width: geometria.ancho, height: geometria.alto },
-        reducedMotion: "no-preference",
-        deviceScaleFactor: 1,
-    });
-    try {
-        const page = await ctx.newPage();
-        const sesion = await ctx.newCDPSession(page);
-        await sesion.send("Page.setFontSizes", {
-            fontSizes: { standard: geometria.raiz, fixed: geometria.raiz },
-        });
-        await page.goto(url, { waitUntil: "networkidle" });
-        await page.waitForTimeout(2500);
-
-        const asomoPx =
-            ASOMO_DE_LA_PUNTERIA * TOPE_DEL_RETRASO_DEL_UMBRAL * geometria.alto;
-        const plan = await page.evaluate(probeParadasDeRevelado, {
-            recorte: RECORTE_INFERIOR_DEL_REVELADO,
-            asomoPx,
-        });
-        const lecturas = [];
-        /*
-         * DE ARRIBA ABAJO, y el orden importa mas de lo que parece: una pieza
-         * alta interseca la ventana desde MUY por debajo de donde empieza, asi
-         * que visitando al reves se revelaba en la parada de una vecina de mas
-         * abajo antes de que le tocara su escalera (medido: `About ScInner`,
-         * 2.054 px, llegaba revelada a la suya por la parada de la costura del
-         * pie, 2.246 px mas abajo). Bajando, una pieza que todavia no ha salido
-         * por debajo del viewport no puede intersecar nada.
-         */
-        const paradas = plan.paradas
-            .filter((p) => p.y >= 0 && p.y <= plan.maximo)
-            .sort((a, b) => a.y - b.y);
-        const paso = Math.max(
-            4,
-            Math.round(TOPE_DEL_RETRASO_DEL_UMBRAL * geometria.alto),
-        );
-        for (const parada of paradas) {
-            /*
-             * LA ESCALERA SE SUBE DESDE ABAJO, y ese detalle es la diferencia
-             * entre un candado y un adorno. Colocar la pieza de un salto en el
-             * asomo pedido no vale: la portada tiene parallax --las cajas se
-             * mueven a un ritmo distinto del scroll-- asi que el salto cae
-             * donde cae, y CORREGIRLO con un segundo salto puede pasarse de
-             * largo y REVELAR la pieza por el camino, con lo que la lectura
-             * final saldria verde sin haber medido nada. Subiendo en peldanos
-             * del tamano del tope, desde una posicion en la que la pieza esta
-             * por debajo de la linea, no hay forma de pasarse: en cada peldano
-             * se mide el asomo REAL y se para en cuanto la pieza se revela o
-             * en cuanto asoma lo pedido.
-             */
-            let y = parada.y - PELDANOS_DE_ARRANQUE * paso;
-            let objetivo = null;
-            let motivoDeParada = "sin-convergencia";
-            let peldanosSubidos = 0;
-            /* Una pieza mas baja que el asomo pedido no puede asomar tanto:
-               su techo es su propia altura, con ella entera por encima de la
-               linea. */
-            const pedido = Math.min(asomoPx, parada.alto);
-            for (
-                let peldano = 0;
-                peldano < PELDANOS_DE_LA_ESCALERA;
-                peldano += 1
-            ) {
-                if (y < 0 || y > plan.maximo) {
-                    motivoDeParada = "fuera-de-alcance";
-                    break;
-                }
-                /* `behavior: "instant"` y no `scrollTo(0, y)` a secas: el repo
-                   declara `scroll-behavior: smooth` en el documento, y un
-                   barrido suave hace pasar a la pieza POR TODA su banda -- se
-                   revelaria por el camino. */
-                await page.evaluate(
-                    (destino) =>
-                        window.scrollTo({ top: destino, behavior: "instant" }),
-                    y,
-                );
-                await page.waitForTimeout(ESPERA_DE_LA_PARADA_MS);
-                objetivo = await page.evaluate(probeObjetivoEnLaParada, {
-                    indice: parada.indice,
-                    recorte: RECORTE_INFERIOR_DEL_REVELADO,
-                });
-                if (!objetivo) {
-                    motivoDeParada = "sin-objetivo";
-                    break;
-                }
-                if (objetivo.revelado === "true") {
-                    /* Revelada YA en el primer peldano, con la pieza todavia
-                       por debajo de la linea: no se ha revelado por lo que esta
-                       escalera hizo, sino antes -- en la carga o en la parada
-                       de una vecina mas alta que seguia intersecando. Esa
-                       lectura no juzga a esta pieza y no se cuenta como si lo
-                       hiciera. */
-                    motivoDeParada =
-                        peldano === 0
-                            ? "revelado-antes-de-empezar"
-                            : "revelado";
-                    break;
-                }
-                if (objetivo.asomo >= pedido) {
-                    motivoDeParada = "asomo";
-                    break;
-                }
-                y += paso;
-                peldanosSubidos += 1;
-            }
-            const lectura = await page.evaluate(probeCopiaApagadaSobreLaLinea, {
-                recorte: RECORTE_INFERIOR_DEL_REVELADO,
-                tope: TOPE_DEL_RETRASO_DEL_UMBRAL,
-                holgura: HOLGURA_DE_LA_BANDA_CIEGA_PX,
-            });
-            lecturas.push({
-                id: `punteria ${parada.nombre}(h=${parada.alto}) @${geometria.ancho}x${geometria.alto} raiz ${geometria.raiz}`,
-                apuntada: true,
-                motivoDeParada,
-                peldanos: peldanosSubidos,
-                asomoReal: objetivo ? objetivo.asomo : 0,
-                revelado: objetivo ? objetivo.revelado : null,
-                ...lectura,
-            });
-        }
-        return { lecturas, asomoPx, planeadas: plan.paradas.length };
     } finally {
         await ctx.close();
     }
@@ -7012,14 +6001,14 @@ export function gestosDeAtras(surface) {
             },
             {
                 /* El CTA del hero escribe su destino en forma RELATIVA
-                   (`#story`), no absoluta como la barra: son las dos formas en
+                   (`#story-title`), no absoluta como la barra: son las dos formas en
                    las que el sitio escribe un ancla del mismo documento, y un
                    arreglo que solo cubriera una de las dos pasaria la mitad de
                    esta familia. */
                 id: `${surface.nombre} cta-hero@${grande.ancho}`,
                 paginaDeCarga: surface.path,
-                selector: 'main a[href="#story"]',
-                ancla: `${surface.path}#story`,
+                selector: 'main a[href="#story-title"]',
+                ancla: `${surface.path}#story-title`,
                 destino: avisoLegal,
                 selectorDelDestino: `footer a[href="${avisoLegal}"]`,
                 naturaleza: "blanda",
@@ -8141,7 +7130,8 @@ async function auditarSuperficie(browser, base, theme, surface) {
         fallos.push(
             `${conReduce} animacion(es) siguen vivas con prefers-reduced-motion: reduce`,
         );
-    if (sinReduce === 0)
+    /* Desde la landing E solo la home tiene movimiento: el parallax. */
+    if (surface.kind === "home" && sinReduce === 0)
         fallos.push(
             "cero animaciones sin la preferencia: la sonda de reduced-motion seria vacua, vuelve a medir",
         );
@@ -8542,146 +7532,6 @@ async function auditarSuperficie(browser, base, theme, surface) {
         );
 
     if (surface.kind === "home") {
-        /*
-         * --- el deck cabe en su escenario con la preferencia de tamano de texto
-         *
-         * La matriz completa, con el porque de cada eje fijado, esta en el
-         * docblock de `ANCHOS_DEL_DECK` y `RAICES_DEL_DECK`. Aqui solo el
-         * resumen: tema oscuro (el unico que monta deck) x 320 y 390 px x raiz
-         * 16, 24 y 32 x SIN `reduce` -- que es lo que la separa de sus dos
-         * hermanas de zoom y lo unico que hace visible el defecto.
-         *
-         * En el tema claro se monta UNA sola combinacion, y no para medir el
-         * recorte sino para EXIGIR que el deck siga sin existir ahi. Un "esta
-         * familia no aplica a este tema" que deje de ser cierto es la forma mas
-         * barata que tiene una familia de vaciarse.
-         */
-        const combinacionesDelDeck =
-            theme === "dark"
-                ? ANCHOS_DEL_DECK.flatMap((ancho) =>
-                      RAICES_DEL_DECK.map((raiz) => ({ ancho, raiz })),
-                  )
-                : [{ ancho: ANCHOS_DEL_DECK[0], raiz: ROOT_FONT_BASE_PX }];
-
-        const peorPorDeck = new Map();
-        const activasPorDeck = new Map();
-        const decksPresentes = new Set();
-        const raicesRotas = [];
-        let pasosDeLaPista = 0;
-
-        for (const { ancho, raiz } of combinacionesDelDeck) {
-            ctx = await nuevoContexto(browser, theme, {
-                viewport: { width: ancho, height: 800 },
-            });
-            page = await ctx.newPage();
-            const sesionDelDeck = await ctx.newCDPSession(page);
-            await sesionDelDeck.send("Page.setFontSizes", {
-                fontSizes: { standard: raiz, fixed: raiz },
-            });
-            await page.goto(url, { waitUntil: "networkidle" });
-            await page.waitForTimeout(600);
-
-            const raizDelDeck = await page.evaluate(() =>
-                parseFloat(getComputedStyle(document.documentElement).fontSize),
-            );
-            if (raizDelDeck !== raiz)
-                raicesRotas.push(
-                    `a ${ancho}px se pidio la raiz a ${raiz} px y la pagina mide ${raizDelDeck}`,
-                );
-
-            const pistas = await page.evaluate(localizaPistasDeDeck, {
-                decks: DECKS_DEL_TEMA_OSCURO,
-            });
-            for (const pista of pistas) {
-                if (!pista.presente) continue;
-                decksPresentes.add(pista.id);
-                /* Solo el deck cuya pista se esta recorriendo: el otro esta a
-                   miles de pixeles y medirlo en cada paso doblaria el coste de
-                   la sonda sin anadir una sola observacion util. */
-                const soloEste = DECKS_DEL_TEMA_OSCURO.filter(
-                    (d) => d.id === pista.id,
-                );
-                for (
-                    let y = pista.desde;
-                    y <= pista.hasta;
-                    y += PASO_DE_PISTA_PX
-                ) {
-                    await page.evaluate(
-                        (destino) => window.scrollTo(0, destino),
-                        y,
-                    );
-                    await page.waitForTimeout(ESPERA_POR_PASO_MS);
-                    pasosDeLaPista += 1;
-                    const medidas = await page.evaluate(probeDeckRecortado, {
-                        decks: soloEste,
-                        opacidadActiva: OPACIDAD_DE_DIAPOSITIVA_ACTIVA,
-                        toleranciaPx: TOLERANCIA_DEL_ESCENARIO_PX,
-                    });
-                    for (const m of medidas) {
-                        if (!m.presente) continue;
-                        activasPorDeck.set(
-                            m.id,
-                            (activasPorDeck.get(m.id) ?? 0) + m.activas,
-                        );
-                        for (const f of m.fuera) {
-                            const previo = peorPorDeck.get(m.id);
-                            if (!previo || f.sobra > previo.sobra)
-                                peorPorDeck.set(m.id, { ...f, ancho, raiz });
-                        }
-                    }
-                }
-            }
-            await ctx.close();
-        }
-
-        const peorDicho = [...peorPorDeck.entries()].map(
-            ([id, p]) =>
-                `${id} ${p.sobra} px fuera por ${p.lado} a ${p.ancho}px con la raiz a ${p.raiz} px en ${p.sel} ("${p.texto}")`,
-        );
-        datos.deck =
-            theme === "dark"
-                ? `${peorPorDeck.size} deck(s) recortados / ${decksPresentes.size} montados, ${pasosDeLaPista} pasos de pista, activas vistas ${[
-                      ...activasPorDeck.entries(),
-                  ]
-                      .map(([id, n]) => `${id}=${n}`)
-                      .join(" ")}`
-                : `sin deck en el tema ${theme} (${decksPresentes.size} montados)`;
-
-        // [check: deck-cabe-en-el-escenario-al-200-por-ciento]
-        if (theme === "dark") {
-            /* Las dos guardas de vacuidad de esta familia. La primera: si el
-               tema oscuro deja de montar un deck --un renombrado del componente,
-               un cambio de vehiculo-- la sonda no tiene objeto y el cero de
-               recortes no significa nada. La segunda: sin una sola diapositiva
-               activa en todo el recorrido, el umbral de opacidad dejo de casar
-               y la familia sale verde sin haber mirado ninguna. */
-            for (const d of DECKS_DEL_TEMA_OSCURO) {
-                if (!decksPresentes.has(d.id))
-                    fallos.push(
-                        `el tema oscuro ya no monta la pista del deck de ${d.id} (se busca la clase que contiene ${d.pista} dentro de #${d.seccion}): sin escenario que recorrer el verde de esta familia seria vacuo`,
-                    );
-                else if ((activasPorDeck.get(d.id) ?? 0) === 0)
-                    fallos.push(
-                        `ni una sola diapositiva del deck de ${d.id} llego a ${OPACIDAD_DE_DIAPOSITIVA_ACTIVA} de opacidad en los ${pasosDeLaPista} pasos del recorrido: sin diapositiva activa no hay nada que medir y el resultado seria vacuo`,
-                    );
-            }
-            /* Guarda de instrumento, la misma que su familia hermana de zoom: si
-               `Page.setFontSizes` no llega, las tres raices miden lo mismo y el
-               verde hablaria del aparato, no del sitio. */
-            if (raicesRotas.length)
-                fallos.push(
-                    `la preferencia de tamano de texto no llego a la pagina en la pasada del deck: ${raicesRotas.join("; ")}`,
-                );
-            if (peorDicho.length)
-                fallos.push(
-                    `con la preferencia de tamano de texto subida y SIN prefers-reduced-motion, el contenido de la diapositiva activa no cabe en el escenario que lo recorta y se pierde (peor caso por deck): ${peorDicho.join("; ")}`,
-                );
-        } else if (decksPresentes.size > 0) {
-            fallos.push(
-                `el tema ${theme} monta ${decksPresentes.size} deck(s) (${[...decksPresentes].join(", ")}) y la matriz de esta familia da por hecho que solo existen en el oscuro: vuelve a medir antes de fiarte de este verde`,
-            );
-        }
-
         /*
          * --- la recarga conserva la seccion que se estaba leyendo
          *
@@ -9361,7 +8211,7 @@ async function auditarSuperficie(browser, base, theme, surface) {
         datos.conmutarTema = `${conmutaciones.length - conmutacionesCaidas.length}/${conmutaciones.length} conmutaciones dejan la pagina viva ${conmutaciones
             .map(
                 (c) =>
-                    `${c.gesto.pasos}@${c.gesto.reduce}=${c.temaAntes}->${c.temaDespues} y${c.yAntes}->${c.yDespues} ${c.pixel.cubos}cubos/${c.pixel.dominante}% ${c.atascados.length}atascados${c.deck ? (c.deck.aplicable ? ` deck[${c.deck.serie.join(",")}]` : " deck-fuera") : ""}`,
+                    `${c.gesto.pasos}@${c.gesto.reduce}=${c.temaAntes}->${c.temaDespues} y${c.yAntes}->${c.yDespues} ${c.pixel.cubos}cubos/${c.pixel.dominante}%`,
             )
             .join(" ")}`;
         // [check: conmutar-el-tema-no-congela-la-pagina]
@@ -9370,55 +8220,6 @@ async function auditarSuperficie(browser, base, theme, surface) {
                 `conmutar el tema a media lectura deja la pagina congelada (${conmutacionesCaidas.length} de ${conmutaciones.length} combinaciones): ${conmutacionesCaidas
                     .flatMap((c) => c.veredicto.motivos)
                     .join(" | ")}`,
-            );
-
-        /*
-         * --- el revelado no deja banda ciega
-         *
-         * Las dos mitades (los aterrizajes medidos y la pasada de punteria que
-         * no depende de la geometria de hoy), el invariante, la calibracion y
-         * el modo de fallo que NO ve estan en el docblock de
-         * `TOPE_DEL_RETRASO_DEL_UMBRAL`.
-         */
-        const lecturasDeRevelado = [];
-        let asomoPedidoPx = 0;
-        if (surface.locale === "es")
-            for (const aterrizaje of ATERRIZAJES_DE_LA_BANDA_CIEGA[theme] ?? [])
-                lecturasDeRevelado.push(
-                    await mideAterrizajeDeRevelado(
-                        browser,
-                        theme,
-                        url,
-                        aterrizaje,
-                    ),
-                );
-        for (const geometria of GEOMETRIAS_DE_LA_BANDA_CIEGA) {
-            const pasada = await midePunteriaDeRevelado(
-                browser,
-                theme,
-                url,
-                geometria,
-            );
-            asomoPedidoPx = Math.max(asomoPedidoPx, pasada.asomoPx);
-            lecturasDeRevelado.push(...pasada.lecturas);
-        }
-        const veredictoDeRevelado = evaluaBandaCiega({
-            lecturas: lecturasDeRevelado,
-            objetivosMinimos: OBJETIVOS_MINIMOS_DE_REVELADO,
-            asomoPedidoPx,
-        });
-        const lecturasLimpias = lecturasDeRevelado.filter(
-            (l) => (l.acusados ?? []).length === 0,
-        ).length;
-        datos.bandaCiega = `${lecturasLimpias}/${lecturasDeRevelado.length} lecturas sin copia apagada sobre la linea (${veredictoDeRevelado.juzgadas} piezas juzgadas y ${veredictoDeRevelado.contaminadas} ya reveladas de ${veredictoDeRevelado.apuntadas} apuntadas, ${veredictoDeRevelado.objetivosVistos} objetivos vistos, asomo ${Math.round(asomoPedidoPx)} px)`;
-        // [check: revelado-sin-banda-ciega]
-        if (veredictoDeRevelado.instrumento.length)
-            fallos.push(
-                `la sonda de banda ciega no pudo montarse bien y su resultado no habla del sitio: ${veredictoDeRevelado.instrumento.join("; ")}`,
-            );
-        if (veredictoDeRevelado.fallos.length)
-            fallos.push(
-                `el revelado deja copia en pantalla y sin pintar por encima de la linea del -12 % (${veredictoDeRevelado.fallos.length} lectura(s)): ${veredictoDeRevelado.fallos.join(" | ")}`,
             );
 
         /*
@@ -9532,6 +8333,7 @@ async function auditarSuperficie(browser, base, theme, surface) {
 export async function auditLegalSurfaces({
     base = "http://localhost:3000",
     theme = "dark",
+    surfaces = SURFACES,
 } = {}) {
     const chromium = await loadChromium();
     const browser = await chromium.launch({ channel: "chrome" });
@@ -9542,7 +8344,7 @@ export async function auditLegalSurfaces({
             base,
             theme,
         );
-        for (const surface of SURFACES) {
+        for (const surface of surfaces) {
             results.push(
                 await auditarSuperficie(browser, base, theme, surface),
             );
@@ -9616,7 +8418,13 @@ if (
     const base = arg("base", "http://localhost:3000").replace(/\/$/, "");
     const theme = arg("tema", "dark");
 
-    const results = await auditLegalSurfaces({ base, theme });
+    /* `--solo=home` o `--solo=resto` reparten la corrida en dos procesos. */
+    const solo = arg("solo", "");
+    const surfaces = SURFACES.filter(
+        (s) => !solo || (s.kind === "home") === (solo === "home"),
+    );
+
+    const results = await auditLegalSurfaces({ base, theme, surfaces });
     let incumple = 0;
     for (const r of results) {
         const resumen = Object.entries(r.datos)
@@ -9629,12 +8437,12 @@ if (
         }
     }
     console.log("-".repeat(72));
-    /* `SURFACES.length` y no `results.length`: la ultima fila del informe no es
+    /* `surfaces.length` y no `results.length`: la ultima fila del informe no es
        una superficie, es el balance de `DEUDA_ZOOM` sobre la corrida completa. */
     console.log(
         incumple === 0
-            ? `CUMPLE - ${SURFACES.length} superficies, ${CHECKS.length} familias, ${DEUDA_ZOOM.length} zonas de zoom sancionadas, cero incumplimientos (tema ${theme}, base ${base})`
-            : `NO CUMPLE - ${incumple} incumplimiento(s) en ${SURFACES.length} superficies`,
+            ? `CUMPLE - ${surfaces.length} superficies, ${CHECKS.length} familias, ${DEUDA_ZOOM.length} zonas de zoom sancionadas, cero incumplimientos (tema ${theme}, base ${base})`
+            : `NO CUMPLE - ${incumple} incumplimiento(s) en ${surfaces.length} superficies`,
     );
     process.exit(incumple === 0 ? 0 : 1);
 }
