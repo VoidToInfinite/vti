@@ -47,4 +47,19 @@ describe("Features", () => {
       Object.values(story.statement).join(" "),
     );
   });
+
+  it("«Imagina» no hereda el ancho de la columna de texto, más estrecha que la palabra", () => {
+    renderWithProviders(<Features />);
+    const word = screen.getByRole("heading", {
+      name: features.imagination.title,
+    });
+    const limits = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter((rule) => rule.cssText.includes("max-width: 27em"))
+      .map((rule) => (rule as CSSStyleRule).selectorText);
+    expect(limits).toHaveLength(1);
+    expect(word.matches(limits[0])).toBe(false);
+    expect(word.parentElement?.matches(limits[0])).toBe(false);
+    expect(word.nextElementSibling?.matches(limits[0])).toBe(true);
+  });
 });

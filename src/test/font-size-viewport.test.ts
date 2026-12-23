@@ -25,6 +25,11 @@ function fluidSizes(code: string): string[] {
         .replace(/\s+/g, " ")
         .replace(/\$\{type\.scale\.(\w+)\.size\}/g, (_, step: string) =>
           tokenSize(step),
+        )
+        .replace(
+          /\$\{type\.canvas\.(\w+)\}/g,
+          (_, step: string) =>
+            typeTokens.canvas[step as keyof typeof typeTokens.canvas],
         ),
     )
     .filter((value) => VIEWPORT.test(value));
@@ -48,9 +53,11 @@ describe("letra fluida", () => {
   });
 
   it("la escala del tema cumple la misma regla", () => {
-    const sizes = Object.values(typeTokens.scale)
-      .map((step) => step.size)
-      .filter((size) => VIEWPORT.test(size));
+    const sizes = [
+      ...Object.values(typeTokens.scale).map((step) => step.size),
+      ...Object.values(typeTokens.canvas),
+    ].filter((size) => VIEWPORT.test(size));
+    expect(sizes.length).toBeGreaterThan(12);
     expect(sizes.filter(breaksRule)).toEqual([]);
   });
 

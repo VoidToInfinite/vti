@@ -156,3 +156,14 @@ describe("GlobalStyles: --nav-gap sale de la escala de espaciado", () => {
     expect(declaracion).not.toMatch(/\$\{\s*space\[/);
   });
 });
+
+describe("GlobalStyles: el hueco de la barra se descuenta una sola vez", () => {
+  it("lo pone el scroll-padding-top de html, y las secciones no suman margen", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const source = await readFile("src/theme/GlobalStyles.tsx", "utf-8");
+    expect(source).toContain(
+      "scroll-padding-top: calc(var(--nav-height) + var(--nav-gap));",
+    );
+    expect(source).not.toMatch(/scroll-margin-top: calc\(var\(--nav-height\)/);
+  });
+});

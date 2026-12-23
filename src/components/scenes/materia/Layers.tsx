@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import styled from "styled-components";
-import { drifts } from "./materia.styles";
+import { drifts, skinned } from "./materia.styles";
 
 /** `both`: un fichero por tema. `shared`: el mismo en los dos. */
 export type LayerSkin = "both" | "shared" | "light" | "dark";
@@ -55,13 +55,7 @@ const ScLayer = styled.img`
     ${drifts}
   }
 
-  &[data-skin="light"] {
-    display: var(--e-light);
-  }
-
-  &[data-skin="dark"] {
-    display: var(--e-dark);
-  }
+  ${skinned}
 `;
 
 const FOLDER = { light: "claro", dark: "oscuro", shared: "comun" } as const;
@@ -110,13 +104,7 @@ export const ScTear = styled.img`
   height: auto;
   pointer-events: none;
 
-  &[data-skin="light"] {
-    display: var(--e-light);
-  }
-
-  &[data-skin="dark"] {
-    display: var(--e-dark);
-  }
+  ${skinned}
 `;
 
 export function Tear({

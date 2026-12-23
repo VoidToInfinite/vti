@@ -1,6 +1,6 @@
 import { css, keyframes, type RuleSet } from "styled-components";
 import { type } from "@/theme/tokens/type";
-import { wide } from "@/theme/tokens/grid";
+import { enlarged, wide } from "@/theme/tokens/grid";
 
 const ART = "/e";
 
@@ -85,15 +85,15 @@ export const pixelShadow = css`
 `;
 
 /**
- * Texto de lectura: crece con el lienzo y nunca baja de su valor en rem, para
+ * Texto de lectura: crece con el lienzo hasta un tope y nunca baja de su valor en rem, para
  * que ampliar la letra del navegador lo amplíe entero.
  */
-export function reading(px: number): RuleSet {
+export function reading(role: "text" | "lead" | "list"): RuleSet {
   return css`
     font-size: ${type.scale.body.size};
 
     ${wide} {
-      font-size: max(${px / 16}rem, calc(${px} * var(--s)));
+      font-size: ${type.canvas[role]};
     }
   `;
 }
@@ -122,11 +122,22 @@ export function tornSheet(
   `;
 }
 
+/** De cada par de imágenes, una por tema, solo se pinta la suya. */
+export const skinned = css`
+  &[data-skin="light"] {
+    display: var(--e-light);
+  }
+
+  &[data-skin="dark"] {
+    display: var(--e-dark);
+  }
+`;
+
 /** Con la letra muy ampliada en pantalla estrecha, parte con guion. */
 export const hyphenated = css`
   hyphens: manual;
 
-  @media (max-width: 17em) {
+  ${enlarged} {
     hyphens: auto;
   }
 `;

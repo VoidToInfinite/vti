@@ -29,7 +29,7 @@ const ScJourney = styled.section`
   ${hyphenated}
   image-rendering: pixelated;
   line-height: ${type.scale.body.lineHeight};
-  ${reading(18)}
+  ${reading("text")}
   ${skinImage("suelo")}
 
   ${wide} {
@@ -60,7 +60,7 @@ const ScSign = styled.div`
 const ScTitle = styled.h2`
   max-width: 9em;
   margin: 0;
-  font: 400 max(3.2rem, calc(88 * var(--s))) / 1 ${type.fontPixel};
+  font: 400 ${type.canvas.pixelTitle} / 1 ${type.fontPixel};
   text-wrap: balance;
   ${pixelLabel}
 `;
@@ -68,7 +68,7 @@ const ScTitle = styled.h2`
 const ScQuote = styled.blockquote`
   margin: 1em 0 0;
   color: ${materia.ink};
-  font: 400 max(1.6rem, calc(30 * var(--s))) / 1.1 ${type.fontPixel};
+  font: 400 ${type.canvas.quote} / 1.1 ${type.fontPixel};
 `;
 
 /** En estrecho el mapa se vuelve ruta vertical: el mar sigue debajo. */
@@ -135,13 +135,13 @@ const ScStop = styled.li`
     padding: 0 0.4em 0.4em;
     border-width: 16px;
     border-image-width: 20px;
-    font-size: max(0.875rem, calc(16 * var(--s)));
+    font-size: ${type.canvas.stop};
   }
 
   h3 {
     margin: 0 0 0.15em;
     color: ${materia.violet};
-    font: 400 max(1.75rem, calc(34 * var(--s))) / 1 ${type.fontPixel};
+    font: 400 ${type.canvas.label} / 1 ${type.fontPixel};
   }
 `;
 

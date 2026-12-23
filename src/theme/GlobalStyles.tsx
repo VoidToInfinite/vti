@@ -62,9 +62,9 @@ import { space } from "./tokens/space";
  * derivarla el uno del otro -- el Navbar y el margen de scroll de las secciones
  * ancladas, que tiene que descontar la barra MAS esta separacion.
  *
- * QUIEN LA LEE, y es la lista COMPLETA: el `scroll-margin-top` de las secciones
- * ancladas y el `scroll-padding-top` del documento, aqui abajo, y el
- * `margin-top` de `ScBar` (`Navbar.tsx`). Los tres son del eje de BLOQUE.
+ * QUIEN LA LEE, y es la lista COMPLETA: el `scroll-padding-top` del documento,
+ * aqui abajo, y el `margin-top` de `ScBar` (`Navbar.tsx`). Los dos son del eje
+ * de BLOQUE.
  *
  * QUIEN NO LA LEE, Y POR QUE: ningun relleno del eje EN LINEA. Hasta esta fecha
  * `ScHeader` la usaba como `padding-inline` y el suelo del rail de `ScNav` se
@@ -170,10 +170,12 @@ import { space } from "./tokens/space";
  *   imágenes. La que queda en `none` no tiene caja, y al ser perezosa el
  *   navegador no la descarga.
  * - `color-scheme` sigue a `data-theme` y no al sistema: el conmutador manda.
- * - `--nav-height` y `--nav-gap` se usan en la barra y en el margen de scroll
- *   de las anclas, que tienen que quedar por debajo de ella. El
- *   `scroll-padding-top` de `html` cubre además el foco por teclado (WCAG
- *   2.4.11).
+ * - `--nav-height` y `--nav-gap` se usan en la barra y en el
+ *   `scroll-padding-top` de `html`, que deja por debajo de ella las anclas y el
+ *   foco por teclado (WCAG 2.4.11). Las secciones no suman margen propio: se
+ *   descontaba dos veces.
+ * - `--m` topa en 6,25vw: con la letra al 200 % en 320 px el margen no le quita
+ *   sitio al texto.
  * - `overflow-x: clip` y no `hidden`: `hidden` convierte a html/body en
  *   contenedor de scroll y rompe `position: sticky` y las líneas de tiempo.
  * - `body` flex y `main` creciendo: el pie llega abajo en las páginas cortas.
@@ -182,12 +184,6 @@ import { space } from "./tokens/space";
  * - Sin `scroll-snap`: se midió el 2026-07-31 y quitaba el control del scroll.
  */
 export const GlobalStyles = createGlobalStyle`
-  @property --vti-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-  }
-
   :root {
     color-scheme: light;
 
@@ -200,7 +196,7 @@ export const GlobalStyles = createGlobalStyle`
     --e-dark: none;
     --s: calc(100vw / 1440);
     --u: var(--s);
-    --m: max(1.25rem, calc(96 * var(--s)));
+    --m: max(min(1.25rem, 6.25vw), calc(96 * var(--s)));
     --hero: clamp(
       824 * var(--s),
       100svh + 107 * var(--s),
@@ -225,19 +221,11 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   html {
-    -webkit-scroll-behavior: smooth;
-    -moz-scroll-behavior: smooth;
-    -ms-scroll-behavior: smooth;
-    -o-scroll-behavior: smooth;
     scroll-behavior: smooth;
 
     line-height: 1.15;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-
-    -webkit-overflow-scrolling: touch;
-    overflow-scrolling: touch;
-
   }
 
   html:has(:focus-visible) {
@@ -268,7 +256,6 @@ export const GlobalStyles = createGlobalStyle`
     font-family: ${({ theme }) => theme.data.type.fontBody};
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
-    font-smoothing: always;
     line-height: 1.4em;
     -webkit-hyphens: auto;
     -ms-hyphens: auto;
@@ -338,8 +325,8 @@ export const GlobalStyles = createGlobalStyle`
     color: ${({ theme }) => theme.data.semantic.onBrand};
   }
 
-  :where(section[id], h3[id]) {
-    scroll-margin-top: calc(var(--nav-height) + var(--nav-gap));
+  :where(h3[id]) {
+    scroll-margin-top: ${space[5]};
   }
 
   html {

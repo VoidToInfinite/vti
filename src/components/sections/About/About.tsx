@@ -12,7 +12,7 @@ import { grid, wide } from "@/theme/tokens/grid";
 
 const ScAbout = styled(ScPaper)`
   z-index: 4;
-  ${reading(17)}
+  ${reading("text")}
 
   ${wide} {
     padding-top: calc(55 * var(--s));
@@ -32,7 +32,7 @@ const ScColumns = styled.div`
 const ScTitle = styled.h2`
   margin: 0;
   color: ${materia.ink};
-  font: 800 max(1.5rem, calc(34 * var(--s))) / 1.1 ${type.fontPaper};
+  font: 800 ${type.canvas.label} / 1.1 ${type.fontPaper};
 `;
 
 const ScText = styled.div`

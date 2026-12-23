@@ -49,12 +49,7 @@ const ScColumns = styled.div`
 const ScTitle = styled.h2`
   margin: 0;
   color: ${materia.ink};
-  font: 800
-    max(
-      min(2.6rem, 12.4vw, (100vw - 2 * var(--m)) / 6.95),
-      calc(82 * var(--s))
-    ) /
-    1 ${type.fontPaper};
+  font: 800 ${type.canvas.contact} / 1 ${type.fontPaper};
   letter-spacing: -0.035em;
   ${hyphenated}
 
@@ -101,7 +96,7 @@ const ScChannels = styled.ul`
   padding: 0;
   color: ${materia.ink};
   list-style: none;
-  ${reading(17)}
+  ${reading("text")}
 
   ${wide} {
     margin-left: calc(60 * var(--s));
@@ -117,7 +112,7 @@ const ScChannels = styled.ul`
 const ScPrivacy = styled.p`
   max-width: ${grid.measure};
   margin-top: ${space[5]};
-  ${reading(17)}
+  ${reading("text")}
 
   ${wide} {
     margin-left: calc(60 * var(--s));

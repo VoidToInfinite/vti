@@ -40,7 +40,7 @@ const ScImagine = styled.article`
   background: ${materia.plateA} ${grain};
   font-weight: 500;
   line-height: ${type.scale.body.lineHeight};
-  ${reading(20)}
+  ${reading("lead")}
   ${driftBlock}
 
   ${wide} {
@@ -96,16 +96,17 @@ const ScInkDisc = styled(ScDisc)`
 
 const ScCopy = styled.div`
   position: relative;
-  max-width: 27em;
+
+  > :not(h3) {
+    max-width: 27em;
+  }
 `;
 
-/* La palabra mide 3,2 em: el tercer tope la mantiene dentro de los márgenes
+/* La palabra mide 3,2 em, más que la columna de texto: el tercer tope la mantiene dentro de los márgenes
  * con el texto ampliado. Si aun así no cabe, se parte en vez de recortarse. */
 const ScWord = styled.h3`
   margin: 0 0 0 -0.03em;
-  font: 400
-    max(min(6rem, 27vw, (100vw - 2 * var(--m)) / 3.22), calc(216 * var(--s))) /
-    1.15 ${type.fontPrint};
+  font: 400 ${type.canvas.imagine} / 1.15 ${type.fontPrint};
 
   ${wide} {
     white-space: nowrap;
@@ -158,7 +159,7 @@ const ScStatement = styled.div`
   p {
     position: relative;
     color: ${materiaInk.bone};
-    font: 400 max(2.5rem, calc(158 * var(--s))) / 1.15 ${type.fontPrint};
+    font: 400 ${type.canvas.statement} / 1.15 ${type.fontPrint};
   }
 
   span {

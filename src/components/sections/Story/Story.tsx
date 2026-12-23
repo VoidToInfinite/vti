@@ -49,7 +49,7 @@ const ScIntro = styled.div`
     left: var(--m);
     width: calc(276 * var(--s));
     margin: 0;
-    font-size: max(1rem, calc(22 * var(--s)));
+    font-size: ${type.canvas.intro};
   }
 `;
 

@@ -6,6 +6,7 @@ import {
   driftBlock,
   drifts,
   reading,
+  skinned,
   tornSheet,
 } from "@/components/scenes/materia/materia.styles";
 import {
@@ -18,7 +19,7 @@ import { type } from "@/theme/tokens/type";
 import { ContactLink } from "./ContactLink";
 import { BULLETS, PILLARS } from "./features.layers";
 import { space } from "@/theme/tokens/space";
-import { grid, wide } from "@/theme/tokens/grid";
+import { enlarged, grid, wide } from "@/theme/tokens/grid";
 
 const ScLearnPaper = styled(ScPaper)`
   ${wide} {
@@ -28,9 +29,9 @@ const ScLearnPaper = styled(ScPaper)`
 
 const ScTitle = styled(ScPaperTitle)`
   color: ${materia.violet};
-  font-size: max(2rem, calc(56 * var(--s)));
+  font-size: ${type.canvas.subtitle};
 
-  @media (max-width: 17em) {
+  ${enlarged} {
     font-size: max(${type.scale.body.size}, 13vw);
   }
 `;
@@ -51,18 +52,14 @@ const ScLearn = styled.article`
 const ScWord = styled.h3`
   margin: 0 0 0 -0.04em;
   color: ${materia.ink};
-  font: 800 max(min(5rem, 21vw), calc(176 * var(--s))) / 1 ${type.fontPaper};
+  font: 800 ${type.canvas.learn} / 1 ${type.fontPaper};
   letter-spacing: -0.035em;
-
-  @media (max-width: 17em) {
-    font-size: max(${type.scale.body.size}, 18vw);
-  }
 `;
 
 const ScBody = styled.p`
   max-width: ${grid.measure};
   margin-top: 1.2em;
-  ${reading(20)}
+  ${reading("lead")}
 `;
 
 const ScSheet = styled.div`
@@ -73,7 +70,7 @@ const ScSheet = styled.div`
   font-family: ${type.fontPaper};
   font-weight: 500;
   line-height: 1.25;
-  ${reading(23)}
+  ${reading("list")}
   ${tornSheet(
     "hoja",
     "70 70 80 140",
@@ -102,13 +99,7 @@ const ScCutout = styled.img`
   margin-inline: auto;
   ${drifts}
 
-  &[data-skin="light"] {
-    display: var(--e-light);
-  }
-
-  &[data-skin="dark"] {
-    display: var(--e-dark);
-  }
+  ${skinned}
 
   ${wide} {
     width: 100%;
@@ -151,13 +142,13 @@ const ScNote = styled.li<{ $sheet: number }>`
 
 const ScNoteTitle = styled.h3`
   margin: 0;
-  font: 700 max(1.3rem, calc(25 * var(--s))) / 1.12 ${type.fontPaper};
+  font: 700 ${type.canvas.note} / 1.12 ${type.fontPaper};
 `;
 
 const ScNoteBody = styled.p`
   margin-top: 0.8em;
   line-height: 1.5;
-  ${reading(17)}
+  ${reading("text")}
 `;
 
 export function Learn(): ReactElement {

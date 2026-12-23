@@ -49,7 +49,9 @@ Escala de la interfaz (`src/theme/tokens/type.ts`):
 
 7 variantes (`h1`, `h2`, `wordmark`, `body`, `bodySm`, `caption`, `overline`), cada una con `size`/`weight`/`lineHeight`/`tracking`.
 
-El texto grande crece con el lienzo y nunca baja de un suelo en `rem`: `max(2.5rem, calc(86 * var(--s)))`. Sin ese suelo, ampliar la letra del navegador no lo ampliaría. La portada es la única excepción: es un rótulo ajustado al ancho. `reading(px)` aplica la misma regla al texto corrido.
+La letra de la portada son los roles de `type.canvas`, medidos a 1440. Los rótulos (`title`, `learn`, `imagine`…) crecen con el lienzo sin tope; la lectura (`text`, `lead`, `list`, `intro`, `stop`) para en 1,2 veces su valor, para no despegarse de la barra y del formulario en pantallas grandes. Todos llevan un suelo en `rem`: sin él, ampliar la letra del navegador no los ampliaría. El título de la portada es la única excepción: es un rótulo ajustado al ancho.
+
+Bajo `enlarged` (`max-width: 17em`, 320 px con la letra al 200 %) el texto se parte con guion y el fondo de la portada se agranda.
 
 ## 5. Medidas
 

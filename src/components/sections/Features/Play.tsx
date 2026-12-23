@@ -32,7 +32,7 @@ const ScLevel = styled.article`
   background: ${materia.sky};
   ${hyphenated}
   line-height: ${type.scale.body.lineHeight};
-  ${reading(18)}
+  ${reading("text")}
   ${driftBlock}
 
   ${wide} {
@@ -106,7 +106,7 @@ const ScWord = styled.h3`
 
   margin: 0;
   color: ${materiaInk.cream};
-  font: 400 max(min(7.5rem, 32vw), calc(250 * var(--s))) / 1 ${type.fontPixel};
+  font: 400 ${type.canvas.play} / 1 ${type.fontPixel};
   ${pixelShadow}
 `;
 

@@ -3,7 +3,7 @@ import { materia } from "@/theme/tokens/materia";
 import { space } from "@/theme/tokens/space";
 import { type } from "@/theme/tokens/type";
 import { hyphenated, driftBlock, reading, skinImage } from "./materia.styles";
-import { grid, wide } from "@/theme/tokens/grid";
+import { enlarged, grid, wide } from "@/theme/tokens/grid";
 
 /** Hoja sobre la que se escribe. Contiene su parallax. */
 export const ScPaper = styled.div`
@@ -14,7 +14,7 @@ export const ScPaper = styled.div`
   background-size: 100vw auto;
   background-repeat: repeat-y;
   color: ${materia.body};
-  ${reading(18)}
+  ${reading("text")}
   line-height: ${type.scale.body.lineHeight};
   ${hyphenated}
   ${skinImage("papel")}
@@ -45,11 +45,11 @@ export const ScPaperTitle = styled.h2`
   max-width: 9.5em;
   margin: 0;
   color: ${materia.ink};
-  font: 800 max(2.5rem, calc(86 * var(--s))) / 1.02 ${type.fontPaper};
+  font: 800 ${type.canvas.title} / 1.02 ${type.fontPaper};
   letter-spacing: -0.02em;
   text-wrap: balance;
 
-  @media (max-width: 17em) {
+  ${enlarged} {
     font-size: max(${type.scale.body.size}, 13vw);
   }
 `;

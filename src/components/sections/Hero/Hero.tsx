@@ -11,7 +11,7 @@ import {
 import { materia, materiaInk } from "@/theme/tokens/materia";
 import { type } from "@/theme/tokens/type";
 import { HERO_LAYERS, HERO_STRIP_LAYERS } from "./hero.layers";
-import { wide } from "@/theme/tokens/grid";
+import { enlarged, wide } from "@/theme/tokens/grid";
 
 /** Alto que ocupa la barra flotante sobre la portada en pantallas estrechas. */
 const NARROW_BAR = "4.75rem";
@@ -35,7 +35,8 @@ const ScHero = styled.section`
   }
 `;
 
-/** En pantallas bajas y anchas la figura mengua: así la mano no queda tras el césped. */
+/** Con la letra ampliada la barra crece y baja la escena: el fondo se agranda
+ *  para llegar al rótulo. En pantallas bajas y anchas la figura mengua: así la mano no queda tras el césped. */
 const ScArt = styled.div`
   position: absolute;
   top: ${NARROW_BAR};
@@ -45,6 +46,13 @@ const ScArt = styled.div`
 
   [data-kind="backdrop"] {
     margin-top: -${NARROW_BAR};
+  }
+
+  ${enlarged} {
+    [data-kind="backdrop"] {
+      scale: 1.25;
+      transform-origin: calc((720 - var(--x)) * var(--u)) 0;
+    }
   }
 
   ${wide} {

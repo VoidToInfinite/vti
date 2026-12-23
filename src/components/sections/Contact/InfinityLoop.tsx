@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import styled, { keyframes } from "styled-components";
+import { skinned } from "@/components/scenes/materia/materia.styles";
 import { INFINITY_PARTS } from "./contact.layers";
 import { space } from "@/theme/tokens/space";
 import { wide } from "@/theme/tokens/grid";
@@ -21,6 +22,7 @@ const ScLoop = styled.div`
     position: absolute;
     inset: 0;
     height: auto;
+    ${skinned}
 
     @media (prefers-reduced-motion: no-preference) {
       @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -37,14 +39,6 @@ const ScLoop = styled.div`
 
   [data-pixel] {
     image-rendering: pixelated;
-  }
-
-  [data-skin="light"] {
-    display: var(--e-light);
-  }
-
-  [data-skin="dark"] {
-    display: var(--e-dark);
   }
 
   ${wide} {

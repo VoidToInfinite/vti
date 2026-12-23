@@ -7,6 +7,19 @@
 export type TypeVariant =
   "h1" | "h2" | "wordmark" | "body" | "bodySm" | "caption" | "overline";
 
+/**
+ * Cuerpo de lectura de la portada: crece con el lienzo entre su valor a 1440 y
+ * 1,2 veces ese valor, para no despegarse de la barra y del formulario.
+ */
+function growing(px: number, floor = px / 16): string {
+  return `max(${floor}rem, min(calc(${px} * var(--s)), ${(px * 1.2) / 16}rem))`;
+}
+
+/** Rótulo: crece con el lienzo sin tope y nunca baja de su suelo en rem. */
+function poster(px: number, floor: string): string {
+  return `max(${floor}, calc(${px} * var(--s)))`;
+}
+
 interface TypeStyle {
   size: string;
   weight: number;
@@ -20,6 +33,25 @@ export const type = {
   fontPaper: "var(--font-paper)",
   fontPrint: "var(--font-print)",
   fontPixel: "var(--font-pixel)",
+  /** Letra de la portada. Los rótulos llevan la letra de su materia. */
+  canvas: {
+    stop: growing(16, 0.875),
+    text: growing(18),
+    lead: growing(20),
+    list: growing(22),
+    intro: growing(22, 1),
+    note: poster(25, "1.3rem"),
+    quote: poster(30, "1.6rem"),
+    label: poster(34, "1.6rem"),
+    subtitle: poster(56, "2rem"),
+    title: poster(86, "2.5rem"),
+    pixelTitle: poster(86, "3.2rem"),
+    statement: poster(158, "2.5rem"),
+    learn: poster(176, "min(5rem, 21vw)"),
+    imagine: poster(216, "min(6rem, 27vw, (100vw - 2 * var(--m)) / 3.22)"),
+    play: poster(250, "min(7.5rem, 32vw)"),
+    contact: poster(82, "min(2.6rem, 12.4vw, (100vw - 2 * var(--m)) / 6.95)"),
+  },
   scale: {
     h1: { size: "2.5rem", weight: 700, lineHeight: 1.1, tracking: "-0.018em" },
     h2: { size: "1.5rem", weight: 600, lineHeight: 1.2, tracking: "-0.012em" },
