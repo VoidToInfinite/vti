@@ -446,3 +446,19 @@ describe("useHistoryScrollRestoration: limpieza", () => {
     expect(scrollToMock).not.toHaveBeenCalled();
   });
 });
+
+describe("useHistoryScrollRestoration: Atrás y Adelante no se animan", () => {
+  it("apaga el desplazamiento suave en un recorrido y lo devuelve con el siguiente gesto", () => {
+    const { style } = document.documentElement;
+    renderAt("/");
+
+    navigateTo("B", "push");
+    expect(style.scrollBehavior).toBe("");
+
+    traverseTo("A");
+    expect(style.scrollBehavior).toBe("auto");
+
+    window.dispatchEvent(new Event("pointerdown"));
+    expect(style.scrollBehavior).toBe("");
+  });
+});

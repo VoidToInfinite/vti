@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useHistoryScrollRestoration } from "@/hooks/useHistoryScrollRestoration";
 
@@ -16,5 +17,16 @@ import { useHistoryScrollRestoration } from "@/hooks/useHistoryScrollRestoration
 export function HistoryScrollRestoration(): null {
   const pathname: string | null = usePathname();
   useHistoryScrollRestoration(pathname ?? "");
+
+  /* El pie sobrevive al cambio de ruta y con él su foco: quien abre una legal
+     desde ahí con el teclado empezaría por el final de la página nueva. */
+  const previousPathname = useRef(pathname);
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    if (window.location.hash !== "") return;
+    if (!document.activeElement?.closest("footer")) return;
+    document.getElementById("main")?.focus({ preventScroll: true });
+  }, [pathname]);
   return null;
 }
