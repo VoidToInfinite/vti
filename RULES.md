@@ -10,15 +10,15 @@ Reglas vinculantes del repo: cómo se nombran las cosas, cómo se organiza el c�
 
 ## Nombres y estructura
 
-1. **Convención de mayúsculas por lo que exporta el módulo.** PascalCase si exporta un componente React; camelCase si exporta datos, partes styled o hooks. Sufijos ya establecidos en el repo: `.layers.ts` (constantes y datos), `.parts.tsx` (piezas styled), `.deck.tsx` (styled de una presentación tipo carrusel/diapositivas), `.transition.ts` (tiempos de una transición concreta), `.constants.ts`.
+1. **Convención de mayúsculas por lo que exporta el módulo.** PascalCase si exporta un componente React; camelCase si exporta datos, partes styled o hooks. Sufijos ya establecidos en el repo: `.layers.ts` (constantes y datos), `.parts.tsx` (piezas styled), `.styles.ts` (fragmentos CSS compartidos).
 2. **Un componente, una carpeta, dentro de una categoría.** Las categorías de `src/components/` son exactamente `layout`, `legal`, `scenes`, `sections` y `ui`. No se crean carpetas de componente sueltas en la raíz de `src/components/`.
 3. **El test vive junto a su módulo**, con el mismo nombre base (`Componente.tsx` + `Componente.test.tsx`, `modulo.layers.ts` + `modulo.layers.test.ts`).
-4. **Las cuatro secciones de la home comparten la misma forma:** un `Xxx.tsx` que actúa como dispatcher de tema y delega en dos hijos, más `xxx.layers.ts` (datos) y `xxx.parts.tsx` o `xxx.deck.tsx` (styled). Una sección nueva sigue esta forma salvo justificación explícita.
+4. **Una sección de la home, un solo árbol.** `Xxx.tsx` con sus styled y `xxx.layers.ts` con los datos del arte. El tema no ramifica el JSX: cambia variables `--e-*` e imágenes (`DESIGN.md` §2).
 
 ## Clean code y SOLID en React
 
-5. **Un fichero de más de 600 líneas es una señal, no un veredicto.** Revisa si está mezclando datos, estilos y composición en el mismo sitio. La salida ya existe en el repo: extraer a `.layers.ts` (datos) y `.parts.tsx`/`.deck.tsx` (estilos).
-6. **`[L]` La rama de tema es siempre un componente hijo, nunca un `return` condicional inline.** Las reglas de los hooks de React lo exigen en cuanto cada rama necesita hooks distintos: un `if`/`return` inline con hooks condicionales dentro rompe esa regla de forma silenciosa hasta que un caso concreto la dispara.
+5. **Un fichero de más de 600 líneas es una señal, no un veredicto.** Revisa si está mezclando datos, estilos y composición en el mismo sitio. La salida ya existe en el repo: extraer a `.layers.ts` (datos) y `.parts.tsx` (estilos).
+6. **`[L]` El tema se resuelve en CSS.** Leer el tema en React para elegir estructura monta primero la rama clara y la corrige después de hidratar. Solo lo lee quien lo muestra o lo cambia: `ThemeToggle`, `ThemeProvider` y los estilos de `theme.data`.
 7. **Nada que cambie al ritmo del scroll pasa por `useState`.** Se escribe directamente en `ref.current.style` o en `ref.current.dataset`. El estado de React se reserva para lo que realmente se materializa como atributo del DOM y cambia pocas veces por interacción, no para valores que se recalculan en cada frame.
 8. **`[L]` Todo bucle de `requestAnimationFrame` nace con su guarda de `IntersectionObserver`.** Un rAF sin guarda sigue corriendo fuera de pantalla; la guarda es parte del bucle desde el primer commit que lo introduce, no un añadido posterior.
 9. **`[L]` "Está en pantalla" y "el cursor está dentro" son dos guardas distintas.** La primera es compartida (`IntersectionObserver`); la segunda vive en el componente consumidor que conoce su propia caja (`getBoundingClientRect` de ESE elemento), nunca en el hook de puntero compartido — un hook de puntero singleton no puede conocer la caja de cada consumidor.
@@ -82,10 +82,6 @@ Reglas vinculantes del repo: cómo se nombran las cosas, cómo se organiza el c�
 
 Hallazgos de la auditoría de arquitectura (A1, 2026-08-08) que se documentan a propósito sin resolver, para que nadie los "redescubra" desde cero ni asuma que son omisiones accidentales:
 
-- **Decks Story/Journey gemelos.** 13 piezas styled prácticamente 1 a 1 entre `story.deck.tsx` y el deck de Journey. Candidato a extraer a `src/components/deck/deck.parts.tsx`, parametrizado por el mismo eje que ya usa `useSlideDeck.cssVarPrefix`.
-- **Features y Contact devuelven la rama oscura inline**, a diferencia de Story y Journey, que sí la extraen a un componente hijo (regla 6). Pendiente de alinear.
-- **Tokens compartidos pendientes de extraer:** `sectionScreen` (100dvh, repetido en las cuatro secciones), `deckContentMax` (1280px, repetido en cuatro sitios; ya existe `grid.navMax` con ese mismo valor y podría ser la fuente única), y un par de valores de reveal (640ms/22px) que se repiten sin nombre compartido.
-- **`Card` en `src/components/ui/` no tiene consumidor actual.** Pendiente de decidir si se documenta como primitivo reservado para uso futuro o se retira.
 - **Claves i18n duplicadas de idioma:** `language.*` y `Common.Lang.*` conviven, y `LanguageSelector` consume ambas convenciones a la vez.
 - **Claves `Common.Navigation.*` fósiles** (`framework`, `games`, `projects`, `reflection`) sin consumidor claro: pendiente decidir si son secciones planificadas o restos que se pueden borrar.
 - **`Sol.constants.ts`** rompe la convención camelCase para módulos de datos (regla 1): pendiente de rename o de justificación documentada de la excepción.

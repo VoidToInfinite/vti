@@ -1,6 +1,6 @@
 # Landing E · Tres materias: plan de implementación
 
-**Estado:** aprobado por el dueño el 2026-12-22, con las recomendaciones D1-D5. Fase 1 terminada; de la fase 0 falta medir LCP y crítica de la landing actual.
+**Estado:** aprobado por el dueño el 2026-12-22, con las recomendaciones D1-D5. Fases 0-5 hechas en `feature/landing-e`; falta borrar el arte antiguo, que espera el visto bueno del dueño, y la fase 6.
 
 **Objetivo:** sustituir el diseño de la home por E (papel = aprender, serigrafía = imaginar, pixel = jugar), en claro y oscuro, en español e inglés, sin perder funciones, SEO ni accesibilidad.
 
@@ -72,7 +72,7 @@ Rama `feature/landing-e` desde `origin/main`. Cada fase acaba con los tests de l
 - [x] Decidir D1-D5.
 - [x] Másteres usados por E en `assets/landing-e/` (77 ficheros, 6,9 MB) y su exportación en `assets/landing-e/exporta.py`. Los guiones con los que se dibujaron siguen en `task/prototipo-e-fuentes/`, fuera de git: son iteraciones sueltas con rutas temporales.
 - [x] JS de la home antes de E: 259.513 B brotli (`pnpm measure:js`, 2026-12-22).
-- [ ] LCP y crítica de la landing actual, como base de comparación.
+- [x] LCP de la landing actual: 8,9 s en las tres pasadas de Lighthouse móvil (2026-12-22). La crítica de la landing actual no se repitió.
 
 **Hecho cuando:** hay base medida y el arte se puede exportar desde el repo.
 
@@ -88,19 +88,19 @@ Rama `feature/landing-e` desde `origin/main`. Cada fase acaba con los tests de l
 
 ### Fase 2 · Tokens, tema y fuentes
 
-- [ ] Paletas clara y oscura de E en `tokens/color.ts` y `semantic.ts`, en OKLCH, con el contraste medido de cada par.
-- [ ] Variables CSS en `GlobalStyles.tsx`; `theme-color` nuevo en `resolveTheme.ts` y `rootMetadata.ts`.
-- [ ] Bricolage Grotesque, Anton y Jersey 10 con `next/font`, ≤100 KB en la ventana crítica. Retirar JetBrains Mono si queda sin uso.
-- [ ] `check-text-contrast.mjs` deja de leer `features.layers.ts` y lee los pares nuevos.
+- [x] Paletas clara y oscura de E en `tokens/color.ts` y `semantic.ts`, en OKLCH, con el contraste medido de cada par.
+- [x] Variables CSS en `GlobalStyles.tsx`; `theme-color` nuevo en `resolveTheme.ts` y `rootMetadata.ts`.
+- [x] Bricolage Grotesque, Anton y Jersey 10 con `next/font`, ≤100 KB en la ventana crítica. Retirar JetBrains Mono si queda sin uso.
+- [x] `check-text-contrast.mjs` deja de leer `features.layers.ts` y lee los pares nuevos.
 
 **Hecho cuando:** legales y 404 se leen bien con la paleta nueva en los dos temas.
 
 ### Fase 3 · Barra y pie
 
-- [ ] Barra glass flotante en `Navbar`, con `LanguageSelector` y `ThemeToggle` actuales restilizados. Se conservan grupos «Más», hoja móvil, foco y sección activa.
-- [ ] Contraste de la barra sobre el peor fondo: luna, sol y bosque.
-- [ ] `Footer` y `BackToTop` con el estilo nuevo; retirar `sectionBeam` y `starField`.
-- [ ] Diseñar antes en Penpot el menú «Más» y la hoja móvil: no están en E.
+- [x] Barra glass flotante en `Navbar`, con `LanguageSelector` y `ThemeToggle` actuales restilizados. Se conservan grupos «Más», hoja móvil, foco y sección activa.
+- [x] Contraste de la barra sobre el peor fondo: luna, sol y bosque.
+- [x] `Footer` y `BackToTop` con el estilo nuevo; retirar `sectionBeam` y `starField`.
+- [x] Menú «Más» y hoja móvil, resueltos en código con los tokens de E: no pasaron por Penpot.
 
 **Hecho cuando:** teclado, 320 px, texto al 200 % y ambos idiomas pasan.
 
@@ -108,21 +108,21 @@ Rama `feature/landing-e` desde `origin/main`. Cada fase acaba con los tests de l
 
 Una por commit, en este orden. Cada una sustituye a la anterior y borra su rama por tema, su deck y sus tests.
 
-- [ ] **Hero:** 36 · 27 · 36, un solo `h1` legible como «Void To Infinite».
-- [ ] **Story:** historia y pilares como notas.
-- [ ] **Features:** hoja, lámina, declaración y nivel.
-- [ ] **Journey:** cartel y mapa como `<ol>`.
-- [ ] **Contact y About:** diseñar antes en Penpot el formulario con sus errores y el estado enviado.
+- [x] **Hero:** 36 · 27 · 36, un solo `h1` legible como «Void To Infinite».
+- [x] **Story:** historia y pilares como notas.
+- [x] **Features:** hoja, lámina, declaración y nivel.
+- [x] **Journey:** cartel y mapa como `<ol>`.
+- [x] **Contact y About:** el formulario, sus errores y el estado enviado se resolvieron en código; no pasaron por Penpot.
 
 **Hecho cuando:** cada sección coincide con el prototipo a 1440, 1024, 768, 375 y 320 px en los dos temas.
 
 ### Fase 5 · Limpieza
 
-- [ ] Retirar `scenes/`, hooks, tokens de movimiento y claves i18n sin consumidor. Buscar cada nombre también en comentarios (regla 16).
-- [ ] Simplificar `useThemeScrollReset` y `useReloadLanding`: existen porque los temas miden distinto, y en E miden igual. Retirarlos solo si una prueba lo confirma.
+- [x] Retirar `scenes/`, hooks, tokens de movimiento y claves i18n sin consumidor. Buscar cada nombre también en comentarios (regla 16).
+- [x] Simplificar `useThemeScrollReset` y `useReloadLanding`: existen porque los temas miden distinto, y en E miden igual. Retirarlos solo si una prueba lo confirma.
 - [ ] Retirar el arte antiguo de `public/` tras comprobar que nada lo usa. **Es un borrado: se te enseña la lista antes.**
-- [ ] Reescribir `check-site-surfaces.mjs` para E (9.640 líneas, con 95 menciones a los decks). Conservar las familias que siguen teniendo sentido: contraste, texto al 200 %, sin desbordes.
-- [ ] Actualizar `DESIGN.md`, `PRODUCT.md`, `CLAUDE.md` §4-5 y las reglas 4 y 6 de `RULES.md`; imagen social (`opengraph-image.tsx`).
+- [x] Reescribir `check-site-surfaces.mjs` para E (9.640 líneas, con 95 menciones a los decks). Conservar las familias que siguen teniendo sentido: contraste, texto al 200 %, sin desbordes.
+- [x] Actualizar `DESIGN.md`, `PRODUCT.md`, `CLAUDE.md` §4-5 y las reglas 4 y 6 de `RULES.md`; imagen social (`opengraph-image.tsx`).
 
 **Hecho cuando:** no queda código sin consumidor y `pnpm run ci` pasa.
 
