@@ -348,3 +348,12 @@ Medido en navegador real durante la review final de rama (fix wave C solo regist
 **Lo que SÍ está verificado:** ratios nominales (`Journey.test.tsx`, suelo 4,8 contra las dos paradas), gate del script de contraste en verde con «sancionadas y documentadas: 0», y —tras el build de la ola— el recenso en Chrome del p05 real de las dos etiquetas (ver la fila del censo en el script).
 
 **Lo que NO puede verificar nadie sin ojos:** que los dos azules más oscuros sigan leyéndose como la misma familia que el icono del disco de cada paso (que conserva `stepColor`, sin cambio) y que la progresión 01 < 02 siga siendo visible sobre el arte de la escena a 390 y a 1440 px en tema claro. Pendiente de ojo humano; si el dueño prefiere el desplazamiento uniforme (+3 en las seis), es un cambio de tabla.
+
+## 2026-12-23 — Landing E · Tres materias
+
+La portada nueva retira las escenas que describen las secciones anteriores. La revisión automática solo ha usado Chrome; esto queda por mirar en equipos reales.
+
+- [ ] **Safari de escritorio y de iPhone.** _Correcto_ = la barra es un cristal que deja ver el fondo sin perder contraste, las figuras se tiñen igual que en Chrome y las láminas no parpadean al desplazarse.
+- [ ] **Firefox de escritorio.** _Correcto_ = todo el arte está en su sitio y quieto, aunque no haya parallax si el navegador no lo soporta.
+- [ ] **Un móvil físico de gama media.** _Correcto_ = el parallax acompaña al dedo sin tirones de arriba abajo.
+- [ ] **Lector de pantalla (VoiceOver o NVDA).** _Correcto_ = lee una vez la marca, los tres mundos en orden y el formulario con sus avisos; no anuncia el arte.
