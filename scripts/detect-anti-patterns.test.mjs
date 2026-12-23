@@ -457,7 +457,13 @@ describe("metrica del texto (critica externa #26)", () => {
         expect(test("  font: 400 1.55em / 0.8 ${type.fontPixel};")).toBe(
             "1.55em",
         );
-        expect(test("  font: 800 calc(196 * var(--s)) / 1 ${x};")).toBeNull();
+        expect(test("  font: 800 calc(196 * var(--s)) / 1 ${x};")).toBe(
+            "196 * var(--s)",
+        );
+        expect(test("  font-size: max(1.3rem, 4vw);")).toBe("1.3rem");
+        expect(
+            test("  font: 800 ${type.canvas.title} / 1.02 ${x};"),
+        ).toBeNull();
         expect(test("  font: 400 1em / 2rem ${x};")).toBeNull();
     });
 });

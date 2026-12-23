@@ -816,7 +816,7 @@ const FAMILIES = [
     },
     {
         id: "spacing-literal",
-        label: "espaciado literal (padding/margin/gap en px/rem/em) fuera de src/theme/tokens/",
+        label: "espaciado literal (padding/margin/gap en px/rem/em; no mira las unidades del lienzo, --s y --u) fuera de src/theme/tokens/",
         // OCTAVO PUNTO CIEGO CERRADO (critica externa #18, 2026-09-04), y el
         // unico que no era un hueco de cobertura sino una PROMESA INCUMPLIDA:
         // la cabecera de este fichero decia hacer cumplir la regla 17 de
@@ -872,6 +872,9 @@ const FAMILIES = [
         //
         // LO QUE ESTA FAMILIA NO VE, declarado en vez de dejar que su nombre
         // lo tape:
+        //  - Las UNIDADES DEL LIENZO (`padding-top: calc(55 * var(--s))`): son
+        //    coordenadas del diseno a 1440, propias de cada escena, como las de
+        //    sus laminas. No hay peldano al que migrarlas.
         //  - Las medidas de LAYOUT que no son espaciado: `width`, `height`,
         //    `top`/`left`/`inset`, `min-height`. Un `--nav-height: 3.5rem`
         //    (`GlobalStyles.tsx`, la linea de al lado del hallazgo que motivo
@@ -926,14 +929,12 @@ const FAMILIES = [
         // esta familia si.
         //
         // QUE SE EXIME, y por que cada cosa:
-        //  - `clamp(...)`: un tramo fluido no es un peldano de la escala, y el
-        //    repo lo usa a proposito en el hero y en los decks. Ademas los
-        //    `clamp()` multilinea reparten sus literales en renglones sin
-        //    `font-size`, invisibles para un motor linea a linea (limite
-        //    declarado, no sancion -- mismo caso que la tabla de retardos
-        //    multilinea de `duration-const`).
-        //  - `var(...)` y `calc(...)`: el tamano sale de otro sitio; lo que
-        //    hubiera que vigilar es ese otro sitio.
+        //  - `clamp()`, `calc()`, `max()` y `min()` NO se eximen desde la
+        //    critica #27: trece tamanos escritos a mano pasaban envueltos en
+        //    una funcion. Se miran los literales de dentro y las unidades del
+        //    lienzo (`216 * var(--s)`); la letra de la portada vive en
+        //    `type.canvas`. Repartidos en varias lineas siguen invisibles.
+        //  - `var(...)` a secas: el tamano sale de otro sitio.
         //  - `inherit`: hereda, no elige.
         //  - `1em` EXACTAMENTE: es "el tamano del contexto", la AUSENCIA de
         //    decision de tamano -- mismo criterio y mismo precedente que el
@@ -957,7 +958,8 @@ const FAMILIES = [
             // va tras la barra (ese es de `line-metrics-literal`).
             if (/^\s*font:/i.test(line)) line = line.split(" / ")[0];
             else if (!/font-size/i.test(line)) return null;
-            if (/clamp\(|var\(|calc\(|inherit/i.test(line)) return null;
+            const canvas = line.match(/[\d.]+ \* var\(--[su]\)/);
+            if (canvas) return canvas[0];
             const re = /(\d+(?:\.\d+)?)(rem|px|em)\b/gi;
             let m;
             while ((m = re.exec(line)) !== null) {
@@ -1553,6 +1555,31 @@ const ALLOWLIST = [
         reason: "Aclaracion entre parentesis, relativa al cuerpo del parrafo que la contiene.",
     },
     {
+        family: "font-size-literal",
+        file: "src/components/layout/Brand/BrandName.tsx",
+        anchors: [{ snippet: "font-size: clamp(0.85rem, 8.8vw, 100%);" }],
+        reason: "La marca hereda el peldano de su enlace (100%) y solo encoge para caber en una linea a 320 px con la letra al 200 %.",
+    },
+    {
+        family: "font-size-literal",
+        file: "src/components/sections/Hero/Hero.tsx",
+        anchors: [
+            {
+                snippet:
+                    "font: 800 calc(196 * var(--s)) / 1 ${type.fontPaper};",
+            },
+            {
+                snippet:
+                    "font: 400 calc(156 * var(--s)) / 1.15 ${type.fontPrint};",
+            },
+            {
+                snippet:
+                    "font: 400 calc(188 * var(--s)) / 1 ${type.fontPixel};",
+            },
+        ],
+        reason: "El rotulo de la portada es dibujo de marca: encaja con la ilustracion a cualquier ancho y no se repite en ningun otro sitio.",
+    },
+    {
         family: "z-index-literal",
         file: "src/components/sections/Features/Imagine.tsx",
         anchors: [{ snippet: "z-index: 2;" }],
@@ -1758,7 +1785,7 @@ const FAMILY_GUIDANCE = {
     "spacing-literal":
         "este espaciado (padding, margin o gap) se escribe como literal rem/px/em fuera de src/theme/tokens/, el unico sitio donde una medida de separacion nace en este repo (regla 17 de RULES.md, la misma que color-literal y radius-literal: las familias de movimiento son la 48). Lee el peldano de `theme.data.space` -- diez pasos: 0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4 y 6 rem --, y comprueba antes si tu valor YA es uno de ellos: un literal que hoy vale lo mismo que el token deja de valerlo el dia que la escala se retoque, y el CSS renderizado no distingue los dos casos (task/lessons.md, 2026-08-12). Dentro de un `clamp()` la familia mira los DOS extremos, a proposito y al reves que font-size-literal: un tramo fluido de espaciado sigue teniendo suelo y techo fijos, y el patron que mas se repite en este repo es justamente el techo leyendo el token y el suelo escrito a mano. Si la medida NO puede salir de la escala -- relativa al texto que la contiene (`em`), contrapartida exacta de una caja de 1px como en VisuallyHidden, o un lienzo sin tema como la imagen Open Graph --, deja el porque JUNTO a la declaracion y anade la excepcion a ALLOWLIST. El cero no dispara: no separar no es una separacion elegida.",
     "font-size-literal":
-        "este tamano de fuente se escribe como literal (rem/px/em) fuera de src/theme/tokens/, el unico sitio donde un tamano nace en este repo (regla 48). Si coincide con un peldano de type.scale (deckClosing, display, h1, h2, h3, wordmark, h5, deckBody, body, bodySm, caption, overline), lee `theme.data.type.scale.<peldano>.size` -- un literal que hoy vale lo mismo deja de valerlo el dia que el token se retoque, y el CSS renderizado no distingue los dos casos (task/lessons.md, 2026-08-12). Si NO coincide con ninguno, la pregunta es de diseno antes que de codigo: o la pieza baja al peldano vecino, o el tamano merece un peldano propio con su nombre semantico y su docblock (precedente: `wordmark`, el rotulo de marca, critica #15). Un tramo fluido va en `clamp()`, que esta familia exime; `1em` tambien, porque es heredar, no elegir.",
+        "este tamano de fuente se escribe como literal (rem/px/em) fuera de src/theme/tokens/, el unico sitio donde un tamano nace en este repo (regla 48). Si coincide con un peldano de type.scale (deckClosing, display, h1, h2, h3, wordmark, h5, deckBody, body, bodySm, caption, overline), lee `theme.data.type.scale.<peldano>.size` -- un literal que hoy vale lo mismo deja de valerlo el dia que el token se retoque, y el CSS renderizado no distingue los dos casos (task/lessons.md, 2026-08-12). Si NO coincide con ninguno, la pregunta es de diseno antes que de codigo: o la pieza baja al peldano vecino, o el tamano merece un peldano propio con su nombre semantico y su docblock (precedente: `wordmark`, el rotulo de marca, critica #15). La letra que crece con el lienzo sale de `type.canvas`. `1em` se exime, porque es heredar, no elegir.",
     "line-metrics-literal":
         "este interlineado o tracking se escribe a mano fuera de src/theme/tokens/. Si el texto usa un rol de type.scale, lee su lineHeight o su letterSpacing. Si es una letra de materia (papel, serigrafia, pixel) con metrica propia, anade la excepcion a ALLOWLIST con el porque.",
     "z-index-literal":
