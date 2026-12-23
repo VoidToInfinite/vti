@@ -2529,3 +2529,11 @@
 - **Regla:**
   - `alternateName` y el copy «también X» solo llevan nombres que el dueño haya declarado como nombres. Las formas de buscar y las erratas no se escriben en la página (keyword stuffing); se miden en las consultas de Search Console.
   - Si una opción de una pregunta arrastra una premisa sin confirmar, la premisa se pregunta aparte. Una respuesta libre ambigua se confirma antes de aplicarla, no se interpreta.
+
+## 2026-12-23 (landing E) — Dos arreglos correctos en móvil rompieron el escritorio y la suite siguió en verde
+
+- **Qué pasó:** al sustituir `@media (min-width: 64em)` por el token `wide`, la función `tornSheet` ya tenía un parámetro llamado `wide`: la media query desapareció y las hojas rasgadas perdieron su borde de escritorio. Y al permitir partir palabras para que los titulares no se cortasen en 320 px, «Construyamos» pasó a partirse a partir de 1024 px, donde sobresale de su columna a propósito. Los dos llegaron a la rama; los destapó una captura.
+- **Por qué:** TypeScript no avisa de un parámetro que tapa a un import si ambos son `string`, y el arreglo del titular solo se miró en los anchos del defecto.
+- **Regla:**
+  - Antes de sustituir un literal por un import en muchos ficheros, buscar ese nombre como parámetro o variable local en cada uno.
+  - Un cambio de tipografía o de corte de palabra se mira a 390 y a 1440, y se cuentan las palabras partidas en todos los anchos, no solo en el que fallaba.

@@ -120,7 +120,7 @@ Una por commit, en este orden. Cada una sustituye a la anterior y borra su rama 
 
 - [x] Retirar `scenes/`, hooks, tokens de movimiento y claves i18n sin consumidor. Buscar cada nombre también en comentarios (regla 16).
 - [x] Simplificar `useThemeScrollReset` y `useReloadLanding`: existen porque los temas miden distinto, y en E miden igual. Retirarlos solo si una prueba lo confirma.
-- [ ] Retirar el arte antiguo de `public/` tras comprobar que nada lo usa. **Es un borrado: se te enseña la lista antes.**
+- [x] Retirar el arte antiguo de `public/` tras comprobar que nada lo usa. **Es un borrado: se te enseña la lista antes.**
 - [x] Reescribir `check-site-surfaces.mjs` para E (9.640 líneas, con 95 menciones a los decks). Conservar las familias que siguen teniendo sentido: contraste, texto al 200 %, sin desbordes.
 - [x] Actualizar `DESIGN.md`, `PRODUCT.md`, `CLAUDE.md` §4-5 y las reglas 4 y 6 de `RULES.md`; imagen social (`opengraph-image.tsx`).
 
@@ -128,7 +128,7 @@ Una por commit, en este orden. Cada una sustituye a la anterior y borra su rama 
 
 ### Fase 6 · Verificación y salida
 
-- [ ] `pnpm run ci`, `pnpm build` y `pnpm measure:js`, con censos win32 y linux resellados.
+- [x] `pnpm run ci`, `pnpm build` y `pnpm measure:js`, con censos win32 y linux resellados.
 - [ ] LCP <2,5 s en perfil móvil lento, los dos temas.
 - [ ] Chrome, Firefox y Safari; un móvil físico; lector de pantalla. Lo que requiera tu equipo se anota en `docs/qa-3d-pendiente.md`.
 - [ ] Sin JavaScript: contenido y navegación completos.
