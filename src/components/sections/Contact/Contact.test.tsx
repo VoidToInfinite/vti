@@ -28,6 +28,7 @@ import {
   MESSAGE_WARN,
   buildMailtoUrl,
   exceedsMailtoBudget,
+  messageLimit,
 } from "./ContactForm";
 import { themes } from "@/theme/themes";
 import { motion } from "@/theme/tokens/motion";
@@ -198,6 +199,21 @@ describe("Contact", () => {
     });
     expect(region).toHaveAccessibleName();
     expect(region).toHaveAttribute("id", "contact");
+  });
+
+  it("en escritorio el titular no parte «Construyamos», más ancha que su columna", () => {
+    renderWithProviders(<Contact />);
+    const [clase] = [
+      ...(document.getElementById("contact-title")?.classList ?? []),
+    ].slice(-1);
+    const reglas = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .map((rule) => rule.cssText)
+      .filter(
+        (css) =>
+          css.startsWith("@media (min-width: 64em)") && css.includes(clase),
+      );
+    expect(reglas.join("\n")).toMatch(/overflow-wrap: normal/);
   });
 
   it("en ingles renderiza la copia inglesa, no la espanola (mitad del contrato de paridad)", async () => {
@@ -2067,6 +2083,21 @@ describe("ola P: el mensaje que no cabe en el mailto no rompe el correo, abre el
       ).toBeGreaterThan(MAILTO_URL_MAX);
       // ...y aun asi el predicado lo caza.
       expect(exceedsMailtoBudget(caro, url)).toBe(true);
+    });
+
+    it("el limite que enseña el contador baja con lo que ocupa el texto en el enlace", () => {
+      const caro = mensajeDe("é", 400);
+      expect(messageLimit(caro, urlDe(caro, CORREO))).toBeLessThan(400);
+      const justo = mensajeDe("é", 200);
+      const tope = messageLimit(justo, urlDe(justo, CORREO));
+      const enElTope = mensajeDe("é", tope);
+      const pasado = mensajeDe("é", tope + 1);
+      expect(exceedsMailtoBudget(enElTope, urlDe(enElTope, CORREO))).toBe(
+        false,
+      );
+      expect(exceedsMailtoBudget(pasado, urlDe(pasado, CORREO))).toBe(true);
+      const barato = mensajeDe("a", 400);
+      expect(messageLimit(barato, urlDe(barato, CORREO))).toBe(MESSAGE_MAX);
     });
 
     it("la banda de aviso se deriva del umbral, no se declara aparte", () => {

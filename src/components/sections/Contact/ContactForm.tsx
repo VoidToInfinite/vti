@@ -147,12 +147,25 @@ const MESSAGE_ERROR_ID = `${MESSAGE_FIELD_ID}-error`;
 const MESSAGE_COUNTER_ID = `${MESSAGE_FIELD_ID}-counter`;
 export const MAILTO_URL_MAX = 2083;
 export const MESSAGE_MAX = 1200;
-export const MESSAGE_WARN = Math.round(MESSAGE_MAX * 0.85);
+const WARN_FRACTION = 0.85;
+export const MESSAGE_WARN = Math.round(MESSAGE_MAX * WARN_FRACTION);
 export function buildMailtoUrl(subject: string, body: string): string {
   return `${links.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 export function exceedsMailtoBudget(message: string, url: string): boolean {
   return message.length > MESSAGE_MAX || url.length > MAILTO_URL_MAX;
+}
+/**
+ * Caracteres que admite ESTE mensaje. Tildes y saltos de línea ocupan varios
+ * en el enlace, así que un texto con muchos topa antes de `MESSAGE_MAX`.
+ */
+export function messageLimit(message: string, url: string): number {
+  if (message === "") return MESSAGE_MAX;
+  const costPerCharacter = encodeURIComponent(message).length / message.length;
+  const remaining = Math.floor(
+    (MAILTO_URL_MAX - url.length) / costPerCharacter,
+  );
+  return Math.max(0, Math.min(MESSAGE_MAX, message.length + remaining));
 }
 /**
  * Abre el correo de quien escribe con el mensaje ya puesto. Nada sale por la
@@ -198,9 +211,10 @@ export function ContactForm(): ReactElement {
       : message.trim(),
   );
   const overBudget = exceedsMailtoBudget(message, mailtoUrl);
+  const limit = messageLimit(message, mailtoUrl);
   const counterState: CounterState = overBudget
     ? "over"
-    : message.length >= MESSAGE_WARN
+    : message.length >= Math.round(limit * WARN_FRACTION)
       ? "warn"
       : "idle";
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
@@ -345,7 +359,7 @@ export function ContactForm(): ReactElement {
         >
           {t("Home.contact.form.counter", {
             used: message.length,
-            max: MESSAGE_MAX,
+            max: limit,
           })}
         </ScCounter>
         <ScLiveRegion role="status">
