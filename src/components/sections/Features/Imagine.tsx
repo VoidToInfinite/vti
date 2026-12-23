@@ -98,10 +98,17 @@ const ScCopy = styled.div`
   max-width: 27em;
 `;
 
+/* La palabra mide 3,2 em: el tercer tope la mantiene dentro de los márgenes
+ * con el texto ampliado. Si aun así no cabe, se parte en vez de recortarse. */
 const ScWord = styled.h3`
   margin: 0 0 0 -0.03em;
-  font: 400 max(min(6rem, 27vw), calc(216 * var(--s))) / 1.15 ${type.fontPrint};
-  white-space: nowrap;
+  font: 400
+    max(min(6rem, 27vw, (100vw - 2 * var(--m)) / 3.22), calc(216 * var(--s))) /
+    1.15 ${type.fontPrint};
+
+  @media (min-width: 64em) {
+    white-space: nowrap;
+  }
 `;
 
 const ScInks = styled.ul`

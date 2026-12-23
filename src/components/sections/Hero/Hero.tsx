@@ -102,13 +102,16 @@ const ScTitle = styled.h1`
   text-align: center;
 `;
 
+/* `top` es el centro de la palabra: así el interlineado que ponga el lector
+ * no la baja hasta el papel rasgado. */
 const ScWord = styled.span`
   position: absolute;
   width: calc(524 * var(--s));
+  transform: translateY(-50%);
 `;
 
 const ScVoid = styled(ScWord)`
-  top: calc(44 * var(--s));
+  top: calc(142 * var(--s));
   left: 0;
   color: ${materia.ink};
   font: 800 calc(196 * var(--s)) / 1 ${type.fontPaper};
@@ -116,21 +119,32 @@ const ScVoid = styled(ScWord)`
 `;
 
 const ScTo = styled(ScWord)`
-  top: calc(57 * var(--s));
+  top: calc(146.7 * var(--s));
   left: calc(524 * var(--s));
   width: calc(392 * var(--s));
   color: ${materiaInk.bone};
   font: 400 calc(156 * var(--s)) / 1.15 ${type.fontPrint};
 `;
 
+/* Con el espaciado de texto ampliado (WCAG 1.4.12) la palabra desborda su
+ * banda. Los dos huecos elásticos la centran mientras cabe; cuando no, crece
+ * hacia la izquierda, donde hay sitio, y no pierde la última letra. */
 const ScInfinite = styled(ScWord)`
-  top: calc(67 * var(--s));
+  display: flex;
+  justify-content: flex-end;
+  top: calc(161 * var(--s));
   left: calc(924 * var(--s));
   width: calc(516 * var(--s));
   color: ${materiaInk.cream};
   font: 400 calc(188 * var(--s)) / 1 ${type.fontPixel};
   --q: calc(4 * var(--s));
   ${pixelShadow}
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+  }
 `;
 
 export function Hero(): ReactElement {

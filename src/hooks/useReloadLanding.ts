@@ -128,10 +128,14 @@ import {
  *    el tipo no se puede leer, no se restituye -- ante la duda, la que manda
  *    es la carga nueva. ESTA CONDICIÓN NO BASTA POR SÍ SOLA, y el porqué está
  *    medido más abajo ("La navegación de cliente").
- * 2. **Solo si la URL NO trae fragmento.** Ese caso ya es entero de
- *    `useFragmentLanding.ts`, y los dos peleándose por el mismo scroll darían
- *    el peor resultado posible: el destino de la URL es lo que la persona
- *    pidió explícitamente, la posición guardada solo lo que había antes.
+ * 2. **Con fragmento en la URL, solo si hay Navigation API.** Al recargar
+ *    `/#story` la persona sigue leyendo donde estaba, no vuelve a pedir la
+ *    sección (crítica #26). La ranura es de ESTA entrada del historial, así
+ *    que un enlace nuevo a `/#contact` no encuentra nada y aterriza en su
+ *    destino. `useFragmentLanding.ts` corrige en el mismo frame y va antes en
+ *    `HomeSections.tsx`: la posición guardada se aplica después y gana.
+ *    shortcut: sin Navigation API no se distingue una entrada de otra y manda
+ *    el fragmento; se podrá retirar cuando todos los navegadores la traigan.
  * 3. **Solo si el `pathname` guardado es el de ahora.** La posición de la
  *    portada en castellano no dice nada sobre `/en` ni sobre una legal.
  *
@@ -526,7 +530,7 @@ function resolveRestorablePosition(): StoredReadingPosition | null {
   if (stored === null) return null;
 
   if (!isResumedNavigation()) return null;
-  if (window.location.hash !== "") return null;
+  if (window.location.hash !== "" && currentEntryKey() === null) return null;
   return stored.pathname === window.location.pathname ? stored : null;
 }
 

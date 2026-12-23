@@ -34,4 +34,11 @@ describe("Hero", () => {
       }
     },
   );
+
+  it("«Infinite» crece hacia la izquierda si el lector amplía el espaciado", () => {
+    renderWithProviders(<Hero />);
+    const style = getComputedStyle(screen.getByText("Infinite"));
+    expect(style.display).toBe("flex");
+    expect(style.justifyContent).toBe("flex-end");
+  });
 });

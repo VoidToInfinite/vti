@@ -465,12 +465,36 @@ describe("useReloadLanding: cuándo se restituye", () => {
   });
 
   /*
-   * CANDADO (d). El destino de la URL es lo que la persona pidió
-   * explícitamente; la posición guardada, solo lo que había antes. Ese caso es
-   * entero de `useFragmentLanding`, y los dos hooks tirando del mismo scroll
-   * en el mismo frame darían el peor resultado posible.
+   * CANDADO (d). Recargar `/#features` a media lectura devuelve a la lectura,
+   * no al principio de la sección (crítica #26).
    */
-  it("con un fragmento en la URL se inhibe entero: ese caso es de useFragmentLanding", () => {
+  it("con un fragmento en la URL restituye la ranura de su entrada, y solo esa", () => {
+    vi.stubGlobal("navigation", { currentEntry: { key: "A" } });
+    setNavigationType("reload");
+    window.location.hash = "#features";
+    seedStoredPosition({ A: { pathname: "/", scrollY: 5000, anchor: null } });
+
+    const { unmount } = renderWithBranch("dark");
+    flushFrame();
+    flushFrame();
+
+    expect(scrollToMock).toHaveBeenCalledExactlyOnceWith({
+      top: 5000,
+      behavior: "instant",
+    });
+
+    unmount();
+    resetReadingRestorationForTests();
+    scrollToMock.mockClear();
+    seedStoredPosition({ B: { pathname: "/", scrollY: 5000, anchor: null } });
+    renderWithBranch("dark");
+    flushFrame();
+    flushFrame();
+
+    expect(scrollToMock).not.toHaveBeenCalled();
+  });
+
+  it("con un fragmento y sin Navigation API manda el fragmento", () => {
     setNavigationType("reload");
     window.location.hash = "#features";
     seedStoredPosition(SAVED_POSITION);
