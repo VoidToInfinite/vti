@@ -15,17 +15,18 @@ import { oddHour } from "./aboutHour";
 /** Lo que ocupa la barra flotante por encima del cartel. */
 const BAR = "calc(var(--nav-height) + var(--nav-gap))";
 
-/** Campo azul del cartel; de noche baja para no deslumbrar. */
+/** Campo azul del cartel. El tono por tema llega en `--field`: un selector de
+ *  tema aquí no casaría dentro de `oddHour`, que ya empieza por `:root`. */
 const blueField = css`
-  background: ${materiaInk.blue} ${grain};
+  background: var(--field) ${grain};
   color: ${materiaInk.cream};
+`;
 
-  :root[data-theme="dark"] & {
-    background-color: color-mix(
-      in srgb,
-      ${materiaInk.blue} 55%,
-      ${materia.canvas}
-    );
+/** Con colores forzados cada línea lleva una placa opaca del alto de la letra:
+ *  con el interlineado del cartel taparía el texto vecino. */
+const clearPlates = css`
+  @media (forced-colors: active) {
+    line-height: normal;
   }
 `;
 
@@ -51,6 +52,8 @@ const outline = [
  * también al alto (`--s`), para que el cartel entre entero en la pantalla.
  */
 const ScPoster = styled.section`
+  --field: ${materiaInk.blue};
+
   position: relative;
   isolation: isolate;
   display: grid;
@@ -68,6 +71,11 @@ const ScPoster = styled.section`
   line-height: 1.5;
   hyphens: manual;
   ${skinImage("papel")}
+
+  /* De noche el azul baja para no deslumbrar. */
+  :root[data-theme="dark"] & {
+    --field: color-mix(in srgb, ${materiaInk.blue} 55%, ${materia.canvas});
+  }
 
   p {
     max-width: 34em;
@@ -103,6 +111,7 @@ const ScTitle = styled.h1`
   padding: ${BAR} var(--m) ${space[4]};
   font: 400 ${type.canvas.posterLead} / 1.15 ${type.fontPrint};
   overflow-wrap: normal;
+  ${clearPlates}
 
   ${oddHour} {
     justify-content: space-between;
@@ -128,6 +137,7 @@ const ScName = styled.span`
   font-size: ${type.canvas.posterName};
   line-height: 1.05;
   white-space: nowrap;
+  ${clearPlates}
 
   ${medium} {
     width: min-content;

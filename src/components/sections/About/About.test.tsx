@@ -201,6 +201,39 @@ describe("About", () => {
     });
   });
 
+  /* Una regla por tema anidada en la de la hora pide un `:root` dentro de otro
+     y no casa nunca: así salió el campo azul partido en dos tonos. */
+  it("ningún selector exige un :root dentro de otro", () => {
+    renderWithProviders(<About />);
+    const nested = allRules()
+      .map((rule) => rule.selectorText)
+      .filter((selector) =>
+        selector.split(",").some((part) => part.split(":root").length > 2),
+      );
+    expect(nested).toEqual([]);
+  });
+
+  it("con colores forzados las líneas del título no se pisan", () => {
+    renderWithProviders(<About />);
+    const forced = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .filter(
+        (rule): rule is CSSMediaRule =>
+          rule instanceof CSSMediaRule &&
+          rule.media.mediaText.includes("forced-colors: active"),
+      )
+      .flatMap((rule) => [...rule.cssRules] as CSSStyleRule[]);
+    const title = screen.getByRole("heading", { level: 1 });
+
+    for (const element of [title, title.lastElementChild as Element]) {
+      expect(
+        forced
+          .filter((rule) => element.matches(rule.selectorText))
+          .map((rule) => rule.style.getPropertyValue("line-height")),
+      ).toContain("normal");
+    }
+  });
+
   it("el bloque existe completo en los dos idiomas", async () => {
     const claves = Object.keys(esHome.Home.about) as Array<
       keyof typeof esHome.Home.about
