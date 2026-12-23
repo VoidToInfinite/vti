@@ -2,7 +2,8 @@
 /**
  * Contraste WCAG 1.4.3 del texto de la home, sobre lo que de verdad tiene
  * detrás: papel, ilustración o la barra de cristal (cada 150 px de scroll, con
- * movimiento reducido). No mira iconos ni letra ampliada.
+ * movimiento reducido). No mira iconos ni letra ampliada, ni el texto de la
+ * página mientras pasa por debajo de la barra: ahí lo oculta para medir la barra.
  *
  *   node scripts/check-text-contrast.mjs            comprueba (sin navegador)
  *   node scripts/check-text-contrast.mjs --update --base=http://localhost:4173
