@@ -216,16 +216,12 @@ export function NotFoundContent(): ReactElement {
           correccion arreglo. Mismo camino que LegalHeader/LegalDocument:
           `routePath` + `navLocale`, sin literales "/en".
 
-          NO lleva `prefetch={false}` como los otros seis <Link> del sitio, y
-          no por olvido: `ButtonProps` extiende `ButtonHTMLAttributes`, que no
-          conoce esa prop, asi que pasarla es error de tipos aunque el
-          `...rest` la reenviaria bien en runtime. Cerrarlo exige tipado
-          polimorfico real en `Button` (as={ElementType} con las props del
-          elemento destino), refactor del primitivo que no cabe en esta ola.
-          Coste de dejarlo: una peticion 404 de prefetch RSC por visita a una
-          404 -- la pagina menos visitada del sitio. */}
+          Sin precarga, como los demás <Link>: en el export estático pide
+          un fichero que no existe. Va por spread porque `ButtonProps` no
+          conoce la prop. */}
       <Button
         as={Link}
+        {...{ prefetch: false }}
         size="lg"
         href={routePath("home", navLocale(i18n.language))}
       >
