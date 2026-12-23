@@ -11,6 +11,8 @@ import { NAV_GROUPS } from "@/config/navigation";
  * asoma: con Viaje ocupando el 72 % de la pantalla se encendía Características
  * por un filo (crítica externa #10). Si el centro cae en un hueco, gana la que
  * más superficie enseña; en los empates, la de abajo, que es la que entra.
+ * Una sección que empieza justo bajo la barra gana siempre: es donde deja un
+ * enlace, y Historia es más corta que media pantalla.
  * Mientras el centro sigue en el hero no hay ninguna activa, ni arriba del todo
  * aunque el hero sea más bajo que media pantalla (móvil).
  *
@@ -36,10 +38,14 @@ function resolveActiveKey(): string | null {
   let dominant: string | null = null;
   let largestOverlap = 0;
   let reachedFirst = false;
+  const landing =
+    parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
+    0;
 
   for (const id of ACTIVE_SECTION_IDS) {
     const rect = document.getElementById(id)?.getBoundingClientRect();
     if (!rect || rect.top >= viewport || rect.bottom <= 0) continue;
+    if (rect.top >= 0 && rect.top <= landing + 1) return id;
     if (rect.top <= reference) reachedFirst = true;
     if (rect.top <= reference && reference < rect.bottom) containing = id;
     const overlap = Math.min(rect.bottom, viewport) - Math.max(rect.top, 0);

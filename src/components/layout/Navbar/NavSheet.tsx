@@ -26,7 +26,7 @@ import {
 } from "@/config/navigation";
 import { useActiveSectionKey } from "@/hooks/useActiveSection";
 import { OVERLAY, PRESS } from "@/motion/vocabulary";
-import { focusNavAnchorTarget } from "./navAnchorFocus";
+import { focusNavAnchorTarget, navLinkProps } from "./navAnchorFocus";
 
 /*
  * HOJA DE NAVEGACIÓN MÓVIL (Task 10 de la auditoría premium; spec del vault
@@ -1791,6 +1791,7 @@ function NavSheetGroup({
           ) : (
             <li key={item.key}>
               <ScSheetRow
+                {...navLinkProps(item)}
                 href={item.href}
                 onClick={() => handleRowActivate(item)}
                 /* Mismo criterio que ScNavPanelLink en Navbar.tsx (ver su

@@ -77,6 +77,19 @@ describe("useActiveSectionKey", () => {
     expect(result.current).toBe("journey");
   });
 
+  it("una sección corta colocada bajo la barra gana a la que contiene el centro", () => {
+    vi.spyOn(window, "getComputedStyle").mockReturnValue({
+      scrollPaddingTop: "80px",
+    } as CSSStyleDeclaration);
+    place({ story: [80, 422], features: [422, 3000] });
+    const { result } = renderHook(() => useActiveSectionKey());
+    expect(result.current).toBe("story");
+
+    moveTo({ story: [-1, 341], features: [341, 2919] });
+    expect(result.current).toBe("features");
+    vi.restoreAllMocks();
+  });
+
   it("vuelve a null cuando ninguna sección está en pantalla, también con resize", () => {
     place({ contact: [0, 900] });
     const { result } = renderHook(() => useActiveSectionKey());

@@ -6,7 +6,10 @@ import { useTranslation } from "react-i18next";
 import styled, { css } from "styled-components";
 import { backToTopClearance } from "@/components/layout/BackToTop/BackToTop";
 import { BrandName } from "@/components/layout/Brand/BrandName";
-import { focusNavAnchorTarget } from "@/components/layout/Navbar/navAnchorFocus";
+import {
+  focusNavAnchorTarget,
+  navLinkProps,
+} from "@/components/layout/Navbar/navAnchorFocus";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { Typography } from "@/components/ui/Typography/Typography";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
@@ -352,25 +355,16 @@ const ScBottomBar = styled.div`
   padding-bottom: ${({ theme }) => backToTopClearance(theme)};
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: ${({ theme }) => theme.data.space[3]};
-  text-align: center;
 
   @media ${({ theme }) => theme.data.breakPoint.md} {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
     /*
-     * DESDE md VUELVE AL RELLENO DE SIEMPRE, y no es una excepción cosmética:
-     * el solape solo existe cuando la barra está CENTRADA. Con align-items:
-     * flex-start (justo arriba) sus dos filas se alinean al borde izquierdo y
-     * el botón vive en el derecho del viewport, así que no hay nada bajo él que
-     * reservar -- y reservarlo igualmente añadiría vacío al final de cada
-     * página en escritorio, que es un problema nuevo a cambio de ninguno
-     * resuelto.
+     * DESDE md VUELVE AL RELLENO DE SIEMPRE: con sitio de sobra, las filas
+     * quedan a la izquierda y el botón a la derecha. En móvil la reserva se
+     * mantiene, porque con la letra ampliada una fila llega hasta el botón.
      */
     padding-bottom: ${({ theme }) => theme.data.space[5]};
-    text-align: start;
   }
 
   position: relative;
@@ -380,7 +374,6 @@ const ScBottomBar = styled.div`
 const ScBottomLinks = styled.div`
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: ${({ theme }) => theme.data.space[4]};
 `;
 
@@ -475,6 +468,7 @@ export function Footer(): ReactElement {
                 ) : (
                   <ScFooterLink
                     key={item.key}
+                    {...navLinkProps(item)}
                     href={item.href}
                     /*
                      * Foco en el destino (crítica externa #9, punto 1). Hasta

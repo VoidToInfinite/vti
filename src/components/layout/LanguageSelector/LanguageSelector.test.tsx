@@ -1025,6 +1025,16 @@ describe("LanguageSelector", () => {
         replaceState.mockRestore();
       });
 
+      it("una fracción que cae fuera de la sección se ignora: manda el ancla", () => {
+        pathnameMock.current = ROUTES_BY_LOCALE.en.home;
+        llegarA("?read=9", "#journey");
+        act(() => {
+          flushFrame();
+          flushFrame();
+        });
+        expect(scrollToMock).not.toHaveBeenCalled();
+      });
+
       it("una fracción que no se puede interpretar se ignora, pero la instrucción se gasta igual", () => {
         const replaceState = replaceStateSpy();
         pathnameMock.current = ROUTES_BY_LOCALE.en.home;

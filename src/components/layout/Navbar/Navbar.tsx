@@ -34,7 +34,7 @@ import { useActiveSectionKey } from "@/hooks/useActiveSection";
 import { OVERLAY, PRESS } from "@/motion/vocabulary";
 import { materia } from "@/theme/tokens/materia";
 import { NavSheet, NavSheetTrigger, useNavSheet } from "./NavSheet";
-import { focusNavAnchorTarget } from "./navAnchorFocus";
+import { focusNavAnchorTarget, navLinkProps } from "./navAnchorFocus";
 import { NAVBAR_CONTAINER, NAVBAR_WIDE_QUERY } from "./navbarContainer";
 import { wide } from "@/theme/tokens/grid";
 
@@ -101,7 +101,7 @@ const ScNav = styled.nav`
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.data.space[2]}
-    ${({ theme }) => theme.data.space[4]};
+    min(${({ theme }) => theme.data.space[4]}, 2.5vw);
   container-type: inline-size;
   container-name: ${NAVBAR_CONTAINER};
   min-height: var(--nav-height);
@@ -113,41 +113,8 @@ const ScNav = styled.nav`
   }
 `;
 
-/*
- * BUG REAL encontrado al verificar el arreglo de tamano del Logo, no
- * hipotetico: color: theme.semantic.text es OBLIGATORIO aqui, no cosmetico.
- *
- * Logo.tsx pinta con `fill: currentColor` y no fija su propio `color` --
- * depende de heredarlo por CSS puro del ancestro mas cercano que lo declare.
- * Sin esta linea, ese ancestro era `body` (via GlobalStyles, `a { color:
- * inherit }` en cascada), y `body` resuelve su color contra el ThemeProvider
- * AMBIENTAL (raiz de la pagina), no contra `barTheme` (el tema oscuro que
- * este componente fuerza mientras la barra es transparente, ver el comentario
- * de barTheme mas abajo).
- *
- * Los dos temas coinciden salvo en UNA combinacion: tema ambiental CLARO +
- * barra sin scroll. Ahi `body` resuelve a oklch(0.32 0 286) (texto oscuro del
- * tema claro) mientras barTheme fuerza oscuro (blanco): el icono heredaba el
- * color equivocado y se leia casi invisible sobre el ojo negro del hero.
- * Verificado en navegador real, reproducido y confirmado con las cuatro
- * combinaciones tema x scroll.
- *
- * BrandName (el span de al lado) NO tenia este problema porque su propio
- * componente redeclara `color: theme.semantic.text` leyendo el contexto de
- * ESTE ThemeProvider -- un arreglo local a BrandName, no sistemico: cualquier
- * otro hijo que dependiera de currentColor (Logo, y cualquiera que se anada
- * despues) seguia expuesto. Fijar el color aqui, en el contenedor, cierra el
- * problema para todos los descendientes a la vez.
- *
- * `min-height: 44px` (auditoria premium 2026-08-08): en movil la marca es el
- * UNICO enlace de navegacion visible -- `ScNavLinks` solo pasa a flex desde
- * `md` (ver mas abajo) --, y medía 26px de alto (line-height del logo/nombre
- * sin ningun suelo propio), por debajo del área táctil mínima AA de 44px.
- * Mismo precedente literal que `ScNavTrigger` (más abajo) y
- * `ScLanguageButton` (`LanguageSelector.tsx`). `inline-flex` +
- * `align-items: center` ya centran el contenido: min-height solo agranda la
- * caja de clic, no cambia el aspecto visual del logo ni del nombre.
- */
+/* El logo pinta con `currentColor`, así que el color se fija aquí. `44px`:
+   mínimo táctil, y en móvil es el único enlace visible de la barra. */
 /*
  * `min-width: 0` + recorte del rotulo: la marca CEDE espacio antes que los
  * controles (critica externa #13, verificacion de la ola I).
@@ -212,7 +179,7 @@ const ScNav = styled.nav`
 const ScBrandLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  gap: ${({ theme }) => theme.data.space[2]};
+  gap: min(${({ theme }) => theme.data.space[2]}, 2.5vw);
   min-height: 44px;
   font-size: ${({ theme }) => theme.data.type.scale.wordmark.size};
   color: ${({ theme }) => theme.data.semantic.text};
@@ -225,7 +192,7 @@ const ScActions = styled.div`
   display: flex;
   align-items: center;
   flex: none;
-  gap: ${({ theme }) => theme.data.space[3]};
+  gap: min(${({ theme }) => theme.data.space[3]}, 2.5vw);
 `;
 
 /*
@@ -1184,6 +1151,7 @@ function NavMoreMenu({
                   ) : (
                     <li key={item.key}>
                       <ScNavPanelLink
+                        {...navLinkProps(item)}
                         href={item.href}
                         onClick={() => handleLinkActivate(item)}
                         /*
@@ -1466,6 +1434,7 @@ export function Navbar(): ReactElement {
             {barWideSections.map((item) => (
               <ScNavSectionLink
                 key={item.key}
+                {...navLinkProps(item)}
                 href={item.href}
                 data-wide-only
                 onClick={() => focusNavAnchorTarget(item)}

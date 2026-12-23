@@ -650,6 +650,11 @@ function readingOffsetScrollY(offset: ReadingOffset): number | null {
   const el = document.getElementById(offset.id);
   if (el === null) return null;
   const rect = el.getBoundingClientRect();
+  /* A más de una pantalla de la sección no hay lectura posible: la URL se
+     escribió a mano y vale el destino del ancla. */
+  if (Math.abs(offset.ratio) * rect.height > rect.height + window.innerHeight) {
+    return null;
+  }
   return readingOffsetTarget({
     sectionTopDoc: rect.top + window.scrollY,
     sectionHeight: rect.height,

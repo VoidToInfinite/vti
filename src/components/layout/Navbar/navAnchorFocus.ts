@@ -1,4 +1,12 @@
+import Link from "next/link";
 import type { NavItem } from "@/config/navigation";
+
+/** Una página del sitio se abre sin recargar el documento; un ancla, no. */
+export function navLinkProps(
+  item: NavItem,
+): { readonly as: typeof Link; readonly prefetch: false } | undefined {
+  return item.kind === "page" ? { as: Link, prefetch: false } : undefined;
+}
 
 /**
  * Foco en el destino de un ancla de navegación (crítica externa #8, punto 3).
@@ -119,7 +127,11 @@ export function navAnchorTargetId(item: NavItem): string | null {
  */
 export function focusNavAnchorTarget(item: NavItem): void {
   const id = navAnchorTargetId(item);
-  if (id === null) return;
+  if (id !== null) focusAnchorTarget(id);
+}
+
+/** Lo mismo por `id`, para quien llega a la sección sin pulsar un enlace. */
+export function focusAnchorTarget(id: string): void {
   const target = document.getElementById(id);
   if (target === null) return;
   if (!target.hasAttribute("tabindex")) {

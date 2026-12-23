@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { focusAnchorTarget } from "@/components/layout/Navbar/navAnchorFocus";
 import { useHistoryScrollRestoration } from "@/hooks/useHistoryScrollRestoration";
 
 /**
@@ -18,15 +19,29 @@ export function HistoryScrollRestoration(): null {
   const pathname: string | null = usePathname();
   useHistoryScrollRestoration(pathname ?? "");
 
-  /* El pie sobrevive al cambio de ruta y con él su foco: quien abre una legal
-     desde ahí con el teclado empezaría por el final de la página nueva. */
+  /* La barra y el pie sobreviven al cambio de ruta y con ellos su foco: quien
+     abre otra página desde ahí no sabría que ha cambiado, y desde el pie
+     empezaría por el final. La hoja del móvil se cierra y lo deja en `body`. */
   const previousPathname = useRef(pathname);
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
     if (window.location.hash !== "") return;
-    if (!document.activeElement?.closest("footer")) return;
+    const { activeElement, body } = document;
+    const stale =
+      activeElement === body || activeElement?.closest("header, footer");
+    if (!stale) return;
     document.getElementById("main")?.focus({ preventScroll: true });
   }, [pathname]);
+  /* Atrás y Adelante entre anclas devuelven la vista a su sección, pero no el
+     foco: el siguiente Tab salía de la sección que se acaba de dejar. */
+  useEffect(() => {
+    const followHash = (): void => {
+      if (window.location.pathname !== previousPathname.current) return;
+      focusAnchorTarget(window.location.hash.slice(1) || "main");
+    };
+    window.addEventListener("popstate", followHash);
+    return () => window.removeEventListener("popstate", followHash);
+  }, []);
   return null;
 }
