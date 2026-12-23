@@ -179,6 +179,7 @@ export const ScBackLink = styled(Link)`
 `;
 
 export const ScTitle = styled.h1`
+  font-family: ${({ theme }) => theme.data.type.fontPaper};
   margin: 0 0 ${({ theme }) => theme.data.space[2]};
   font-size: ${({ theme }) => theme.data.type.scale.h1.size};
   font-weight: ${({ theme }) => theme.data.type.scale.h1.weight};

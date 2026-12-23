@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Tear } from "@/components/scenes/materia/Layers";
 import {
+  hyphenated,
   pixelLabel,
   reading,
 } from "@/components/scenes/materia/materia.styles";
@@ -48,7 +49,7 @@ const ScTitle = styled.h2`
   font: 800 max(min(2.6rem, 12.4vw), calc(82 * var(--s))) / 1 ${type.fontPaper};
   letter-spacing: -0.035em;
   overflow-wrap: normal;
-  hyphens: manual;
+  ${hyphenated}
 `;
 
 const ScTitleLead = styled.span`

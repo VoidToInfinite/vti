@@ -6,7 +6,7 @@ import {
   driftBlock,
   drifts,
   reading,
-  skinImage,
+  tornSheet,
 } from "@/components/scenes/materia/materia.styles";
 import {
   ScPair,
@@ -28,6 +28,10 @@ const ScLearnPaper = styled(ScPaper)`
 const ScTitle = styled(ScPaperTitle)`
   color: ${materia.violet};
   font-size: max(2rem, calc(56 * var(--s)));
+
+  @media (max-width: 17em) {
+    font-size: max(${type.scale.body.size}, 13vw);
+  }
 `;
 
 const ScLearn = styled.article`
@@ -48,6 +52,10 @@ const ScWord = styled.h3`
   color: ${materia.ink};
   font: 800 max(min(5rem, 21vw), calc(176 * var(--s))) / 1 ${type.fontPaper};
   letter-spacing: -0.035em;
+
+  @media (max-width: 17em) {
+    font-size: max(${type.scale.body.size}, 18vw);
+  }
 `;
 
 const ScBody = styled.p`
@@ -60,13 +68,17 @@ const ScSheet = styled.div`
   max-width: max(34rem, calc(700 * var(--s)));
   margin: ${space[6]} calc(-1 * ${space[2]}) 0;
   padding: 11% 9% 12% 18%;
-  background-size: 100% 100%;
   color: ${materia.ink};
   font-family: ${type.fontPaper};
   font-weight: 500;
   line-height: 1.25;
   ${reading(23)}
-  ${skinImage("hoja")}
+  ${tornSheet(
+    "hoja",
+    "70 70 80 140",
+    "32px 32px 36px 63px",
+    "calc(61 * var(--s)) calc(61 * var(--s)) calc(70 * var(--s)) calc(122 * var(--s))",
+  )}
 
   li {
     padding: 0.55em 0 0.45em;
@@ -115,7 +127,7 @@ const ScNotes = styled.ul`
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (min-width: 64em) {
+  @media (min-width: 80em) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-inline: calc(-34 * var(--s));
   }
@@ -125,9 +137,14 @@ const ScNote = styled.li<{ $sheet: number }>`
   min-height: calc(343 * var(--s));
   margin-top: calc(var(--y) * var(--s));
   padding: 20% 17% 16% 14%;
-  background-size: 100% 100%;
   color: ${materia.ink};
-  ${({ $sheet }) => skinImage(`nota-${$sheet}`)}
+  ${({ $sheet }) =>
+    tornSheet(
+      `nota-${$sheet}`,
+      "72 60 60 60",
+      "50px 42px 42px",
+      "calc(63 * var(--s)) calc(52 * var(--s)) calc(52 * var(--s))",
+    )}
   ${drifts}
 `;
 

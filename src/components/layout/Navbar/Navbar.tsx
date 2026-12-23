@@ -35,7 +35,11 @@ import { NavSheet, NavSheetTrigger, useNavSheet } from "./NavSheet";
 import { focusNavAnchorTarget } from "./navAnchorFocus";
 import { NAVBAR_CONTAINER, NAVBAR_WIDE_QUERY } from "./navbarContainer";
 
-/** Barra flotante de cristal, igual arriba del todo que a media página. */
+/**
+ * Barra flotante de cristal, igual arriba del todo que a media página. Sin
+ * JavaScript vuelve al flujo, pero sigue posicionada: con `static` el cristal
+ * (`ScSurface`) se mediría contra la ventana y taparía la primera pantalla.
+ */
 const ScHeader = styled.header`
   position: fixed;
   top: calc(
@@ -56,7 +60,8 @@ const ScHeader = styled.header`
   }
 
   @media (scripting: none) {
-    position: static;
+    position: relative;
+    inset: auto;
   }
 `;
 
@@ -1313,6 +1318,39 @@ export function Navbar(): ReactElement {
       document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [moreOpen]);
+
+  /*
+   * Al estrecharse la ventana, el bloque de enlaces deja de pintarse. Si el
+   * foco estaba dentro caería en `<body>`: pasa a la hamburguesa. Se guarda
+   * el último foco porque el navegador ya lo ha soltado cuando avisa.
+   */
+  const { desktopMediaQuery, triggerRef } = sheet;
+  useEffect(() => {
+    let query: MediaQueryList;
+    try {
+      query = window.matchMedia(desktopMediaQuery);
+    } catch {
+      return;
+    }
+    let lastFocused: EventTarget | null = document.activeElement;
+    const handleFocus = (event: globalThis.FocusEvent): void => {
+      lastFocused = event.target;
+    };
+    const handleChange = (event: MediaQueryListEvent): void => {
+      if (event.matches || !(lastFocused instanceof Node)) return;
+      if (!navLinksRef.current?.contains(lastFocused)) return;
+      setMoreOpen(false);
+      triggerRef.current
+        ?.querySelector("button")
+        ?.focus({ preventScroll: true });
+    };
+    document.addEventListener("focusin", handleFocus);
+    query.addEventListener("change", handleChange);
+    return () => {
+      document.removeEventListener("focusin", handleFocus);
+      query.removeEventListener("change", handleChange);
+    };
+  }, [desktopMediaQuery, triggerRef]);
 
   return (
     <>

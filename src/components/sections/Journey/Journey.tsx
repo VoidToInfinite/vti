@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { place } from "@/components/scenes/materia/Layers";
 import {
+  hyphenated,
   pixelBox,
   pixelLabel,
   reading,
@@ -24,7 +25,7 @@ const ScJourney = styled.section`
   background-position: top;
   background-size: calc(1440 * var(--u)) auto;
   background-repeat: repeat-x;
-  hyphens: manual;
+  ${hyphenated}
   image-rendering: pixelated;
   line-height: 1.6;
   ${reading(18)}

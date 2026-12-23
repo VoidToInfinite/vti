@@ -413,7 +413,7 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   ::placeholder {
-    color: unset;
+    color: ${({ theme }) => theme.data.semantic.textMuted};
   }
 
   :where([hidden]) {

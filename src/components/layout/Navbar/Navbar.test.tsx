@@ -3478,6 +3478,7 @@ describe("Navbar", () => {
          *  Y despacha el `change` del CSSOM, en ese orden (un consumidor puede
          *  releer la consulta dentro de su propio manejador). */
         readonly cruzarAEscritorio: () => void;
+        readonly cruzarAMovil: () => void;
         /** Cadenas que el árbol pasó a `matchMedia`, en orden. */
         readonly consultas: () => readonly string[];
         /** Cuántos oyentes del breakpoint se han retirado de verdad. */
@@ -3530,6 +3531,14 @@ describe("Navbar", () => {
             act(() => {
               oyentes.forEach((cb) => {
                 cb({ matches: true, media: MD } as MediaQueryListEvent);
+              });
+            });
+          },
+          cruzarAMovil: (): void => {
+            escritorio = false;
+            act(() => {
+              oyentes.forEach((cb) => {
+                cb({ matches: false, media: MD } as MediaQueryListEvent);
               });
             });
           },
@@ -3634,6 +3643,23 @@ describe("Navbar", () => {
        *     cabecera inerte al recibir el foco: en un navegador real el foco se
        *     habría perdido: expected true to be false // Object.is equality
        */
+      it("al estrecharse con el foco en «Más», pasa a la hamburguesa; con el foco fuera, no se mueve", () => {
+        const ancho = stubMatchMediaConAncho();
+        const { container } = renderNavbar();
+        const mas = getMasEscritorio(container);
+
+        act(() => mas.focus());
+        // El navegador suelta el foco de lo que deja de pintarse antes de avisar.
+        act(() => mas.blur());
+        ancho.cruzarAMovil();
+        expect(document.activeElement).toBe(getSheetTrigger());
+
+        const fuera = container.querySelector<HTMLElement>("header a");
+        act(() => fuera?.focus());
+        ancho.cruzarAMovil();
+        expect(document.activeElement).toBe(fuera);
+      });
+
       it("el foco no se queda en un nodo inerte ni en <body>: pasa al disparador de escritorio", () => {
         const ancho = stubMatchMediaConAncho();
         const { container } = renderNavbar();
@@ -4113,7 +4139,7 @@ describe("crítica externa #17: sin JavaScript la cabecera sigue navegando en m�
     }
   });
 
-  it("sin JavaScript la cabecera vuelve al flujo", () => {
+  it("sin JavaScript la cabecera vuelve al flujo sin soltar su cristal", () => {
     const { container } = renderNavbar();
     const reglas = allCssRules();
 
@@ -4121,9 +4147,9 @@ describe("crítica externa #17: sin JavaScript la cabecera sigue navegando en m�
     const claseHeader = claseDe(header, reglas);
     expect(
       enMedia(reglas, MEDIA_SIN_JS_17, claseHeader).some((r) =>
-        /position:\s*static/.test(r),
+        /position:\s*relative/.test(r),
       ),
-      "sin JavaScript la cabecera sigue fija tapando el contenido",
+      "fija tapa el contenido al bajar; static deja el cristal sin ancla y tapa la primera pantalla",
     ).toBe(true);
   });
 

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Layers, place, Tear } from "@/components/scenes/materia/Layers";
 import {
+  hyphenated,
   driftBlock,
   drifts,
   pixelBox,
@@ -28,7 +29,7 @@ const ScLevel = styled.article`
   z-index: 2;
   padding: calc(${space[9]} + 40 * var(--s)) var(--m) calc(690 * var(--u));
   background: ${materia.sky};
-  hyphens: manual;
+  ${hyphenated}
   line-height: 1.6;
   ${reading(18)}
   ${driftBlock}
@@ -104,7 +105,7 @@ const ScWord = styled.h3`
 
   margin: 0;
   color: ${materiaInk.cream};
-  font: 400 max(7.5rem, calc(250 * var(--s))) / 1 ${type.fontPixel};
+  font: 400 max(min(7.5rem, 32vw), calc(250 * var(--s))) / 1 ${type.fontPixel};
   ${pixelShadow}
 `;
 

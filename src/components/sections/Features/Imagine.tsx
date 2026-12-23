@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { Layers, place, Tear } from "@/components/scenes/materia/Layers";
 import {
+  hyphenated,
   driftBlock,
   drifts,
   grain,
@@ -27,7 +28,7 @@ const ScPrint = styled.div`
   isolation: isolate;
   overflow-x: clip;
   color: ${materia.ink};
-  hyphens: manual;
+  ${hyphenated}
 `;
 
 const ScImagine = styled.article`

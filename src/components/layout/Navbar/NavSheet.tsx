@@ -1029,6 +1029,8 @@ function desktopNavEntry(triggerSlot: HTMLElement | null): HTMLElement | null {
  * normales.
  */
 export interface NavSheetController {
+  /** Umbral a partir del cual la barra muestra los enlaces y no la hoja. */
+  readonly desktopMediaQuery: string;
   readonly isOpen: boolean;
   readonly toggle: () => void;
   readonly close: () => void;
@@ -1622,6 +1624,7 @@ export function useNavSheet(): NavSheetController {
     sheetId,
     triggerRef,
     sheetRef,
+    desktopMediaQuery,
   };
 }
 

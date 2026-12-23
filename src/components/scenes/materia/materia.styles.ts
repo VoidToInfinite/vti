@@ -97,6 +97,39 @@ export function reading(px: number): RuleSet {
   `;
 }
 
+/**
+ * Hoja de papel rasgado. Va como `border-image` para que el borde conserve su
+ * grosor cuando la hoja crece con el texto; estirada entera, el rasgado
+ * invadía las últimas líneas al 200 %. Medidas: arriba, derecha, abajo,
+ * izquierda.
+ */
+export function tornSheet(
+  name: string,
+  slice: string,
+  narrow: string,
+  wide: string,
+): RuleSet {
+  return css`
+    border: 1px solid transparent;
+    ${skinImage(name, "border-image-source")}
+    border-image-slice: ${slice} fill;
+    border-image-width: ${narrow};
+
+    @media (min-width: 64em) {
+      border-image-width: ${wide};
+    }
+  `;
+}
+
+/** Con la letra muy ampliada en pantalla estrecha, parte con guion. */
+export const hyphenated = css`
+  hyphens: manual;
+
+  @media (max-width: 17em) {
+    hyphens: auto;
+  }
+`;
+
 /** Marco de cuadro de diálogo de videojuego. */
 export const pixelBox = css`
   border: 24px solid transparent;

@@ -1,6 +1,7 @@
 import { act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders, screen } from "@/test/test-utils";
+import { materia } from "@/theme/tokens/materia";
 import { BackToTop, BACK_TO_TOP_THRESHOLD_SCREENS } from "./BackToTop";
 
 /** Mismo patrón que Button.test.tsx/Navbar.test.tsx: lee el CSSOM real
@@ -391,5 +392,13 @@ describe("BackToTop", () => {
     expect(reglas.some((r) => r.includes("touch-action: manipulation"))).toBe(
       true,
     );
+  });
+
+  it("tiene fondo opaco propio, por encima del transparente de la variante ghost", () => {
+    setViewport(800, 5000);
+    renderWithMain();
+    const boton = screen.getByRole("button", { name: "Volver arriba" });
+
+    expect(getComputedStyle(boton).background).toContain(materia.solid);
   });
 });

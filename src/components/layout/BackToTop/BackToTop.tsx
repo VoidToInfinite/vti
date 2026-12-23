@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import styled, { type DefaultTheme } from "styled-components";
 import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { useScrolled } from "@/hooks/useScrolled";
+import { materia } from "@/theme/tokens/materia";
 
 /**
  * Umbral de aparición (Task 2 del brief): "~2 pantallas de scroll". Se
@@ -88,15 +89,9 @@ function IconArrowUp(): ReactElement {
 // viewport>; hasta que aterrice, `env()` sin ese meta resuelve siempre al
 // fallback, así que esta declaración es hoy un no-op preparado, no un
 // comportamiento nuevo).
-// Sin variant explícito: hereda el default de IconButton (ghost, que desde
-// la crítica #10 fija además el acento neutral internamente — la prop
-// `intent` se retiró por inalcanzable), el MISMO que ya usa ThemeToggle
-// para un control de utilidad flotante del sistema. Verificado en navegador real (frames
-// reales, playwright-cli): con box-shadow (elevation[3]) de por sí ya se
-// separa con claridad de cualquier fondo de sección, y un "solid/primary"
-// aquí competiría en peso visual con los CTA reales de la página (p. ej.
-// "Leer la historia" del hero) -- un atajo de utilidad no debe pesar lo
-// mismo que una llamada a la acción.
+// Fondo opaco propio: el botón flota sobre papel, tintas planas y pixel art, y
+// en transparente su icono se perdía sobre las láminas oscuras del tema claro
+// (1,08:1 de mediana, crítica #25). `&&` gana al `:hover` de la variante ghost.
 const ScBackToTop = styled(IconButton)`
   position: fixed;
   right: calc(
@@ -107,6 +102,14 @@ const ScBackToTop = styled(IconButton)`
   );
   z-index: ${({ theme }) => theme.data.zIndex.raised};
   box-shadow: ${({ theme }) => theme.data.elevation[3]};
+
+  && {
+    background: ${materia.solid};
+  }
+
+  &&:hover {
+    background: color-mix(in oklch, ${materia.ink} 12%, ${materia.solid});
+  }
 `;
 
 /**

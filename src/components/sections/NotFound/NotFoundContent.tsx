@@ -148,6 +148,10 @@ const ScMain = styled.main`
    reenvía `className` a `ScTypography` (`Typography.tsx`: el componente
    desestructura `className` y lo pasa explícito), así que esta capa solo
    añade el color, sin reimplementar tamaño/peso/interlineado. */
+const ScTitle = styled(Typography)`
+  font-family: ${({ theme }) => theme.data.type.fontPaper};
+`;
+
 const ScMessage = styled(Typography)`
   color: ${({ theme }) => theme.data.semantic.textMuted};
 `;
@@ -175,7 +179,7 @@ export function NotFoundContent(): ReactElement {
           `as` explícito -- `variant="h1"` ya resuelve por defecto al
           elemento `<h1>` real (`defaultElement`, `Typography.tsx`), mismo
           heading semántico que antes. */}
-      <Typography variant="h1">{t("notFound.title")}</Typography>
+      <ScTitle variant="h1">{t("notFound.title")}</ScTitle>
       <ScMessage variant="body">{t("notFound.message")}</ScMessage>
       {/*
        * Salida como ACCIÓN CLARA (Task 35, punto 1 del brief), no un enlace
