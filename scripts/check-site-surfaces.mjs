@@ -569,6 +569,13 @@ export const LEGAL_DOCS = [
  */
 export const HOME_DOC = { id: "home", es: "/", en: EN_PREFIX };
 
+/** «¿Que es VoidToInfinite?», en sus dos idiomas. */
+export const ABOUT_DOC = {
+    id: "about",
+    es: "/que-es",
+    en: `${EN_PREFIX}/what-is`,
+};
+
 /** Camino inexistente con el que se provoca la 404 en cada rama de idioma. */
 export const BROKEN_SEGMENT = "ruta-que-no-existe-candado-q2";
 
@@ -584,6 +591,18 @@ export const SURFACES = [
         path: HOME_DOC.en,
         locale: "en",
         kind: "home",
+    },
+    {
+        nombre: ABOUT_DOC.es,
+        path: ABOUT_DOC.es,
+        locale: "es",
+        kind: "about",
+    },
+    {
+        nombre: ABOUT_DOC.en,
+        path: ABOUT_DOC.en,
+        locale: "en",
+        kind: "about",
     },
     ...LEGAL_DOCS.flatMap((doc) => [
         { nombre: doc.es, path: doc.es, locale: "es", kind: "legal" },
@@ -6091,6 +6110,9 @@ export function gestosDeAtras(surface) {
     const avisoLegal = LEGAL_DOCS.find((d) => d.id === "legalNotice")[
         surface.locale
     ];
+    /* «¿Que es?» comparte raiz de documento con las legales: su salida es
+       blanda y mide el defecto. La de la 404 es dura y solo es control. */
+    const es404 = surface.kind === "notFound";
     return [
         {
             /* CONTROL POSITIVO: en la 404 el salto es una navegacion DURA
@@ -6105,8 +6127,8 @@ export function gestosDeAtras(surface) {
             ancla: `${surface.path}#main`,
             destino: avisoLegal,
             selectorDelDestino: `footer a[href="${avisoLegal}"]`,
-            naturaleza: "dura",
-            control: true,
+            naturaleza: es404 ? "dura" : "blanda",
+            control: es404,
             ...grande,
         },
     ];

@@ -207,7 +207,7 @@ import { EN_ROUTES, ROUTES, resolveRoute } from "@/config/site";
  *
  *   c. borrada la entrada de la portada inglesa de `SURFACES` (el script) --
  *
- *        AssertionError: el barrido ya no son las ocho superficies acordadas: si
+ *        AssertionError: el barrido ya no son las diez superficies acordadas: si
  *        el sitio gano o perdio una de verdad, actualiza SUPERFICIES_ESPERADAS a
  *        la vez que el script; si no, restaura la que falta: expected [ …(7) ]
  *        to deeply equal [ …(8) ]
@@ -454,9 +454,10 @@ const SCRIPT = readFileSync(RUTA_SCRIPT, "utf8");
  * significa "fuera del barrido": la portada entra como superficie propia, con su
  * kind, porque no es un documento legal y no comparte con ellos ni el indice
  * interno ni la forma. Lo que esta lista dice es de que grupo NO forma parte,
- * no si se recorre -- y el caso de abajo exige que se recorra.
+ * no si se recorre -- y el caso de abajo exige que se recorra. `about` entra por
+ * el mismo motivo el 2026-12-23, cuando dejo de ser un bloque de la portada.
  */
-const RUTAS_SIN_DOCUMENTO_LEGAL = new Set(["home"]);
+const RUTAS_SIN_DOCUMENTO_LEGAL = new Set(["home", "about"]);
 
 /** Los documentos legales que el sitio declara HOY, derivados de la fuente unica. */
 const IDS_LEGALES = Object.keys(ROUTES).filter(
@@ -481,6 +482,8 @@ const IDS_LEGALES = Object.keys(ROUTES).filter(
 const SUPERFICIES_ESPERADAS = [
     { path: "/", locale: "es", kind: "home" },
     { path: "/en", locale: "en", kind: "home" },
+    { path: "/que-es", locale: "es", kind: "about" },
+    { path: "/en/what-is", locale: "en", kind: "about" },
     { path: "/privacidad", locale: "es", kind: "legal" },
     { path: "/en/privacy", locale: "en", kind: "legal" },
     { path: "/aviso-legal", locale: "es", kind: "legal" },
@@ -760,7 +763,7 @@ describe("cobertura del candado de las superficies del sitio", () => {
                 locale: s.locale,
                 kind: s.kind,
             })),
-            `el barrido ya no son las ocho superficies acordadas: si el sitio ` +
+            `el barrido ya no son las diez superficies acordadas: si el sitio ` +
                 `gano o perdio una de verdad, actualiza SUPERFICIES_ESPERADAS a la ` +
                 `vez que el script; si no, restaura la que falta`,
         ).toEqual(SUPERFICIES_ESPERADAS);
@@ -1922,6 +1925,8 @@ describe("el idioma que cada superficie tiene que anunciar", () => {
         const ESPERADO_SIN_JS = {
             "/": "es",
             "/en": "en",
+            "/que-es": "es",
+            "/en/what-is": "en",
             "/privacidad": "es",
             "/en/privacy": "en",
             "/aviso-legal": "es",

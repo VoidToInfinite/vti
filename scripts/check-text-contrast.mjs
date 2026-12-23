@@ -2,7 +2,8 @@
 /**
  * Contraste WCAG 1.4.3 del texto, ejemplos de los campos incluidos, sobre lo
  * que de verdad tiene detrás: papel, ilustración o la barra de cristal (cada
- * 150 px de scroll). Alcance: las páginas y anchos de `SCOPE`, en los dos temas
+ * 150 px de scroll). `hours` repite la página a esas horas locales, porque
+ * `/que-es` cambia de composición con la hora. Alcance: las páginas y anchos de `SCOPE`, en los dos temas
  * y con movimiento reducido. No mira iconos, letra ampliada, menús abiertos,
  * errores del formulario ni el texto que pasa por debajo de la barra.
  *
@@ -34,6 +35,8 @@ const THEMES = {
 export const SCOPE = [
     { path: "/", widths: [375, 768, 1440] },
     { path: "/en", widths: [375, 1440] },
+    { path: "/que-es", widths: [375, 768, 1440], hours: [0, 1] },
+    { path: "/en/what-is", widths: [375, 1440], hours: [0, 1] },
     { path: "/privacidad", widths: [375, 1440] },
 ];
 
@@ -255,13 +258,16 @@ const HIDE_INK = `*, ::placeholder { color: transparent !important;
     text-shadow: none !important; text-decoration-color: transparent !important;
     transition: none !important; }`;
 
-async function measureCase(browser, base, { path, theme, width }) {
+async function measureCase(browser, base, { path, theme, width, hour }) {
     const context = await browser.newContext({
         viewport: { width, height: 900 },
         colorScheme: theme,
         reducedMotion: "reduce",
     });
     const page = await context.newPage();
+    await page.addInitScript((fixed) => {
+        Date.prototype.getHours = () => fixed;
+    }, hour);
     await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
     const height = await page.evaluate(
         () => document.documentElement.scrollHeight,
@@ -315,8 +321,10 @@ async function updateCensus(base) {
     const browser = await (await loadChromium()).launch({ channel: "chrome" });
     const inks = readInks();
     const cases = Object.keys(THEMES).flatMap((theme) =>
-        SCOPE.flatMap(({ path, widths }) =>
-            widths.map((width) => ({ path, theme, width })),
+        SCOPE.flatMap(({ path, widths, hours = [0] }) =>
+            widths.flatMap((width) =>
+                hours.map((hour) => ({ path, theme, width, hour })),
+            ),
         ),
     );
     const measured = [];
