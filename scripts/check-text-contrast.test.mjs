@@ -27,6 +27,7 @@ describe("contraste del texto de la home", () => {
             "features",
             "footer",
             "journey",
+            "legal",
             "section",
             "story",
         ];

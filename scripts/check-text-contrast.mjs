@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Contraste WCAG 1.4.3 del texto de la home, sobre lo que de verdad tiene
- * detrás: papel, ilustración o la barra de cristal (cada 150 px de scroll, con
- * movimiento reducido). No mira iconos ni letra ampliada, ni el texto de la
- * página mientras pasa por debajo de la barra: ahí lo oculta para medir la barra.
+ * Contraste WCAG 1.4.3 del texto, ejemplos de los campos incluidos, sobre lo
+ * que de verdad tiene detrás: papel, ilustración o la barra de cristal (cada
+ * 150 px de scroll). Alcance: las páginas y anchos de `SCOPE`, en los dos temas
+ * y con movimiento reducido. No mira iconos, letra ampliada, menús abiertos,
+ * errores del formulario ni el texto que pasa por debajo de la barra.
  *
  *   node scripts/check-text-contrast.mjs            comprueba (sin navegador)
  *   node scripts/check-text-contrast.mjs --update --base=http://localhost:4173
@@ -28,6 +29,16 @@ const THEMES = {
     light: ["materiaLight", "semanticLight"],
     dark: ["materiaDark", "semanticDark"],
 };
+
+/** Lo que mide `--update`. La portada inglesa cambia el largo de cada línea. */
+export const SCOPE = [
+    { path: "/", widths: [375, 768, 1440] },
+    { path: "/en", widths: [375, 1440] },
+    { path: "/privacidad", widths: [375, 1440] },
+];
+
+/** Páginas abiertas a la vez: más cargan la máquina sin acabar antes. */
+const PARALLEL = 4;
 
 export function thresholdFor(px, weight) {
     return px >= 24 || (px >= 18.66 && weight >= 700) ? 3 : 4.5;
@@ -108,6 +119,17 @@ function collectText() {
         pen.fillRect(0, 0, 1, 1);
         return [...pen.getImageData(0, 0, 1, 1).data];
     };
+    /** Fuera de la caja de un ancestro que recorta, el texto no se ve. */
+    const clipped = (element, rect) => {
+        for (let box = element; box; box = box.parentElement) {
+            if (getComputedStyle(box).overflowX === "visible") continue;
+            const { left, right } = box.getBoundingClientRect();
+            const seen =
+                Math.min(rect.right, right) - Math.max(rect.left, left);
+            if (seen < 3) return true;
+        }
+        return false;
+    };
     const pieces = [];
     const walker = document.createTreeWalker(
         document.body,
@@ -126,20 +148,23 @@ function collectText() {
         ) {
             continue;
         }
+        const zone = element.closest("header")
+            ? "barra"
+            : location.pathname.startsWith("/privacidad") &&
+                !element.closest("footer")
+              ? "legal"
+              : (element.closest("section[id]")?.id ??
+                element.closest("footer,section")?.tagName.toLowerCase() ??
+                "otra");
         const range = document.createRange();
         range.selectNodeContents(node);
         const shadows = style.textShadow.match(/oklch\([^)]+\)/g) ?? [];
         for (const rect of range.getClientRects()) {
             const offscreen = rect.right < 1 || rect.bottom + scrollY < 1;
             if (rect.width < 3 || rect.height < 6 || offscreen) continue;
+            if (clipped(element, rect)) continue;
             pieces.push({
-                zone: element.closest("header")
-                    ? "barra"
-                    : (element.closest("section[id]")?.id ??
-                      element
-                          .closest("footer,section")
-                          ?.tagName.toLowerCase() ??
-                      "otra"),
+                zone,
                 text: text.slice(0, 32),
                 color: style.color,
                 ink: rgb(style.color),
@@ -149,6 +174,20 @@ function collectText() {
                 box: [rect.x, rect.y + scrollY, rect.width, rect.height],
             });
         }
+    }
+    for (const field of document.querySelectorAll("[placeholder]")) {
+        const style = getComputedStyle(field, "::placeholder");
+        const rect = field.getBoundingClientRect();
+        pieces.push({
+            zone: field.closest("section[id]")?.id ?? "otra",
+            text: field.placeholder.slice(0, 32),
+            color: style.color,
+            ink: rgb(style.color),
+            outline: null,
+            px: parseFloat(style.fontSize),
+            weight: Number(style.fontWeight),
+            box: [rect.x, rect.y + scrollY, rect.width, rect.height],
+        });
     }
     return pieces;
 }
@@ -216,14 +255,14 @@ const HIDE_INK = `*, ::placeholder { color: transparent !important;
     text-shadow: none !important; text-decoration-color: transparent !important;
     transition: none !important; }`;
 
-async function measureCase(browser, base, theme, width) {
+async function measureCase(browser, base, { path, theme, width }) {
     const context = await browser.newContext({
         viewport: { width, height: 900 },
         colorScheme: theme,
         reducedMotion: "reduce",
     });
     const page = await context.newPage();
-    await page.goto(base, { waitUntil: "networkidle" });
+    await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
     const height = await page.evaluate(
         () => document.documentElement.scrollHeight,
     );
@@ -276,9 +315,17 @@ async function updateCensus(base) {
     const browser = await (await loadChromium()).launch({ channel: "chrome" });
     const inks = readInks();
     const cases = Object.keys(THEMES).flatMap((theme) =>
-        [375, 1440].map((width) => measureCase(browser, base, theme, width)),
+        SCOPE.flatMap(({ path, widths }) =>
+            widths.map((width) => ({ path, theme, width })),
+        ),
     );
-    const measured = (await Promise.all(cases)).flat();
+    const measured = [];
+    const worker = async () => {
+        for (let next = cases.pop(); next; next = cases.pop()) {
+            measured.push(...(await measureCase(browser, base, next)));
+        }
+    };
+    await Promise.all(Array.from({ length: PARALLEL }, worker));
     await browser.close();
 
     const worst = new Map();
@@ -343,6 +390,11 @@ if (
         );
     }
     const failed = rows.filter((row) => !row.ok).length;
-    console.log(`${rows.length} piezas, ${failed} por debajo de su umbral`);
+    const scope = SCOPE.map(
+        ({ path, widths }) => `${path} a ${widths.join(", ")} px`,
+    ).join("; ");
+    console.log(
+        `${failed} por debajo de su umbral, entre las ${rows.length} peores combinaciones de tema, zona y tinta medidas en ${scope}. Fuera del alcance: letra ampliada, menús abiertos y errores del formulario.`,
+    );
     process.exit(failed === 0 && rows.length > 0 ? 0 : 1);
 }

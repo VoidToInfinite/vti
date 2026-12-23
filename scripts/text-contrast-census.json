@@ -5,19 +5,19 @@
         "ink": "body",
         "px": 16,
         "weight": 400,
-        "surface": 0.00795,
+        "surface": 0.00804,
         "width": 375,
-        "text": "VoidToInfinite (también Void to "
+        "text": "Aquí se aprende y se experimenta"
     },
     {
         "theme": "dark",
         "zone": "about",
         "ink": "ink",
-        "px": 24,
+        "px": 34,
         "weight": 800,
         "surface": 0.00795,
-        "width": 375,
-        "text": "¿Qué es VoidToInfinite?"
+        "width": 1440,
+        "text": "What is VoidToInfinite?"
     },
     {
         "theme": "dark",
@@ -25,9 +25,9 @@
         "ink": "ink",
         "px": 14,
         "weight": 700,
-        "surface": 0.05912,
+        "surface": 0.06272,
         "width": 1440,
-        "text": "English"
+        "text": "Español"
     },
     {
         "theme": "dark",
@@ -55,19 +55,19 @@
         "ink": "body",
         "px": 16,
         "weight": 400,
-        "surface": 0.00795,
-        "width": 375,
-        "text": "¿Tienes una pregunta, una idea o"
+        "surface": 0.01356,
+        "width": 1440,
+        "text": "you@email.com"
     },
     {
         "theme": "dark",
         "zone": "contact",
         "ink": "ink",
-        "px": 41.6,
+        "px": 82,
         "weight": 800,
         "surface": 0.00795,
-        "width": 375,
-        "text": "Construyamos"
+        "width": 1440,
+        "text": "Let’s build"
     },
     {
         "theme": "dark",
@@ -75,9 +75,9 @@
         "ink": "ink",
         "px": 14,
         "weight": 600,
-        "surface": 0.00856,
-        "width": 375,
-        "text": "Tu mensaje"
+        "surface": 0.00874,
+        "width": 768,
+        "text": "Tu correo (opcional)"
     },
     {
         "theme": "dark",
@@ -86,8 +86,8 @@
         "px": 16,
         "weight": 600,
         "surface": 0.87424,
-        "width": 375,
-        "text": "Escríbeme"
+        "width": 1440,
+        "text": "Write to me"
     },
     {
         "theme": "dark",
@@ -95,19 +95,19 @@
         "ink": "textSubtle",
         "px": 14,
         "weight": 400,
-        "surface": 0.00795,
-        "width": 375,
-        "text": "Opcional: tu propia aplicación d"
+        "surface": 0.00874,
+        "width": 1440,
+        "text": "Optional: your own email app alr"
     },
     {
         "theme": "dark",
         "zone": "contact",
         "ink": "violet",
-        "px": 64.48,
+        "px": 127.1,
         "weight": 400,
         "surface": 0.00795,
-        "width": 375,
-        "text": "infinito."
+        "width": 1440,
+        "text": "infinite."
     },
     {
         "theme": "dark",
@@ -123,21 +123,21 @@
         "theme": "dark",
         "zone": "features",
         "ink": "bone",
-        "px": 41.15,
+        "px": 84.27,
         "weight": 400,
-        "surface": 0.11865,
-        "width": 375,
-        "text": "puede ser"
+        "surface": 0.12458,
+        "width": 768,
+        "text": "un nuevo comienzo"
     },
     {
         "theme": "dark",
         "zone": "features",
         "ink": "cream",
-        "px": 120,
+        "px": 250,
         "weight": 400,
         "surface": 0.00303,
-        "width": 375,
-        "text": "Juega",
+        "width": 1440,
+        "text": "Play",
         "outlined": true
     },
     {
@@ -158,17 +158,17 @@
         "weight": 500,
         "surface": 0.13468,
         "width": 1440,
-        "text": "Tus ideas merecen un lugar donde"
+        "text": "Your ideas deserve a place to li"
     },
     {
         "theme": "dark",
         "zone": "features",
         "ink": "violet",
-        "px": 23,
+        "px": 22,
         "weight": 700,
         "surface": 0.01871,
         "width": 1440,
-        "text": "Hablemos de aprender"
+        "text": "Let's talk about learning"
     },
     {
         "theme": "dark",
@@ -178,7 +178,7 @@
         "weight": 700,
         "surface": 0.01871,
         "width": 375,
-        "text": "Hablemos de aprender"
+        "text": "Let's talk about learning"
     },
     {
         "theme": "dark",
@@ -187,7 +187,7 @@
         "px": 14,
         "weight": 400,
         "surface": 0.00792,
-        "width": 375,
+        "width": 1440,
         "text": "Sigue siempre adelante."
     },
     {
@@ -197,38 +197,88 @@
         "px": 16,
         "weight": 700,
         "surface": 0.00792,
-        "width": 375,
+        "width": 1440,
         "text": "VoidToInfinite"
     },
     {
         "theme": "dark",
         "zone": "journey",
         "ink": "ink",
-        "px": 25.6,
+        "px": 30,
         "weight": 400,
         "surface": 0.01356,
-        "width": 375,
-        "text": "El destino no es el infinito. El"
+        "width": 1440,
+        "text": "The destination is not infinity."
     },
     {
         "theme": "dark",
         "zone": "journey",
         "ink": "ink",
-        "px": 16,
+        "px": 18,
         "weight": 400,
         "surface": 0.01356,
-        "width": 375,
-        "text": "Cada descubrimiento crea una pre"
+        "width": 1440,
+        "text": "Every discovery creates a new qu"
     },
     {
         "theme": "dark",
         "zone": "journey",
         "ink": "violet",
-        "px": 51.2,
+        "px": 86,
         "weight": 400,
         "surface": 0.01356,
-        "width": 375,
-        "text": "Tu viaje no tiene un último paso"
+        "width": 1440,
+        "text": "Your journey has no final step."
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Volver al inicio"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 40,
+        "weight": 700,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Política de privacidad"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Esta política sigue el modelo de"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "textSubtle",
+        "px": 12,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "Qué se guarda en tu equipo (alma"
+    },
+    {
+        "theme": "dark",
+        "zone": "legal",
+        "ink": "violet",
+        "px": 16,
+        "weight": 400,
+        "surface": 0.00792,
+        "width": 1440,
+        "text": "hello@voidtoinfinite.com"
     },
     {
         "theme": "dark",
@@ -244,10 +294,10 @@
         "theme": "dark",
         "zone": "section",
         "ink": "cream",
-        "px": 48.96,
+        "px": 188,
         "weight": 400,
         "surface": 0.00303,
-        "width": 375,
+        "width": 1440,
         "text": "Infinite",
         "outlined": true
     },
@@ -269,17 +319,17 @@
         "weight": 400,
         "surface": 0.00802,
         "width": 375,
-        "text": "VoidToInfinite es un proyecto do"
+        "text": "VoidToInfinite is a project wher"
     },
     {
         "theme": "dark",
         "zone": "story",
         "ink": "ink",
-        "px": 40,
+        "px": 86,
         "weight": 800,
         "surface": 0.00795,
-        "width": 375,
-        "text": "De la curiosidad"
+        "width": 1440,
+        "text": "From curiosity"
     },
     {
         "theme": "dark",
@@ -298,8 +348,8 @@
         "px": 16,
         "weight": 600,
         "surface": 0.87424,
-        "width": 375,
-        "text": "Leer la historia"
+        "width": 1440,
+        "text": "Read the story"
     },
     {
         "theme": "light",
@@ -309,7 +359,7 @@
         "weight": 400,
         "surface": 0.8517,
         "width": 375,
-        "text": "No es una empresa ni un producto"
+        "text": "It is not a company or a finishe"
     },
     {
         "theme": "light",
@@ -319,7 +369,7 @@
         "weight": 800,
         "surface": 0.86046,
         "width": 1440,
-        "text": "¿Qué es VoidToInfinite?"
+        "text": "What is VoidToInfinite?"
     },
     {
         "theme": "light",
@@ -327,8 +377,8 @@
         "ink": "ink",
         "px": 14,
         "weight": 700,
-        "surface": 0.56048,
-        "width": 1440,
+        "surface": 0.55616,
+        "width": 768,
         "text": "English"
     },
     {
@@ -345,21 +395,21 @@
         "theme": "light",
         "zone": "contact",
         "ink": "accent",
-        "px": 87.74,
+        "px": 44.51,
         "weight": 400,
         "surface": 0.86046,
-        "width": 1440,
-        "text": "algo"
+        "width": 375,
+        "text": "something"
     },
     {
         "theme": "light",
         "zone": "contact",
         "ink": "body",
-        "px": 16,
+        "px": 18,
         "weight": 400,
-        "surface": 0.85232,
-        "width": 375,
-        "text": "Escríbeme por correo: me encanta"
+        "surface": 0.84421,
+        "width": 1440,
+        "text": "Reach out via email: I’d love to"
     },
     {
         "theme": "light",
@@ -377,9 +427,9 @@
         "ink": "ink",
         "px": 16,
         "weight": 700,
-        "surface": 0.85232,
-        "width": 375,
-        "text": "Conoce a quien está detrás"
+        "surface": 0.84421,
+        "width": 768,
+        "text": "Explora el código"
     },
     {
         "theme": "light",
@@ -388,8 +438,8 @@
         "px": 16,
         "weight": 600,
         "surface": 0.01496,
-        "width": 375,
-        "text": "Escríbeme"
+        "width": 1440,
+        "text": "Write to me"
     },
     {
         "theme": "light",
@@ -397,9 +447,9 @@
         "ink": "textSubtle",
         "px": 14,
         "weight": 400,
-        "surface": 0.86046,
-        "width": 375,
-        "text": "Opcional: tu propia aplicación d"
+        "surface": 0.85232,
+        "width": 1440,
+        "text": "0 of 1200 characters"
     },
     {
         "theme": "light",
@@ -415,52 +465,52 @@
         "theme": "light",
         "zone": "features",
         "ink": "body",
-        "px": 16,
+        "px": 18,
         "weight": 400,
         "surface": 0.85232,
-        "width": 375,
-        "text": "Todo experto fue antes principia"
+        "width": 1440,
+        "text": "Learning, imagination and gaming"
     },
     {
         "theme": "light",
         "zone": "features",
         "ink": "canvas",
-        "px": 41.15,
+        "px": 84.27,
         "weight": 400,
-        "surface": 0.09874,
-        "width": 375,
-        "text": "Cada idea"
+        "surface": 0.10364,
+        "width": 768,
+        "text": "puede ser"
     },
     {
         "theme": "light",
         "zone": "features",
         "ink": "card",
-        "px": 120,
+        "px": 250,
         "weight": 400,
         "surface": 0.01494,
-        "width": 375,
-        "text": "Juega",
+        "width": 1440,
+        "text": "Play",
         "outlined": true
     },
     {
         "theme": "light",
         "zone": "features",
         "ink": "ink",
-        "px": 96,
+        "px": 216,
         "weight": 400,
         "surface": 0.2899,
-        "width": 375,
-        "text": "Imagina"
+        "width": 1440,
+        "text": "Imagine"
     },
     {
         "theme": "light",
         "zone": "features",
         "ink": "ink",
-        "px": 16,
+        "px": 20,
         "weight": 500,
         "surface": 0.2899,
-        "width": 375,
-        "text": "Tus ideas merecen un lugar donde"
+        "width": 1440,
+        "text": "Your ideas deserve a place to li"
     },
     {
         "theme": "light",
@@ -468,19 +518,19 @@
         "ink": "violet",
         "px": 32,
         "weight": 800,
-        "surface": 0.86046,
+        "surface": 0.85985,
         "width": 375,
-        "text": "Tres formas de seguir avanzando."
+        "text": "Three ways to keep moving."
     },
     {
         "theme": "light",
         "zone": "features",
         "ink": "violet",
-        "px": 16,
+        "px": 18,
         "weight": 700,
         "surface": 0.94108,
-        "width": 375,
-        "text": "Hablemos de jugar"
+        "width": 1440,
+        "text": "Let's talk about playing"
     },
     {
         "theme": "light",
@@ -489,7 +539,7 @@
         "px": 14,
         "weight": 400,
         "surface": 0.89532,
-        "width": 375,
+        "width": 1440,
         "text": "Sigue siempre adelante."
     },
     {
@@ -499,38 +549,88 @@
         "px": 16,
         "weight": 700,
         "surface": 0.89532,
-        "width": 375,
+        "width": 1440,
         "text": "VoidToInfinite"
     },
     {
         "theme": "light",
         "zone": "journey",
         "ink": "ink",
-        "px": 25.6,
+        "px": 30,
         "weight": 400,
         "surface": 0.94108,
-        "width": 375,
-        "text": "El destino no es el infinito. El"
+        "width": 1440,
+        "text": "The destination is not infinity."
     },
     {
         "theme": "light",
         "zone": "journey",
         "ink": "ink",
-        "px": 16,
+        "px": 18,
         "weight": 400,
         "surface": 0.94108,
-        "width": 375,
-        "text": "Cada descubrimiento crea una pre"
+        "width": 1440,
+        "text": "Every discovery creates a new qu"
     },
     {
         "theme": "light",
         "zone": "journey",
         "ink": "violet",
-        "px": 51.2,
+        "px": 86,
         "weight": 400,
         "surface": 0.94108,
-        "width": 375,
-        "text": "Tu viaje no tiene un último paso"
+        "width": 1440,
+        "text": "Your journey has no final step."
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "body",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "Volver al inicio"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "brandText",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Resumen (primera capa)"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 40,
+        "weight": 700,
+        "surface": 0.89532,
+        "width": 1440,
+        "text": "Política de privacidad"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "ink",
+        "px": 14,
+        "weight": 400,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Por eso este sitio no muestra un"
+    },
+    {
+        "theme": "light",
+        "zone": "legal",
+        "ink": "textSubtle",
+        "px": 11,
+        "weight": 600,
+        "surface": 0.79926,
+        "width": 1440,
+        "text": "Índice"
     },
     {
         "theme": "light",
@@ -546,10 +646,10 @@
         "theme": "light",
         "zone": "section",
         "ink": "card",
-        "px": 48.96,
+        "px": 188,
         "weight": 400,
         "surface": 0.01494,
-        "width": 375,
+        "width": 1440,
         "text": "Infinite",
         "outlined": true
     },
@@ -557,10 +657,10 @@
         "theme": "light",
         "zone": "section",
         "ink": "ink",
-        "px": 51.04,
+        "px": 196,
         "weight": 800,
         "surface": 0.94853,
-        "width": 375,
+        "width": 1440,
         "text": "Void"
     },
     {
@@ -569,9 +669,9 @@
         "ink": "body",
         "px": 16,
         "weight": 400,
-        "surface": 0.85232,
+        "surface": 0.84421,
         "width": 375,
-        "text": "VoidToInfinite es un proyecto do"
+        "text": "VoidToInfinite is a project wher"
     },
     {
         "theme": "light",
@@ -581,7 +681,7 @@
         "weight": 800,
         "surface": 0.85985,
         "width": 375,
-        "text": "De la curiosidad"
+        "text": "From curiosity"
     },
     {
         "theme": "light",
@@ -589,9 +689,9 @@
         "ink": "ink",
         "px": 22,
         "weight": 500,
-        "surface": 0.50225,
+        "surface": 0.49924,
         "width": 1440,
-        "text": "Del vacío al infinito: un proyec"
+        "text": "From the void to infinity: a pro"
     },
     {
         "theme": "light",
@@ -600,7 +700,7 @@
         "px": 16,
         "weight": 600,
         "surface": 0.01496,
-        "width": 375,
-        "text": "Leer la historia"
+        "width": 1440,
+        "text": "Read the story"
     }
 ]
