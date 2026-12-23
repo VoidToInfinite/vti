@@ -10,8 +10,9 @@
  * que el shebang no aportaba nada.
  */
 /**
- * Candado de TODAS LAS SUPERFICIES DEL SITIO: la portada, los dos documentos
- * legales y la 404, cada una en sus dos idiomas. Ocho en total.
+ * Candado de TODAS LAS SUPERFICIES DEL SITIO: la portada, «¿Que es
+ * VoidToInfinite?», los dos documentos legales y la 404, cada una en sus dos
+ * idiomas. Diez en total; la lista vive en `SURFACES`.
  *
  * SE LLAMABA `check-legal-surfaces.mjs` HASTA EL 2026-09-04, y el nombre era
  * exacto: recorria seis superficies y ninguna era la portada. La critica
@@ -25,7 +26,7 @@
  * POR QUE EXISTE. Un evaluador tecnico declaro el hueco original con nombre:
  * "todo lo anterior es sobre / (home); no se repitio el protocolo en
  * /privacidad, /aviso-legal ni la 404". Se cerro aquel, y quedo abierto el
- * simetrico. Ahora las ocho superficies pasan por el MISMO recorrido de
+ * simetrico. Ahora todas las superficies pasan por el MISMO recorrido de
  * teclado, la misma comprobacion de landmarks, el mismo barrido responsive y la
  * misma pasada con las preferencias del sistema activas. Lo que nadie ha medido
  * es lo que aparece como hallazgo nuevo en la ronda siguiente.
@@ -4635,6 +4636,80 @@ function probeForcedColors() {
     };
 }
 
+/**
+ * Texto que otro texto tapa con colores forzados. Chromium pinta detras de cada
+ * linea una placa opaca del alto de la letra, asi que un interlineado apretado
+ * borra el bloque vecino sin mover ni una caja. Se muestrea la TINTA de cada
+ * linea (no su caja, que incluye aire) y se pregunta quien esta encima.
+ */
+function probeCoveredText() {
+    const pen = document.createElement("canvas").getContext("2d");
+    const textRects = (element) =>
+        [...element.childNodes]
+            .filter((node) => node.nodeType === Node.TEXT_NODE)
+            .flatMap((node) => {
+                const range = document.createRange();
+                range.selectNodeContents(node);
+                return [...range.getClientRects()];
+            });
+    const inside = (rect, x, y) =>
+        x > rect.left && x < rect.right && y > rect.top && y < rect.bottom;
+    const header = document.querySelector("header");
+    header.style.visibility = "hidden";
+    const covered = new Map();
+    let sampled = 0;
+    const start = scrollY;
+    const height = document.documentElement.scrollHeight;
+    for (let top = 0; top < height; top += innerHeight / 2) {
+        scrollTo({ top, behavior: "instant" });
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT,
+        );
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            const element = node.parentElement;
+            const text = node.textContent.trim();
+            if (!text || element.closest("[inert], script, style, noscript"))
+                continue;
+            const style = getComputedStyle(element);
+            if (style.visibility === "hidden" || style.clipPath !== "none")
+                continue;
+            pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            const ink = pen.measureText(text);
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const rect of range.getClientRects()) {
+                if (rect.width < 3) continue;
+                const baseline = rect.top + ink.fontBoundingBoxAscent;
+                const from = baseline - ink.actualBoundingBoxAscent;
+                const size =
+                    ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent;
+                for (let row = 0.05; row < 1; row += 0.15) {
+                    for (let col = 0.05; col < 1; col += 0.1) {
+                        const x = rect.left + rect.width * col;
+                        const y = from + size * row;
+                        const above = document.elementFromPoint(x, y);
+                        if (!above) continue;
+                        sampled += 1;
+                        if (
+                            above !== element &&
+                            !above.contains(element) &&
+                            !element.contains(above) &&
+                            textRects(above).some((r) => inside(r, x, y))
+                        ) {
+                            covered.set(text.slice(0, 32), above.tagName);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    scrollTo({ top: start, behavior: "instant" });
+    header.style.visibility = "";
+    return { covered: [...covered.keys()], sampled };
+}
+
 /** Lo que llega sin JavaScript: contenido, navegacion e indice. */
 function probeNoScript() {
     const main = document.querySelector("main");
@@ -7184,12 +7259,32 @@ async function auditarSuperficie(browser, base, theme, surface) {
     await page.goto(url, { waitUntil: "networkidle" });
     await page.waitForTimeout(400);
     const forced = await page.evaluate(probeForcedColors);
+    const tapados = new Set();
+    let muestras = 0;
+    for (const hora of surface.kind === "about" ? ["even", "odd"] : [null]) {
+        if (hora) {
+            await page.evaluate((valor) => {
+                document.documentElement.dataset.hour = valor;
+            }, hora);
+        }
+        const texto = await page.evaluate(probeCoveredText);
+        muestras += texto.sampled;
+        for (const pieza of texto.covered) tapados.add(pieza);
+    }
     await ctx.close();
 
     // [check: forced-colors]
     if (!forced.forced)
         fallos.push(
             "forced-colors: active no llego a la pagina: la emulacion no se aplico",
+        );
+    if (muestras === 0)
+        fallos.push(
+            "forced-colors: la sonda de texto tapado no muestreo nada, seria vacua",
+        );
+    if (tapados.size > 0)
+        fallos.push(
+            `con forced-colors: active otro texto tapa ${[...tapados].map((t) => `«${t}»`).join(", ")}`,
         );
     if (forced.invisible > 0)
         fallos.push(

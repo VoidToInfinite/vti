@@ -2,10 +2,12 @@
 /**
  * Contraste WCAG 1.4.3 del texto, ejemplos de los campos incluidos, sobre lo
  * que de verdad tiene detrás: papel, ilustración o la barra de cristal (cada
- * 150 px de scroll). `hours` repite la página a esas horas locales, porque
- * `/que-es` cambia de composición con la hora. Alcance: las páginas y anchos de `SCOPE`, en los dos temas
- * y con movimiento reducido. No mira iconos, letra ampliada, menús abiertos,
- * errores del formulario ni el texto que pasa por debajo de la barra.
+ * 50 px de scroll). `hours` repite la página a esas horas locales, porque
+ * `/que-es` cambia de composición con la hora. Alcance: las páginas y anchos de
+ * `SCOPE`, en los dos temas y con movimiento reducido. `motion` repite la barra
+ * con el parallax en marcha, que mueve lo que tiene detrás. No mira iconos,
+ * letra ampliada, menús abiertos, errores del formulario, el texto que pasa
+ * por debajo de la barra ni el del cuerpo con el parallax en marcha.
  *
  *   node scripts/check-text-contrast.mjs            comprueba (sin navegador)
  *   node scripts/check-text-contrast.mjs --update --base=http://localhost:4173
@@ -33,8 +35,8 @@ const THEMES = {
 
 /** Lo que mide `--update`. La portada inglesa cambia el largo de cada línea. */
 export const SCOPE = [
-    { path: "/", widths: [375, 768, 1440] },
-    { path: "/en", widths: [375, 1440] },
+    { path: "/", widths: [375, 768, 1440], motion: true },
+    { path: "/en", widths: [375, 1440], motion: true },
     { path: "/que-es", widths: [375, 768, 1440], hours: [0, 1] },
     { path: "/en/what-is", widths: [375, 1440], hours: [0, 1] },
     { path: "/privacidad", widths: [375, 1440] },
@@ -258,11 +260,15 @@ const HIDE_INK = `*, ::placeholder { color: transparent !important;
     text-shadow: none !important; text-decoration-color: transparent !important;
     transition: none !important; }`;
 
-async function measureCase(browser, base, { path, theme, width, hour }) {
+async function measureCase(
+    browser,
+    base,
+    { path, theme, width, hour, moving },
+) {
     const context = await browser.newContext({
         viewport: { width, height: 900 },
         colorScheme: theme,
-        reducedMotion: "reduce",
+        reducedMotion: moving ? "no-preference" : "reduce",
     });
     const page = await context.newPage();
     await page.addInitScript((fixed) => {
@@ -273,10 +279,10 @@ async function measureCase(browser, base, { path, theme, width, hour }) {
         () => document.documentElement.scrollHeight,
     );
     for (let y = 0; y < height; y += 600) {
-        await page.evaluate((top) => scrollTo(0, top), y);
+        await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
         await page.waitForTimeout(40);
     }
-    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForLoadState("networkidle");
     const pieces = await page.evaluate(collectText);
     const bar = pieces.filter((piece) => piece.zone === "barra");
@@ -305,11 +311,15 @@ async function measureCase(browser, base, { path, theme, width, hour }) {
     const inked = await shoot({ fullPage: true });
     await barStyle.evaluate((style) => style.remove());
     await page.addStyleTag({ content: HIDE_INK });
-    for (let y = 0; y < height - 900; y += 150) {
-        await page.evaluate((top) => scrollTo(0, top), y);
+    for (let y = 0; y < height - 900; y += 50) {
+        await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), y);
         await measure(bar, { clip: { x: 0, y: 0, width, height: 120 } });
     }
-    await page.evaluate(() => scrollTo(0, 0));
+    if (moving) {
+        await context.close();
+        return measured;
+    }
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.addStyleTag({ content: "header{visibility:hidden!important}" });
     await measure(rest, { fullPage: true }, inked);
     await context.close();
@@ -321,9 +331,17 @@ async function updateCensus(base) {
     const browser = await (await loadChromium()).launch({ channel: "chrome" });
     const inks = readInks();
     const cases = Object.keys(THEMES).flatMap((theme) =>
-        SCOPE.flatMap(({ path, widths, hours = [0] }) =>
+        SCOPE.flatMap(({ path, widths, hours = [0], motion = false }) =>
             widths.flatMap((width) =>
-                hours.map((hour) => ({ path, theme, width, hour })),
+                hours.flatMap((hour) =>
+                    (motion ? [false, true] : [false]).map((moving) => ({
+                        path,
+                        theme,
+                        width,
+                        hour,
+                        moving,
+                    })),
+                ),
             ),
         ),
     );
