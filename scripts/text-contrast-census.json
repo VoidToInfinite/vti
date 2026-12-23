@@ -95,8 +95,8 @@
         "ink": "textSubtle",
         "px": 14,
         "weight": 400,
-        "surface": 0.00795,
-        "width": 375,
+        "surface": 0.00874,
+        "width": 1440,
         "text": "Opcional: tu propia aplicación d"
     },
     {
@@ -347,7 +347,7 @@
         "ink": "accent",
         "px": 87.74,
         "weight": 400,
-        "surface": 0.86046,
+        "surface": 0.85232,
         "width": 1440,
         "text": "algo"
     },

@@ -7,7 +7,7 @@
         "umbral": 1024,
         "origen": "compression@1.8.1 (serve@14.2.6)"
     },
-    "totalDescargadoBrotli": 216527,
+    "totalDescargadoBrotli": 216636,
     "polyfillNomoduleBrotli": 40495,
     "duplicacionCrudaBytes": 0,
     "modulosDuplicados": 0,
@@ -29,8 +29,8 @@
         {
             "firma": "a4654fc98bda",
             "modulos": 3,
-            "brotli": 21819,
-            "crudo": 66068,
+            "brotli": 21672,
+            "crudo": 65618,
             "pistas": ["legalPage.parts", "LegalDocument"]
         },
         {
@@ -71,8 +71,8 @@
         {
             "firma": "8a9c59851089",
             "modulos": 3,
-            "brotli": 13681,
-            "crudo": 51231,
+            "brotli": 13790,
+            "crudo": 51589,
             "pistas": ["Layers", "Hero", "Paper", "Story", "Journey", "Imagine"]
         },
         {
@@ -192,14 +192,14 @@
         {
             "ruta": "aviso-legal.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 224655,
+            "descargadoBrotli": 224508,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 17]
         },
         {
             "ruta": "en.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 216527,
+            "descargadoBrotli": 216636,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15]
         },
@@ -213,28 +213,28 @@
         {
             "ruta": "en/legal-notice.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 224655,
+            "descargadoBrotli": 224508,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 17]
         },
         {
             "ruta": "en/privacy.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 224657,
+            "descargadoBrotli": 224510,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 16]
         },
         {
             "ruta": "index.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 216527,
+            "descargadoBrotli": 216636,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 15]
         },
         {
             "ruta": "privacidad.html",
             "chunksDescargados": 13,
-            "descargadoBrotli": 224657,
+            "descargadoBrotli": 224510,
             "polyfillBrotli": 40495,
             "refs": [0, 1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 16]
         }
