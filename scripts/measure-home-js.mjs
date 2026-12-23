@@ -601,8 +601,8 @@ export const BASELINE_PAGES = 9;
  * también en el diff de este fichero.
  */
 export const BASELINE_DIGESTS = Object.freeze({
-    win32: "fc4baca7c471faed",
-    linux: "f3b11b68d52c5d6a",
+    win32: "b30493a600b1bf6f",
+    linux: "0362bc040eb82493",
 });
 
 /** La página cuyo total es el que cita el presupuesto de la crítica externa. */
