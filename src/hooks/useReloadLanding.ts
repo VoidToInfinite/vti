@@ -386,7 +386,7 @@ function clearStoredPosition(): void {
 /** Con Navigation API escribe SOLO la ranura de la entrada activa: las de
  *  otras entradas (la de `/` cuando se sale a `/en`) sobreviven para su propio
  *  Atrás. Sin ella, la única posición de `403bd29`. */
-function writeStoredPosition(): void {
+export function writeStoredPosition(): void {
   const position: StoredReadingPosition = {
     pathname: window.location.pathname,
     scrollY: window.scrollY,

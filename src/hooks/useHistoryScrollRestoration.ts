@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { scheduleBranchSettledCorrection } from "./branchSettledCorrection";
 import { FRAGMENT_LANDING_SETTLE_MS } from "./useFragmentLanding";
+import { writeStoredPosition } from "./useReloadLanding";
 import {
   applyStoredReadingPosition,
   captureReadingAnchor,
@@ -200,6 +201,10 @@ export function useHistoryScrollRestoration(pathname: string): void {
         cancelCorrection === null
       ) {
         records.set(historyEntryKey(), snapshot());
+        // La memoria muere si la página siguiente enlaza con una carga entera;
+        // al volver por ese camino lee esta copia `useReloadLanding`. Un
+        // `replace` no abandona nada: Next hace uno al llegar, aún en y=0.
+        if (lastNavigationType !== "replace") writeStoredPosition();
       }
     }
 

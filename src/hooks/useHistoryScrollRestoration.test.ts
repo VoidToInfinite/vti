@@ -8,6 +8,7 @@ import {
   vi,
   type MockInstance,
 } from "vitest";
+import { STORAGE_KEYS } from "@/config/storage";
 import { captureReadingAnchor } from "./themeScrollAnchor";
 import { FRAGMENT_LANDING_SETTLE_MS } from "./useFragmentLanding";
 import { useHistoryScrollRestoration } from "./useHistoryScrollRestoration";
@@ -460,5 +461,28 @@ describe("useHistoryScrollRestoration: Atrás y Adelante no se animan", () => {
 
     window.dispatchEvent(new Event("pointerdown"));
     expect(style.scrollBehavior).toBe("");
+  });
+});
+
+describe("useHistoryScrollRestoration: la posición sobrevive a una carga entera", () => {
+  it("al salir de la portada deja su posición en sessionStorage", () => {
+    mode = "manual";
+    window.sessionStorage.clear();
+    renderAt("/");
+    scrollTo(3000);
+    navigateTo("legal", "push");
+    expect(
+      window.sessionStorage.getItem(STORAGE_KEYS.readingPosition),
+    ).toContain('"scrollY":3000');
+  });
+
+  it("un replace no abandona la entrada, así que no pisa lo guardado", () => {
+    mode = "manual";
+    window.sessionStorage.clear();
+    renderAt("/");
+    navigateTo("entrada-a", "replace");
+    expect(
+      window.sessionStorage.getItem(STORAGE_KEYS.readingPosition),
+    ).toBeNull();
   });
 });
