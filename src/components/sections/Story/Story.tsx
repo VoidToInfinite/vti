@@ -28,7 +28,8 @@ const ScTopTear = styled(Tear)`
   top: calc(-154 * var(--s));
 `;
 
-/** En escritorio se escribe sobre la hoja de la portada, encima de la figura. */
+/** En escritorio se escribe sobre la hoja de la portada, encima de la figura.
+ *  Va fuera de `#story`: dentro, el primer Tab tras «Historia» volvía arriba. */
 const ScIntro = styled.div`
   position: relative;
   z-index: 2;
@@ -57,11 +58,7 @@ export function Story(): ReactElement {
   const { t } = useTranslation("home");
   const { t: tCommon } = useTranslation("common");
   return (
-    <ScStory
-      as="section"
-      id="story"
-      aria-labelledby="story-title"
-    >
+    <ScStory>
       <ScTopTear src="rasgado-historia" />
       <ScIntro>
         <p>{t("Home.hero.tagline")}</p>
@@ -73,7 +70,11 @@ export function Story(): ReactElement {
           {t("Home.cta.story")}
         </Button>
       </ScIntro>
-      <ScPair>
+      <ScPair
+        as="section"
+        id="story"
+        aria-labelledby="story-title"
+      >
         <ScPaperTitle
           id="story-title"
           tabIndex={-1}

@@ -20,6 +20,15 @@ describe("Story", () => {
     expect(title?.tabIndex).toBe(-1);
   });
 
+  it("«Leer la historia» queda fuera de #story: el Tab tras el enlace del menú no vuelve arriba", () => {
+    const { container } = renderWithProviders(<Story />);
+    const section = container.querySelector("section#story");
+    expect(section).toContainElement(screen.getByRole("heading"));
+    expect(section).not.toContainElement(
+      screen.getByRole("link", { name: cta.story }),
+    );
+  });
+
   it("la salida a la comunidad avisa de que abre otra pestaña", () => {
     renderWithProviders(<Story />);
     expect(
