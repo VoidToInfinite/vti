@@ -97,8 +97,8 @@ export const SITE = {
   ogLocale: OG_LOCALES.es,
   lang: DEFAULT_LOCALE,
   /**
-   * Título de la HOME, sin la marca: `buildMetadata()` le añade el sufijo
-   * ` · VoidToInfinite` (entrega 2026-08-05).
+   * Título de la HOME, con la marca delante (2026-12-23, decisión del dueño):
+   * `pageTitle()` no le añade sufijo porque ya la nombra.
    *
    * Antes, la home pasaba `SITE.name` como título, lo que activaba el caso
    * especial de `buildMetadata()` (título === marca → sin sufijo) y dejaba el
@@ -114,10 +114,10 @@ export const SITE = {
    * "marca primero") repite lo que dice de sí mismo el bloque visible «¿Qué es
    * VoidToInfinite?» (`Home.about`): un proyecto creativo de diseño y
    * tecnología. Así el `<title>`, la `description` y el texto de la página
-   * describen lo mismo, que es lo que Google pide a los datos que lee. Mide 40
-   * caracteres; con el sufijo, 57, bajo el tope de 60 de `PRE-LAUNCH-QA.md` §2.
+   * describen lo mismo, que es lo que Google pide a los datos que lee. Mide 56
+   * caracteres, bajo el tope de 60 de `PRE-LAUNCH-QA.md` §2.
    */
-  homeTitle: "Proyecto creativo de diseño y tecnología",
+  homeTitle: "VoidToInfinite: proyecto creativo de diseño y tecnología",
   /* Acentos corregidos el 2026-08-05: decía "imaginacion", "travesia" y
      "como". Esta cadena NO es solo interna -- es la `<meta name="description">`
      y el `og:description` de la home, el subtítulo de la imagen Open Graph

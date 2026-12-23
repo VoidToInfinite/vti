@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactElement } from "react";
 import { useTranslation } from "react-i18next";
 import styled from "styled-components";
@@ -13,6 +14,8 @@ import {
 import { Button } from "@/components/ui/Button/Button";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
 import { links } from "@/config/links";
+import { navLocale } from "@/config/navigation";
+import { routePath } from "@/config/site";
 import { materia } from "@/theme/tokens/materia";
 import { space } from "@/theme/tokens/space";
 import { type } from "@/theme/tokens/type";
@@ -54,8 +57,14 @@ const ScIntro = styled.div`
   }
 `;
 
+const ScCopy = styled.div`
+  display: grid;
+  gap: ${space[4]};
+  justify-items: start;
+`;
+
 export function Story(): ReactElement {
-  const { t } = useTranslation("home");
+  const { t, i18n } = useTranslation("home");
   const { t: tCommon } = useTranslation("common");
   return (
     <ScStory>
@@ -81,8 +90,16 @@ export function Story(): ReactElement {
         >
           {t("Home.story.titleLead")} {t("Home.story.titleAccent")}
         </ScPaperTitle>
-        <div>
+        <ScCopy>
           <p>{t("Home.story.body")}</p>
+          <p>{t("Home.story.context")}</p>
+          <ScTextLink
+            as={Link}
+            href={routePath("about", navLocale(i18n.language))}
+            prefetch={false}
+          >
+            {tCommon("Common.Navigation.about")}
+          </ScTextLink>
           <ScTextLink
             href={links.discord}
             target="_blank"
@@ -91,7 +108,7 @@ export function Story(): ReactElement {
             {t("Home.story.communityLink")}
             <VisuallyHidden> {tCommon("Common.Nav.newTab")}</VisuallyHidden>
           </ScTextLink>
-        </div>
+        </ScCopy>
       </ScPair>
     </ScStory>
   );

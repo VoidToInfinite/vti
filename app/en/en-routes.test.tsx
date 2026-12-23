@@ -2,19 +2,13 @@ import type { ReactElement } from "react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderWithProviders, screen } from "@/test/test-utils";
 import { LocaleShell } from "../providers";
-import {
-  EN_ROUTES,
-  OG_LOCALES,
-  ROUTES,
-  SITE,
-  absoluteUrl,
-} from "@/config/site";
+import { EN_ROUTES, OG_LOCALES, ROUTES, absoluteUrl } from "@/config/site";
 import { LEGAL_VERSIONS } from "@/config/legal";
 import enCommon from "@/i18n/locales/en/common.json";
 import enLegal from "@/i18n/locales/en/legal.json";
 import esCommon from "@/i18n/locales/es/common.json";
 import esLegal from "@/i18n/locales/es/legal.json";
-import { TITLE_SEPARATOR } from "@/seo/metadata";
+import { pageTitle } from "@/seo/metadata";
 import EnHomePage, { metadata as homeMetadata } from "./page";
 import EnLegalNoticePage, {
   metadata as legalNoticeMetadata,
@@ -110,7 +104,7 @@ describe("rutas inglesas — metadata horneada", () => {
     "$nombre canoniza su PROPIA URL inglesa y declara og:locale en_US",
     ({ metadata, ruta, titulo }) => {
       expect(metadata.alternates?.canonical).toBe(absoluteUrl(ruta));
-      expect(metadata.title).toBe(`${titulo}${TITLE_SEPARATOR}${SITE.name}`);
+      expect(metadata.title).toBe(pageTitle(titulo));
 
       const openGraph = metadata.openGraph;
       expect(

@@ -34,19 +34,16 @@ describe("SITE", () => {
    * de la imagen Open Graph. Lo que se ata aquí es lo que un descuido rompe
    * sin síntoma visible en la aplicación:
    *
-   * - que `homeTitle` NO vuelva a ser la marca desnuda (si alguien lo iguala a
-   *   `SITE.name`, `buildMetadata` deja de añadir el sufijo y el `<title>`
-   *   regresa a "VoidToInfinite" a secas, que es justo el defecto corregido);
+   * - que `homeTitle` NO vuelva a ser la marca desnuda y la lleve delante;
    * - que las dos cadenas lleven los acentos correctos. La `description`
    *   estuvo publicada con "imaginacion", "travesia" y "como" sin tilde, y
    *   nada en la suite lo veía porque ningún componente la renderiza en la
    *   página: solo sale en la pestaña, en el resultado de búsqueda y en las
    *   vistas previas compartidas.
    */
-  it("homeTitle describe el sitio y NO es la marca desnuda", () => {
-    expect(SITE.homeTitle).not.toBe(SITE.name);
-    expect(SITE.homeTitle.length).toBeGreaterThan(0);
-    expect(SITE.homeTitle).not.toContain(SITE.name);
+  it("homeTitle abre con la marca y sigue con lo que es el sitio", () => {
+    expect(SITE.homeTitle).toMatch(new RegExp(`^${SITE.name}: \\S`));
+    expect(SITE.homeTitle.length).toBeLessThanOrEqual(60);
   });
 
   /*
