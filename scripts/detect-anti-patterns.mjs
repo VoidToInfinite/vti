@@ -980,7 +980,9 @@ const FAMILIES = [
             const m =
                 /^\s*(?:line-height|letter-spacing):\s*(-?\d*\.?\d+)(?:em|rem|px)?;/i.exec(
                     line,
-                );
+                ) ??
+                // El interlineado de la shorthand: `font: 800 X / 1.02 familia`.
+                /^\s*font:.* \/ (\d*\.?\d+)[a-z%]* (?=\S)/i.exec(line);
             return m && parseFloat(m[1]) !== 0 ? m[0].trim() : null;
         },
     },
@@ -1546,10 +1548,19 @@ const ALLOWLIST = [
         family: "font-size-literal",
         file: "src/components/sections/Contact/Contact.tsx",
         anchors: [
-            { snippet: "font: 400 1.07em / 1.15 ${type.fontPrint};" },
+            {
+                snippet:
+                    "font: 400 1.07em / ${type.leading.print} ${type.fontPrint};",
+            },
             { snippet: "font: 400 1.55em / 0.8 ${type.fontPixel};" },
         ],
         reason: "Las tres letras del titular se igualan a ojo entre si: cada una es relativa al cuerpo del titular que la contiene.",
+    },
+    {
+        family: "line-metrics-literal",
+        file: "src/components/sections/Contact/Contact.tsx",
+        anchors: [{ snippet: "font: 400 1.55em / 0.8 ${type.fontPixel};" }],
+        reason: "La letra pixel del titular mide 1,55 veces su linea: con 0,8 no la agranda.",
     },
     {
         family: "font-size-literal",
@@ -1569,15 +1580,15 @@ const ALLOWLIST = [
         anchors: [
             {
                 snippet:
-                    "font: 800 calc(196 * var(--s)) / 1 ${type.fontPaper};",
+                    "font: 800 calc(196 * var(--s)) / ${type.leading.poster} ${type.fontPaper};",
             },
             {
                 snippet:
-                    "font: 400 calc(156 * var(--s)) / 1.15 ${type.fontPrint};",
+                    "font: 400 calc(156 * var(--s)) / ${type.leading.print} ${type.fontPrint};",
             },
             {
                 snippet:
-                    "font: 400 calc(188 * var(--s)) / 1 ${type.fontPixel};",
+                    "font: 400 calc(188 * var(--s)) / ${type.leading.poster} ${type.fontPixel};",
             },
         ],
         reason: "El rotulo de la portada es dibujo de marca: encaja con la ilustracion a cualquier ancho y no se repite en ningun otro sitio.",
@@ -1878,10 +1889,10 @@ function run() {
 
     if (suppressed.length) {
         // Agrupa las anclas suprimidas por (familia, fichero) solo para el
-        // resumen en consola -- el candado en si ya opero linea a linea.
+        // resumen en consola, cada motivo con sus lineas -- el candado en si ya opero linea a linea.
         const byGroup = new Map();
         for (const s of suppressed) {
-            const key = `${s.family} ${s.file}`;
+            const key = `${s.family} ${s.file} ${s.reason}`;
             if (!byGroup.has(key))
                 byGroup.set(key, {
                     family: s.family,

@@ -448,6 +448,14 @@ describe("metrica del texto (critica externa #26)", () => {
         expect(test("  letter-spacing: -0.02em;")).toBeTruthy();
         expect(test("  letter-spacing: 0;")).toBeNull();
         expect(
+            test("  font: 800 ${type.canvas.title} / 1.02 ${type.fontPaper};"),
+        ).toBeTruthy();
+        expect(
+            test(
+                "  font: 800 ${type.canvas.title} / ${type.leading.title} ${type.fontPaper};",
+            ),
+        ).toBeNull();
+        expect(
             test("  line-height: ${type.scale.body.lineHeight};"),
         ).toBeNull();
     });
