@@ -21,6 +21,7 @@ import {
   STATEMENT_DISC,
 } from "./features.layers";
 import { space } from "@/theme/tokens/space";
+import { wide } from "@/theme/tokens/grid";
 
 const ScPrint = styled.div`
   position: relative;
@@ -42,7 +43,7 @@ const ScImagine = styled.article`
   ${reading(20)}
   ${driftBlock}
 
-  @media (min-width: 64em) {
+  ${wide} {
     --u: var(--s);
 
     min-height: calc(1006 * var(--s));
@@ -66,7 +67,7 @@ const ScPlate = styled.div`
     width: calc(900 * var(--u));
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     left: 0;
 
     [data-kind="band"] {
@@ -106,7 +107,7 @@ const ScWord = styled.h3`
     max(min(6rem, 27vw, (100vw - 2 * var(--m)) / 3.22), calc(216 * var(--s))) /
     1.15 ${type.fontPrint};
 
-  @media (min-width: 64em) {
+  ${wide} {
     white-space: nowrap;
   }
 `;
@@ -150,7 +151,7 @@ const ScStatement = styled.div`
   background: ${materia.plateB} ${grain};
   ${driftBlock}
 
-  @media (min-width: 64em) {
+  ${wide} {
     padding-block: calc(42 * var(--s)) calc(60 * var(--s));
   }
 

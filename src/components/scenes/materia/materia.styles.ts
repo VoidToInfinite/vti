@@ -1,5 +1,6 @@
 import { css, keyframes, type RuleSet } from "styled-components";
 import { type } from "@/theme/tokens/type";
+import { wide } from "@/theme/tokens/grid";
 
 const ART = "/e";
 
@@ -91,7 +92,7 @@ export function reading(px: number): RuleSet {
   return css`
     font-size: ${type.scale.body.size};
 
-    @media (min-width: 64em) {
+    ${wide} {
       font-size: max(${px / 16}rem, calc(${px} * var(--s)));
     }
   `;
@@ -115,7 +116,7 @@ export function tornSheet(
     border-image-slice: ${slice} fill;
     border-image-width: ${narrow};
 
-    @media (min-width: 64em) {
+    ${wide} {
       border-image-width: ${wide};
     }
   `;

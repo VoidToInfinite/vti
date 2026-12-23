@@ -16,9 +16,10 @@ import { links } from "@/config/links";
 import { materia } from "@/theme/tokens/materia";
 import { space } from "@/theme/tokens/space";
 import { type } from "@/theme/tokens/type";
+import { wide } from "@/theme/tokens/grid";
 
 const ScStory = styled(ScPaper)`
-  @media (min-width: 64em) {
+  ${wide} {
     padding-bottom: calc(55 * var(--s));
   }
 `;
@@ -42,7 +43,7 @@ const ScIntro = styled.div`
     margin-top: 1.6em;
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     position: absolute;
     top: calc(176 * var(--s) - var(--hero));
     left: var(--m);

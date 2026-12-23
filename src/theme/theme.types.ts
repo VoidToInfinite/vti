@@ -1,4 +1,3 @@
-import type { ColorPrimitives } from "./tokens/color";
 import type { SemanticColors } from "./tokens/semantic";
 import type { space, inlineSpace } from "./tokens/space";
 import type { radius } from "./tokens/radius";
@@ -10,16 +9,12 @@ import type { grid } from "./tokens/grid";
 import type { focusRing } from "./tokens/focus";
 
 interface BreakPoints {
-  sm: string;
   md: string;
-  lg: string;
-  xl: string;
 }
 
 export interface ThemeDefinition {
   name: "light" | "dark";
   isLight: boolean;
-  palette: ColorPrimitives;
   semantic: SemanticColors;
   type: typeof import("./tokens/type").type;
   space: typeof space;

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactElement } from "react";
 import styled, { keyframes } from "styled-components";
 import { INFINITY_PARTS } from "./contact.layers";
 import { space } from "@/theme/tokens/space";
+import { wide } from "@/theme/tokens/grid";
 
 const join = keyframes`
   from {
@@ -46,7 +47,7 @@ const ScLoop = styled.div`
     display: var(--e-dark);
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     order: 0;
     margin: 0 calc(-80 * var(--s)) 0 0;
   }

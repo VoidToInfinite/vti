@@ -21,6 +21,7 @@ import {
   LEVEL_LAYERS,
 } from "./features.layers";
 import { inlineSpace, space } from "@/theme/tokens/space";
+import { wide } from "@/theme/tokens/grid";
 
 const ScLevel = styled.article`
   --u: calc(100vw / 900);
@@ -34,7 +35,7 @@ const ScLevel = styled.article`
   ${reading(18)}
   ${driftBlock}
 
-  @media (min-width: 64em) {
+  ${wide} {
     --u: var(--s);
 
     min-height: calc(864 * var(--s));
@@ -50,7 +51,7 @@ const ScScene = styled.div`
   height: calc(964 * var(--u));
   overflow: clip;
 
-  @media (min-width: 64em) {
+  ${wide} {
     left: 0;
     width: 100%;
   }
@@ -90,7 +91,7 @@ const ScDots = styled(Tear)`
   width: 200%;
   image-rendering: pixelated;
 
-  @media (min-width: 64em) {
+  ${wide} {
     width: 100%;
   }
 `;

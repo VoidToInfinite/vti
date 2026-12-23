@@ -15,6 +15,7 @@ import { materia, materiaInk } from "@/theme/tokens/materia";
 import { type } from "@/theme/tokens/type";
 import { JOURNEY_STOPS } from "./journey.layers";
 import { inlineSpace, space } from "@/theme/tokens/space";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScJourney = styled.section`
   --u: calc(100vw / 720);
@@ -31,7 +32,7 @@ const ScJourney = styled.section`
   ${reading(18)}
   ${skinImage("suelo")}
 
-  @media (min-width: 64em) {
+  ${wide} {
     --u: var(--s);
 
     padding-top: calc(140 * var(--s));
@@ -46,7 +47,11 @@ const ScSign = styled.div`
   padding: ${space[2]} calc(28 * var(--s));
   ${pixelBox}
 
-  @media (min-width: 64em) {
+  p {
+    max-width: ${grid.measure};
+  }
+
+  ${wide} {
     grid-template-columns: minmax(0, 1fr) minmax(0, calc(414 * var(--s)));
     margin-inline: var(--m);
   }
@@ -83,7 +88,7 @@ const ScMap = styled.ol`
   list-style: none;
   ${skinImage(["ola", "mar"])}
 
-  @media (min-width: 64em) {
+  ${wide} {
     display: block;
     height: max(calc(908 * var(--s)), calc(732 * var(--s) + 9rem));
     margin-top: calc(36 * var(--s));
@@ -122,12 +127,12 @@ const ScStop = styled.li`
     }
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     position: absolute;
     top: calc(var(--y) * var(--s));
     left: calc(var(--x) * var(--s));
     width: calc(280 * var(--s));
-    padding: 0 0.4em;
+    padding: 0 0.4em 0.4em;
     border-width: 16px;
     border-image-width: 20px;
     font-size: max(0.875rem, calc(16 * var(--s)));

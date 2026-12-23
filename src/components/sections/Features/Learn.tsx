@@ -18,9 +18,10 @@ import { type } from "@/theme/tokens/type";
 import { ContactLink } from "./ContactLink";
 import { BULLETS, PILLARS } from "./features.layers";
 import { space } from "@/theme/tokens/space";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScLearnPaper = styled(ScPaper)`
-  @media (min-width: 64em) {
+  ${wide} {
     padding-top: calc(55 * var(--s));
   }
 `;
@@ -42,7 +43,7 @@ const ScLearn = styled.article`
   margin-top: max(${space[8]}, calc(110 * var(--s)));
   ${driftBlock}
 
-  @media (min-width: 64em) {
+  ${wide} {
     grid-template-columns: minmax(0, 1fr) calc(424 * var(--s));
   }
 `;
@@ -59,7 +60,7 @@ const ScWord = styled.h3`
 `;
 
 const ScBody = styled.p`
-  max-width: 34em;
+  max-width: ${grid.measure};
   margin-top: 1.2em;
   ${reading(20)}
 `;
@@ -90,7 +91,7 @@ const ScSheet = styled.div`
     color: ${materia.violet};
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     margin-inline: -2% 0;
   }
 `;
@@ -109,7 +110,7 @@ const ScCutout = styled.img`
     display: var(--e-dark);
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     width: 100%;
   }
 `;

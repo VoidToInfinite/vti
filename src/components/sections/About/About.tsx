@@ -8,12 +8,13 @@ import { ScPaper } from "@/components/scenes/materia/Paper";
 import { materia } from "@/theme/tokens/materia";
 import { space } from "@/theme/tokens/space";
 import { type } from "@/theme/tokens/type";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScAbout = styled(ScPaper)`
   z-index: 4;
   ${reading(17)}
 
-  @media (min-width: 64em) {
+  ${wide} {
     padding-top: calc(55 * var(--s));
   }
 `;
@@ -23,7 +24,7 @@ const ScColumns = styled.div`
   grid-template-columns: minmax(0, 1fr);
   gap: ${space[5]} calc(60 * var(--s));
 
-  @media (min-width: 64em) {
+  ${wide} {
     grid-template-columns: calc(294 * var(--s)) minmax(0, 1fr);
   }
 `;
@@ -35,13 +36,13 @@ const ScTitle = styled.h2`
 `;
 
 const ScText = styled.div`
-  max-width: 34em;
+  max-width: ${grid.measure};
 
   p + p {
     margin-top: 1em;
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     max-width: none;
     columns: 2;
     column-gap: calc(60 * var(--s));

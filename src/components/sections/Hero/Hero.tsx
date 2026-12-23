@@ -11,6 +11,7 @@ import {
 import { materia, materiaInk } from "@/theme/tokens/materia";
 import { type } from "@/theme/tokens/type";
 import { HERO_LAYERS, HERO_STRIP_LAYERS } from "./hero.layers";
+import { wide } from "@/theme/tokens/grid";
 
 /** Alto que ocupa la barra flotante sobre la portada en pantallas estrechas. */
 const NARROW_BAR = "4.75rem";
@@ -27,7 +28,7 @@ const ScHero = styled.section`
     ${leaves}
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     --u: var(--s);
 
     height: var(--hero);
@@ -46,7 +47,7 @@ const ScArt = styled.div`
     margin-top: -${NARROW_BAR};
   }
 
-  @media (min-width: 64em) {
+  ${wide} {
     top: min(84 * var(--s), 5.25rem);
     left: 0;
     width: 100%;
@@ -56,7 +57,7 @@ const ScArt = styled.div`
     }
   }
 
-  @media (min-width: 64em) and (min-aspect-ratio: 17/10) {
+  ${wide} and (min-aspect-ratio: 17/10) {
     [data-kind="figure"] {
       scale: 0.86;
       transform-origin: calc((540 - var(--x)) * var(--u))
@@ -64,7 +65,7 @@ const ScArt = styled.div`
     }
   }
 
-  @media (min-width: 64em) and (min-aspect-ratio: 19/10) {
+  ${wide} and (min-aspect-ratio: 19/10) {
     [data-kind="figure"] {
       scale: 0.77;
     }

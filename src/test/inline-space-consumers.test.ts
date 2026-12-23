@@ -732,7 +732,7 @@ describe("sondas del extractor: el mecanismo caza lo que dice cazar", () => {
     ).toHaveLength(0);
   });
 
-  it("el token que la ley persigue es el de verdad: seis peldanos, del 2 al 7", () => {
-    expect(Object.keys(inlineSpace).map(Number)).toEqual([2, 3, 4, 5, 6, 7]);
+  it("el token que la ley persigue es el de verdad: cinco peldanos, del 2 al 6", () => {
+    expect(Object.keys(inlineSpace).map(Number)).toEqual([2, 3, 4, 5, 6]);
   });
 });

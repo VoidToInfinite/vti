@@ -34,6 +34,7 @@ import { materia } from "@/theme/tokens/materia";
 import { NavSheet, NavSheetTrigger, useNavSheet } from "./NavSheet";
 import { focusNavAnchorTarget } from "./navAnchorFocus";
 import { NAVBAR_CONTAINER, NAVBAR_WIDE_QUERY } from "./navbarContainer";
+import { wide } from "@/theme/tokens/grid";
 
 /**
  * Barra flotante de cristal, igual arriba del todo que a media página. Sin
@@ -53,7 +54,7 @@ const ScHeader = styled.header`
   );
   z-index: ${({ theme }) => theme.data.zIndex.stickyNav};
 
-  @media (min-width: 64em) {
+  ${wide} {
     top: var(--nav-gap);
     right: calc(64 * var(--s));
     left: calc(64 * var(--s));
@@ -105,7 +106,7 @@ const ScNav = styled.nav`
   padding-inline: ${({ theme }) => theme.data.inlineSpace[4]}
     ${({ theme }) => theme.data.inlineSpace[3]};
 
-  @media (min-width: 64em) {
+  ${wide} {
     padding-inline-start: calc(32 * var(--s));
   }
 `;

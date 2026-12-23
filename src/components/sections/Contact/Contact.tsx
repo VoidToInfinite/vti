@@ -18,11 +18,12 @@ import { type } from "@/theme/tokens/type";
 import { ContactForm } from "./ContactForm";
 import { CHANNELS } from "./contact.layers";
 import { InfinityLoop } from "./InfinityLoop";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScContact = styled(ScPaper)`
   z-index: 4;
 
-  @media (min-width: 64em) {
+  ${wide} {
     padding-block: calc(72 * var(--s)) calc(55 * var(--s));
   }
 `;
@@ -38,7 +39,7 @@ const ScColumns = styled.div`
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 
-  @media (min-width: 64em) {
+  ${wide} {
     grid-template-columns: minmax(0, 1fr) calc(748 * var(--s));
   }
 `;
@@ -82,7 +83,7 @@ const ScBody = styled.p`
 const ScAside = styled.div`
   display: contents;
 
-  @media (min-width: 64em) {
+  ${wide} {
     display: block;
   }
 `;
@@ -97,7 +98,7 @@ const ScChannels = styled.ul`
   list-style: none;
   ${reading(17)}
 
-  @media (min-width: 64em) {
+  ${wide} {
     margin-left: calc(60 * var(--s));
   }
 
@@ -109,11 +110,11 @@ const ScChannels = styled.ul`
 `;
 
 const ScPrivacy = styled.p`
-  max-width: 34em;
+  max-width: ${grid.measure};
   margin-top: ${space[5]};
   ${reading(17)}
 
-  @media (min-width: 64em) {
+  ${wide} {
     margin-left: calc(60 * var(--s));
   }
 `;
