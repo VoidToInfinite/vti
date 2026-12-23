@@ -1,10 +1,14 @@
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  Bricolage_Grotesque,
+  Hanken_Grotesk,
+  Jersey_10,
+} from "next/font/google";
 import type { ReactElement, ReactNode } from "react";
 import type { Locale } from "@/config/site";
 import { JsonLdScript } from "@/seo/JsonLdScript";
 import { founderJsonLd, organizationJsonLd, webSiteJsonLd } from "@/seo/jsonLd";
-import { AURA_PRELOADS } from "@/components/scenes/aura/aura.layers";
-import { EYE_PRELOADS } from "@/components/scenes/eye/eye.layers";
+import { HERO_PRELOADS } from "@/components/sections/Hero/hero.layers";
 import { buildThemeBootstrapScript } from "@/theme/resolveTheme";
 import { Providers } from "./providers";
 
@@ -28,8 +32,6 @@ import { Providers } from "./providers";
  *   de fuente y es el de esta cara. Las otras tres caras de Hanken
  *   (cyrillic-ext, vietnamese, latin-ext) se declaran pero NO se precargan, así
  *   que no pueden ser el aviso.
- * - «`preload: false` en la fuente secundaria»: `JetBrains_Mono`, justo debajo,
- *   ya lo lleva desde el 2026-08-08.
  *
  * QUEDA `preload: false` AQUÍ, Y NO SE HACE: silenciaría el aviso quitando la
  * precarga de la fuente que el PRIMER pintado necesita, con la carga en vuelo
@@ -65,14 +67,30 @@ const fontBody = Hanken_Grotesk({
   display: "swap",
   variable: "--font-body",
 });
-const fontMono = JetBrains_Mono({
+/**
+ * Una letra por materia. Sin precarga: son rótulos con posición fija, así que
+ * su llegada no mueve nada, y en las legales ni siquiera se usan. Bricolage
+ * va solo en 800: pedir más pesos sube el fichero de 21.844 a 41.248 B.
+ */
+const fontPaper = Bricolage_Grotesque({
   subsets: ["latin"],
+  weight: "800",
   display: "swap",
-  variable: "--font-mono",
-  // Solo se usa bajo el pliegue (badges de Story/Features): medido en 40 KB
-  // dentro de la ventana critica de carga. `preload: false` saca su <link
-  // rel="preload"> del <head>, que competia por ancho de banda con recursos
-  // que SI hacen falta para el primer pintado (auditoria SEO 2026-08-08).
+  variable: "--font-paper",
+  preload: false,
+});
+const fontPrint = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-print",
+  preload: false,
+});
+const fontPixel = Jersey_10({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-pixel",
   preload: false,
 });
 
@@ -169,7 +187,7 @@ export function RootDocument({
     <html
       lang={lang}
       data-scroll-behavior="smooth"
-      className={`${fontBody.variable} ${fontMono.variable}`}
+      className={`${fontBody.variable} ${fontPaper.variable} ${fontPrint.variable} ${fontPixel.variable}`}
       /*
        * El script anti-flash del `<head>` escribe `data-theme` en ESTE
        * elemento antes de que React hidrate. React compara los atributos del
@@ -270,38 +288,9 @@ export function RootDocument({
          * Task 31 no se sostiene hoy. La prop está puesta arriba, con el
          * razonamiento de su alcance y la verificación que lo respalda.
          *
-         * ALCANCE REAL, declarado explícitamente (no todo lo que cambia con
-         * el tema queda cubierto pre-pintado):
-         *   - CUBIERTO: `body { background-color; color }` y las 6
-         *     variables CSS de geometría de Hero (`--hero-title-vw` y
-         *     compañía, `GlobalStyles.tsx`) — las únicas propiedades que
-         *     cambian TAMAÑO/POSICIÓN entre temas. Con la entrega de Task
-         *     31, cubierto de verdad ANTES del primer pintado en los 5
-         *     caminos de resolución medidos (storage/prefers × control),
-         *     no solo cuando el contenido protegido resultaba invisible por
-         *     casualidad.
-         *   - NO CUBIERTO, y verificado que NO hace falta cubrirlo:
-         *     `HeroBackdrop.tsx` elige Aura (claro) vs Eye (oscuro) por
-         *     `themeName` de React, que arranca en "light" y se corrige
-         *     tras montar — pero el propio stack "pending" (el estado en el
-         *     que arranca SIEMPRE, sea cual sea el tema) ya declara
-         *     `opacity: 0` en `aura.parts.tsx`/`eye.parts.tsx` (mecanismo
-         *     preexistente a esta tarea, no introducido por ella). Medido
-         *     en navegador real con un muestreo por `requestAnimationFrame`
-         *     (566 muestras a lo largo de 3,5s, visitante de sistema
-         *     oscuro sin storage): la opacidad máxima observada de las
-         *     capas de Aura fue **0** en TODAS las muestras — nunca llega a
-         *     pintarse.
-         *   - NO CUBIERTO y ACEPTADO como límite: Story/Features/Journey/
-         *     Contact siguen montando su rama CLARA hasta que
-         *     `ThemeProvider` corrige tras hidratar. No contribuyen al CLS
-         *     medido (están fuera del viewport en el instante del shift,
-         *     scroll 0), pero un visitante que scrollee de inmediato podría
-         *     ver un instante de rama clara. Cerrarlo del todo exigiría o
-         *     bien tolerar un mismatch de hidratación estructural
-         *     (descartado, ver arriba) o bien un rediseño de "doble render
-         *     + reveal por CSS" que excede el alcance de esta tarea —
-         *     candidato a una tarea futura, no un hueco silencioso.
+         * ALCANCE: todo el arte y el color de la home salen de variables CSS
+         * bajo `data-theme` (`materia.ts`), así que el tema correcto está
+         * puesto antes del primer pintado y nada cambia al hidratar.
          *
          * LAS PRECARGAS QUE VIAJAN EN ESTE SCRIPT SE ACOTAN A LA HOME DESDE
          * DENTRO DEL PROPIO SCRIPT (2026-08-18, crítica #11), no desde aquí:
@@ -319,10 +308,7 @@ export function RootDocument({
         <script
           id="theme-bootstrap"
           dangerouslySetInnerHTML={{
-            __html: buildThemeBootstrapScript({
-              light: AURA_PRELOADS,
-              dark: EYE_PRELOADS,
-            }),
+            __html: buildThemeBootstrapScript(HERO_PRELOADS),
           }}
         />
       </head>

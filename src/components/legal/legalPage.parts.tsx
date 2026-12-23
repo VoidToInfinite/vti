@@ -401,9 +401,9 @@ export const ScSection = styled.section`
 
 export const ScSectionHeading = styled.h2`
   margin: 0 0 ${({ theme }) => theme.data.space[4]};
-  font-size: ${({ theme }) => theme.data.type.scale.h3.size};
-  font-weight: ${({ theme }) => theme.data.type.scale.h3.weight};
-  line-height: ${({ theme }) => theme.data.type.scale.h3.lineHeight};
+  font-size: ${({ theme }) => theme.data.type.scale.h2.size};
+  font-weight: ${({ theme }) => theme.data.type.scale.h2.weight};
+  line-height: ${({ theme }) => theme.data.type.scale.h2.lineHeight};
   color: ${({ theme }) => theme.data.semantic.text};
 `;
 

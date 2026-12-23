@@ -58,7 +58,6 @@ describe("scalar tokens", () => {
   describe("zIndex: todos los valores", () => {
     it("contiene la escala completa de capas", () => {
       const expectedZIndex = {
-        base: 0,
         raised: 10,
         stickyNav: 100,
         dropdown: 200,
@@ -69,7 +68,6 @@ describe("scalar tokens", () => {
     });
 
     it("mantiene el orden correcto de capas", () => {
-      expect(zIndex.base).toBeLessThan(zIndex.raised);
       expect(zIndex.raised).toBeLessThan(zIndex.stickyNav);
       expect(zIndex.stickyNav).toBeLessThan(zIndex.dropdown);
       expect(zIndex.dropdown).toBeLessThan(zIndex.overlay);

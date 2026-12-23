@@ -5,7 +5,6 @@ import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 import { NAVBAR_LABEL_QUERY } from "@/components/layout/Navbar/navbarContainer";
 import { IconButton } from "@/components/ui/IconButton/IconButton";
-import { useThemeScrollReset } from "@/hooks/useThemeScrollReset";
 import { useTheme } from "@/theme/ThemeProvider";
 import { IconMoon, IconSun } from "./ThemeIcons";
 
@@ -42,80 +41,7 @@ import { IconMoon, IconSun } from "./ThemeIcons";
 // a todos los idiomas futuros). El nombre de las claves sigue siendo el de la
 // ACCIÓN, que es lo que el control hace.
 //
-// LA ETIQUETA ANUNCIA LO QUE EL CONTROL HACE DE VERDAD (decisión del dueño,
-// 2026-09-04, tras tres rondas de crítica externa penalizando este punto en
-// Nielsen H4 «consistencia y estándares»). El hallazgo: este botón se
-// presentaba como una preferencia de visualización -- «Tema claro activo:
-// cambiar a tema oscuro» -- y lo que hace es CAMBIAR EL DOCUMENTO. Medido en
-// Chrome real sobre el build de producción a 1440x900, castellano: el alto de
-// la página pasa de 6.432 px en claro a 10.976 px en oscuro (+71 %), Story
-// pasa de rejilla de tarjetas a deck de diapositivas, Journey de recorrido a
-// deck, y la composición se espeja (en claro el arte va a un lado y la copia
-// al otro; en oscuro al revés). Un control que promete color y entrega otra
-// página incumple la expectativa que él mismo crea.
-//
-// LA FORMA ELEGIDA es «nombre accesible + rótulo», no un texto de apoyo
-// aparte, y el motivo es que este control ya tenía media solución escrita: su
-// nombre accesible es una oración de dos mitades (estado, luego acción) desde
-// la crítica #9, así que la consecuencia cabe como tercera mitad de la MISMA
-// oración -- «..., que recompone la página entera con las secciones en
-// diapositivas y un recorrido más largo» -- sin añadir ni una clave, ni una frase
-// compuesta por concatenación, ni un párrafo de advertencia en una fila de
-// 56 px de alto. Esa oración llega por DOS canales y no solo al lector de
-// pantalla: es el `aria-label` y es el `title` (el globo que ve cualquiera que
-// pase el cursor). Hasta el 2026-09-13 llegaba además por un tercero, un rótulo
-// visible con su primera mitad («Tema claro»/«Tema oscuro», crítica externa
-// #18, hallazgo O-3); el dueño lo retiró y el conmutador vuelve a ser solo
-// icono a cualquier ancho.
-//
-// EL TONO ES DE CARACTERÍSTICA, NO DE AVISO, y es parte de la decisión: se
-// describe lo que se gana («otra composición», «en diapositivas»), no se
-// advierte de un peligro. No hay nada que temer -- el cambio es reversible con
-// el mismo botón, y `useThemeScrollReset` ya devuelve al lector a la sección
-// que estaba leyendo (ver su docblock).
-//
-// D6 (2026-08-04): `onClick` ya NO llama a `toggleTheme` directo -- pasa por
-// `useThemeScrollReset`. HISTORIA: hasta Task 17 (plan premium F1-F5,
-// 2026-08-11) ese hook decidia si habia que volver arriba (viaje de scroll)
-// antes de cambiar el tema; Task 17 retiro ese viaje por completo (una
-// auditoria independiente midio que era el propio viaje el que tiraba la
-// posicion de lectura -- ver el docblock de cabecera de useThemeScrollReset.ts
-// para el porque completo). Hoy el tema cambia SIEMPRE en el mismo tick del
-// click; el scroll solo se toca DESPUES, y de forma instantanea, para
-// devolver al lector a la seccion que estaba leyendo -- el documento cambia
-// de alto x2,20 entre temas y mantener el scrollY absoluto lo dejaba en otra
-// seccion (enmienda 2026-08-17, ver el docblock de useThemeScrollReset.ts).
-// `themeName` sigue saliendo de `useTheme()` tal cual: el icono/etiqueta
-// muestran el tema ACTIVO en todo momento.
-//
-// A PROPOSITO no se pasa `disabled` (revision 2026-08-04): un <button>
-// nativo que pasa a disabled deja de ser enfocable y el navegador le
-// arrebata el foco (lo manda a <body>). Un usuario de teclado que activa el
-// toggle con Enter/Espacio perderia el foco mientras dure el cruce de
-// composiciones del hero (hasta HERO_COPY_RETURN_MS), y al reactivarse el
-// boton el foco YA NO esta ahi -- tendria que volver a tabular desde el
-// principio del documento. Un lector de pantalla, ademas, anuncia
-// "deshabilitado" justo tras la pulsacion, que se lee como "tu accion ha
-// fallado", no como "tu accion esta en marcha".
-//
-// Task 5 (plan premium F1-F5): en su lugar se pasa `aria-busy={busy}` --
-// `busy` (`useThemeScrollReset`) cubre el cruce de composiciones del hero
-// (ver el docblock del hook) cuando va a ocurrir uno. Es la senal para quien
-// NO ve nada moverse ante sus ojos (un lector de pantalla): "esta accion
-// sigue en marcha", sin tocar la focusabilidad. Se pasa como atributo nativo, NO como
-// la prop `loading` de Button (que Button.tsx acopla a `disabled` a
-// proposito para su propio caso de uso -- formularios que quieren bloquear
-// el reenvio, ver Button.test.tsx "en loading marca aria-busy y
-// deshabilita") -- reutilizar `loading` aqui reintroduciria exactamente el
-// bug de foco de la lección de arriba. `aria-busy` es un atributo ARIA
-// estandar que `IconButton`/`Button` reenvian sin mas via `{...rest}`
-// (Button.tsx spread `{...rest}` DESPUES de su propio `aria-busy={loading ||
-// undefined}`, asi que el valor de aqui gana); el indicador visual minimo lo
-// declara IconButton.tsx a partir de ese mismo atributo, no de una prop
-// nueva, para que CSS y ARIA no puedan divergir. `aria-busy={busy ||
-// undefined}` (no `busy` a secas) omite el atributo por completo cuando NO
-// esta ocupado, en vez de dejar `aria-busy="false"` -- mismo patron que
-// Button.tsx usa para `loading`.
+// Sin `disabled`: un botón que se deshabilita al pulsarlo pierde el foco.
 /**
  * Hueco del conmutador, y SU SALIDA SIN JAVASCRIPT (crítica externa #10,
  * hallazgo A, P1).
@@ -124,10 +50,9 @@ import { IconMoon, IconSun } from "./ThemeIcons";
  * del motor, no bloqueo de los `*.js` --: este botón se pinta visible y con
  * aspecto activo mientras `data-theme` ni siquiera existe en el `<html>` y
  * ningún manejador puede correr. `requestThemeChange` es JavaScript de cabo a
- * rabo (`useThemeScrollReset` -> `toggleTheme` del `ThemeProvider`), así que
+ * rabo (`toggleTheme` del `ThemeProvider`), así que
  * pulsar no hacía nada y nada lo explicaba. Sin JavaScript el sitio se sirve
- * SIEMPRE en la composición clara (el HTML horneado monta el stack claro, ver
- * el docblock del guard de `eyeStagger` en `eye.parts.tsx`): no hay ningún
+ * SIEMPRE en claro: no hay ningún
  * segundo tema al que se pueda llegar, ni por enlace ni por ruta.
  *
  * Por eso se OCULTA en vez de avisar: un `<noscript>` como el del formulario
@@ -241,8 +166,7 @@ const ScThemeToggleButton = styled(IconButton)`
 
 export function ThemeToggle(): ReactElement {
   const { t } = useTranslation("common");
-  const { themeName } = useTheme();
-  const { requestThemeChange, busy } = useThemeScrollReset();
+  const { themeName, toggleTheme } = useTheme();
   const isLight = themeName === "light";
   const label = isLight
     ? t("Common.ThemeToggle.switchToDark")
@@ -258,9 +182,8 @@ export function ThemeToggle(): ReactElement {
            pasa. El nombre accesible y el globo del cursor llegan por
            `aria-label` y `title`. */
         icon={isLight ? <IconSun /> : <IconMoon />}
-        onClick={requestThemeChange}
+        onClick={toggleTheme}
         aria-label={label}
-        aria-busy={busy || undefined}
         title={label}
       />
     </ScThemeToggleSlot>

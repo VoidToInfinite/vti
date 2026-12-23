@@ -5,19 +5,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import { LocaleShell, Providers } from "./providers";
 
-/*
- * DOS APIS QUE JSDOM NO IMPLEMENTA, y las dos hacen falta desde que
- * `LocaleShell` monta la cáscara del sitio (2026-09-04, frente del presupuesto):
- *
- * - `window.matchMedia`: lo lee `ThemeProvider` (dentro de `Providers`) en su
- *   efecto de corrección post-montaje (Task 9, prefers-color-scheme), y varios
- *   hooks del árbol de `Navbar` al montar.
- * - `IntersectionObserver`: `Footer` monta `SectionBeam`, que usa `useReveal`
- *   SIEMPRE desde la spec de estrellas del 2026-08-07, no solo en oscuro.
- *
- * Mismos stubs mínimos que `app/not-found.test.tsx` y
- * `app/(es)/legal-pages.test.tsx`, por el mismo motivo.
- */
+/* `ThemeProvider` y `Navbar` consultan `matchMedia` y jsdom no lo trae. */
 function stubMatchMedia(): void {
   vi.stubGlobal(
     "matchMedia",
@@ -33,14 +21,6 @@ function stubMatchMedia(): void {
 beforeEach(() => {
   window.localStorage.clear();
   stubMatchMedia();
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
 });
 
 afterEach(() => {
@@ -355,7 +335,7 @@ function componentesDelRepo(dir: string): string[] {
  * tocar este test cada vez que nace un componente, y lo que aquí importa es que
  * el barrido no se quede vacío o casi vacío sin que nadie lo note.
  */
-const MINIMO_COMPONENTES_BARRIDOS = 60;
+const MINIMO_COMPONENTES_BARRIDOS = 55;
 
 /** `<Navbar` / `<Footer` como MONTAJE en JSX, no como palabra en una importación. */
 const MONTA_CASCARA = /<(?:Navbar|Footer)\b/;

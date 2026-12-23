@@ -113,8 +113,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     key: "onSite",
     items: [
       { key: "story", href: "/#story", kind: "section" },
-      { key: "journey", href: "/#journey", kind: "section" },
       { key: "features", href: "/#features", kind: "section" },
+      { key: "journey", href: "/#journey", kind: "section" },
       { key: "contact", href: "/#contact", kind: "section" },
       /* QUINTO DESTINO, ÚLTIMO DEL GRUPO (decisión del dueño D2, 2026-09-02;
          crítica #15, hallazgo C 5, pendiente desde la #12).
@@ -440,8 +440,8 @@ export const NAV_BAR_GROUP_KEY: NavGroupKey = "onSite";
  */
 export const NAV_BAR_NARROW_SECTION_KEYS: readonly string[] = [
   "story",
-  "journey",
   "features",
+  "journey",
   "contact",
 ];
 

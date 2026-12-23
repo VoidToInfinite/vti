@@ -138,22 +138,22 @@ const TEMPLATE_COMMENT_BYTES_MAX = 77522;
 
 /**
  * Suelo del barrido, TECLEADO A MANO (atadura de extensión, dirección 1: que
- * el candado no se vacíe en silencio). El 2026-09-05 el barrido ve 101
- * ficheros; el suelo se deja en 95 para que una reorganización pequeña no lo
+ * el candado no se vacíe en silencio). Con la landing E el barrido ve 82
+ * ficheros; el suelo se deja en 78 para que una reorganización pequeña no lo
  * ponga rojo por sí sola, y lo bastante cerca para que vaciar el barrido --el
  * fallo que de verdad importa, porque dejaría el techo pasando por vacuidad--
  * no pueda pasar desapercibido.
  */
-const MINIMO_FICHEROS_BARRIDOS = 95;
+const MINIMO_FICHEROS_BARRIDOS = 78;
 
 /**
  * Suelo de templates encontrados (atadura de extensión, dirección 2: que el
  * techo no se cumpla porque el reconocedor de templates ha dejado de
  * reconocerlos). Un fallo en `esTagStyled` no vaciaría el barrido de FICHEROS
  * --seguirían leyéndose los 101--, pero sí el de templates, y con él la cuenta
- * de bytes. El 2026-09-05 son 414; el suelo se deja en 380.
+ * de bytes. Con la landing E son 191; el suelo se deja en 180.
  */
-const MINIMO_TEMPLATES = 380;
+const MINIMO_TEMPLATES = 180;
 
 interface ComentarioDeTemplate {
   readonly bytes: number;

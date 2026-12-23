@@ -59,19 +59,6 @@ vi.mock("next/navigation", async () => {
 
 beforeEach(() => {
   stubMatchMedia();
-  /*
-   * `Footer` monta `SectionBeam`, que usa `useReveal` -> `IntersectionObserver`
-   * (ausente en jsdom). Mismo stub que `app/(es)/legal-pages.test.tsx` y
-   * `app/not-found.test.tsx` por la misma razón.
-   */
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
 });
 
 afterEach(() => {

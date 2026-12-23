@@ -1,46 +1,36 @@
 {
     "Home": {
         "hero": {
-            "tagline": "Del vacío al infinito: un proyecto para aprender, imaginar y jugar.",
-            "subtitle": "Tu presente ya es tu futuro, solo falta que sigas definiéndolo."
+            "tagline": "Del vacío al infinito: un proyecto para aprender, imaginar y jugar."
         },
         "cta": {
             "story": "Leer la historia"
         },
         "story": {
-            "kicker": "¿Por qué VoidToInfinite?",
             "titleLead": "De la curiosidad",
             "titleAccent": "a la creación.",
             "body": "VoidToInfinite es un proyecto donde el aprendizaje se encuentra con la imaginación y el juego impulsa el progreso. Exploro ideas, construyo habilidades con sentido y transformo la curiosidad en experiencias que se pueden compartir.",
-            "support": "Aunque el infinito está en todas partes, es el conocimiento lo que lo trae a la realidad.",
             "statement": {
                 "first": "Cada idea",
                 "second": "puede ser",
                 "third": "un nuevo comienzo"
             },
-            "figureAlt": "Figura celestial ofreciendo la palma abierta",
-            "sceneAlt": "Figura celestial que sostiene un núcleo de luz a la altura del pecho, rodeada de anillos orbitales en una nebulosa violeta",
-            "railLabel": "Progreso de la historia",
             "pillars": {
                 "learn": {
                     "title": "Aprende con propósito",
-                    "body": "Conocimiento que inspira comprensión y abre nuevas posibilidades.",
-                    "inspiration": "Empieza por una pregunta que te incomode. Sigue el hilo aunque no lleve donde esperabas. Lo que aprendes así no se olvida. Se queda contigo y cambia cómo miras lo siguiente."
+                    "body": "Conocimiento que inspira comprensión y abre nuevas posibilidades."
                 },
                 "create": {
                     "title": "Crea con claridad",
-                    "body": "Las ideas cobran sentido cuando se pueden explorar, construir y compartir.",
-                    "inspiration": "Una idea vaga no se defiende sola. Ponla en pie, dale forma, enséñasela a alguien. En cuanto existe fuera de tu cabeza, empieza a mejorar. Y tú con ella."
+                    "body": "Las ideas cobran sentido cuando se pueden explorar, construir y compartir."
                 },
                 "grow": {
                     "title": "Crece en comunidad",
-                    "body": "El aprendizaje se vuelve infinito cuando el conocimiento circula entre personas.",
-                    "inspiration": "Nadie llega lejos explicándose solo a sí mismo. Cuenta lo que sabes, aunque te parezca poco. Alguien lo necesitaba hoy. Mañana serás tú quien lo necesite."
+                    "body": "El aprendizaje se vuelve infinito cuando el conocimiento circula entre personas."
                 },
                 "practice": {
                     "title": "La práctica lo hace real",
-                    "body": "El conocimiento se vuelve tuyo cuando lo pones a prueba: tropiezos incluidos.",
-                    "inspiration": "Lee menos, prueba más. Rompe algo a propósito y arréglalo. El error que entiendes vale más que el acierto que copiaste. Ahí es donde el conocimiento se vuelve tuyo."
+                    "body": "El conocimiento se vuelve tuyo cuando lo pones a prueba: tropiezos incluidos."
                 }
             },
             "communityLink": "Únete a la comunidad en Discord"
@@ -49,10 +39,6 @@
             "title": "Tu viaje no tiene un último paso.",
             "body": "Cada descubrimiento crea una pregunta nueva. Cada habilidad abre otro camino. El viaje continúa mientras quede curiosidad.",
             "quote": "El destino no es el infinito. El viaje lo es.",
-            "figureAlt": "Figura celestial señalando hacia arriba con el índice",
-            "sceneAlt": "Figura celestial de brazos abiertos al final de un sendero de luz que atraviesa una hilera de arcos",
-            "stepPosition": "Paso {{current}} de {{total}}",
-            "railLabel": "Progreso del viaje",
             "steps": {
                 "discover": {
                     "label": "Descubre",
@@ -81,7 +67,6 @@
             }
         },
         "features": {
-            "kicker": "¿Por dónde empiezas?",
             "title": "Tres formas de seguir avanzando.",
             "intro": "Aprendizaje, imaginación y juego son la misma curiosidad vista desde tres ángulos. Cada uno te da una manera distinta de convertir lo que sabes en algo real.",
             "learning": {
@@ -93,8 +78,7 @@
                     "three": "Avanzar despacio y no perder el hilo",
                     "four": "Parar cuando toca, sin deuda pendiente"
                 },
-                "cta": "Hablemos de aprender",
-                "figureAlt": "Figura celestial estudiando una tableta holográfica"
+                "cta": "Hablemos de aprender"
             },
             "imagination": {
                 "title": "Imagina",
@@ -105,8 +89,7 @@
                     "three": "Sacar la idea de la cabeza cuanto antes",
                     "four": "Tomarse en serio las ideas pequeñas"
                 },
-                "cta": "Cuéntame tu idea",
-                "figureAlt": "Figura celestial pensando con un corazón radiante"
+                "cta": "Cuéntame tu idea"
             },
             "gaming": {
                 "title": "Juega",
@@ -117,10 +100,8 @@
                     "three": "Jugar acompañado siempre que se pueda",
                     "four": "Celebrar lo conseguido, por pequeño que sea"
                 },
-                "cta": "Únete a la partida",
-                "figureAlt": "Figura celestial alzando un trofeo de estrella dorada"
-            },
-            "sceneAlt": "Figura celestial cubierta de estrellas que sostiene un punto de luz en la palma abierta, rodeada por una órbita de discos con los iconos de aprender, imaginar y jugar"
+                "cta": "Únete a la partida"
+            }
         },
         "about": {
             "title": "¿Qué es VoidToInfinite?",
@@ -131,11 +112,11 @@
             "proof": "Esta web está hecha con el mismo criterio y respeta a quien la visita: no usa analítica, no hace seguimiento y no envía una sola petición a terceros."
         },
         "contact": {
-            "titleLead": "Construyamos algo",
+            "titleLead": "Construyamos",
+            "titleObject": "algo",
             "titleAccent": "infinito.",
             "body": "¿Tienes una pregunta, una idea o una colaboración en mente?",
             "bodySecond": "Escríbeme por correo: me encantará leerte.",
-            "figureAlt": "Figura celestial saludando",
             "cards": {
                 "community": {
                     "title": "Únete a la comunidad",
@@ -172,8 +153,7 @@
                 "copied": "Copiada",
                 "copyError": "No se pudo copiar automáticamente. Selecciona la dirección de arriba."
             },
-            "privacyNote": "Navegar por esta web no envía ningún dato tuyo a terceros: no hay analítica ni rastreo. Escribirme abre tu propio cliente de correo. El envío lo haces tú, no un servidor mío.",
-            "sceneAlt": "Figura celestial cubierta de estrellas, de frente y con la palma alzada en señal de saludo, sobre un cielo casi negro con polvo de estrellas y estelas violetas"
+            "privacyNote": "Navegar por esta web no envía ningún dato tuyo a terceros: no hay analítica ni rastreo. Escribirme abre tu propio cliente de correo. El envío lo haces tú, no un servidor mío."
         }
     }
 }

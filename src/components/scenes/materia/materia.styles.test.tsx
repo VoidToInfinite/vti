@@ -1,0 +1,61 @@
+import styled from "styled-components";
+import { describe, expect, it } from "vitest";
+import { renderWithProviders } from "@/test/test-utils";
+import { drifts, leaves, skinImage } from "./materia.styles";
+
+const ScDrift = styled.i`
+  ${drifts}
+`;
+const ScLeave = styled.i`
+  ${leaves}
+`;
+const ScSkin = styled.i`
+  ${skinImage("papel")}
+`;
+
+/** Condiciones (`@media`, `@supports`) que rodean cada `animation` inyectada. */
+function animationGuards(rules: CSSRuleList, guards: string[] = []): string[] {
+  return [...rules].flatMap((rule) => {
+    const group = rule as CSSMediaRule;
+    if (group.cssRules && !/^@keyframes/.test(rule.cssText)) {
+      const condition = rule.cssText.slice(0, rule.cssText.indexOf("{"));
+      return animationGuards(group.cssRules, [...guards, condition]);
+    }
+    return /animation(-timeline)?:/.test(rule.cssText) &&
+      !/^@keyframes/.test(rule.cssText)
+      ? [guards.join(" ")]
+      : [];
+  });
+}
+
+describe("movimiento de las capas", () => {
+  it("solo existe con líneas de tiempo de scroll y sin «reducir movimiento»", () => {
+    renderWithProviders(
+      <>
+        <ScDrift />
+        <ScLeave />
+      </>,
+    );
+    const guards = [...document.styleSheets].flatMap((sheet) =>
+      animationGuards(sheet.cssRules),
+    );
+    expect(guards.length).toBeGreaterThanOrEqual(2);
+    for (const guard of guards) {
+      expect(guard).toContain("prefers-reduced-motion: no-preference");
+      expect(guard).toContain("animation-timeline: view()");
+    }
+  });
+});
+
+describe("skinImage", () => {
+  it("cambia de carpeta con el tema del documento, no con el de React", () => {
+    renderWithProviders(<ScSkin />);
+    const css = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText))
+      .join("\n");
+    expect(css).toMatch(/\/e\/claro\/papel\.webp/);
+    expect(css).toMatch(
+      /:root\[data-theme="dark"\][^{]*\{[^}]*\/e\/oscuro\/papel\.webp/,
+    );
+  });
+});

@@ -72,8 +72,8 @@ const EXPECTED_ITEMS: Record<
 > = {
   onSite: [
     { key: "story", href: "/#story", kind: "section" },
-    { key: "journey", href: "/#journey", kind: "section" },
     { key: "features", href: "/#features", kind: "section" },
+    { key: "journey", href: "/#journey", kind: "section" },
     { key: "contact", href: "/#contact", kind: "section" },
     // `about` se suma el 2026-09-02 (decisión del dueño D2, crítica #15): la
     // quinta sección de la home, hasta entonces alcanzable solo desplazándose.
@@ -380,8 +380,8 @@ describe("la partición de la barra de escritorio (decisión D2)", () => {
     );
     expect(NAV_BAR_NARROW_SECTION_KEYS).toEqual([
       "story",
-      "journey",
       "features",
+      "journey",
       "contact",
     ]);
     /* La barra NO gana un quinto enlace por que el modelo gane una sección:

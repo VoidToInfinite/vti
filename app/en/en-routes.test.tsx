@@ -74,22 +74,6 @@ const paginasLegales = [
 
 beforeEach(() => {
   window.localStorage.clear();
-  // Los documentos legales y la home montan `Footer`, que desde 2026-08-07
-  // monta `SectionBeam` siempre -- y `SectionBeam` usa `useReveal`, que llama a
-  // `IntersectionObserver`, ausente en jsdom. Mismo stub que ya usan
-  // `Footer.test.tsx` y `legal-pages.test.tsx` por el mismo motivo.
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      constructor() {}
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-      takeRecords(): [] {
-        return [];
-      }
-    },
-  );
   vi.stubGlobal(
     "matchMedia",
     vi.fn().mockImplementation((query: string) => ({

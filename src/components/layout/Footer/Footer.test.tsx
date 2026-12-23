@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import type { DefaultTheme } from "styled-components";
 import { renderWithProviders, screen, waitFor } from "@/test/test-utils";
 import esCommon from "@/i18n/locales/es/common.json";
@@ -13,7 +13,6 @@ import { LEGAL_ROUTE_KEYS, routePath } from "@/config/site";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { PRESS } from "@/motion/vocabulary";
 import { themes } from "@/theme/themes";
-import { FOOTER_DARK_BG, FOOTER_STARS } from "./footer.layers";
 import { Footer } from "./Footer";
 
 /*
@@ -31,31 +30,9 @@ import { Footer } from "./Footer";
  * resources`, y la columna que se llamaba «Explore» pasa a llamarse «On Site»
  * («En el sitio» en español). En la misma entrega, «Resources» se reduce a un
  * unico enlace, VTI - SDK, por encargo del usuario.
- *
- * Entrega 2026-08-07 (spec `2026-08-07-footer-beam-estrellas-tema-claro-design.md`,
- * D3/D4/D5/D6/D7): el haz (`SectionBeam`) y el campo de 24 estrellas dejan de
- * ser exclusivos de oscuro -- se montan en LOS DOS TEMAS -- y el
- * `border-top` de la rama clara se retira. Varios tests de más abajo
- * SUSTITUYEN a los que hasta esta entrega afirmaban lo contrario; se marcan
- * en el sitio.
  */
 
-beforeEach(() => {
-  // El footer monta `<SectionBeam />` en oscuro, que usa `useReveal`
-  // internamente -- jsdom no implementa `IntersectionObserver`. Mismo stub
-  // que `Contact.test.tsx`/`SectionBeam.test.tsx`.
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      constructor() {}
-      observe(): void {}
-      disconnect(): void {}
-    },
-  );
-});
-
 afterEach(() => {
-  vi.unstubAllGlobals();
   window.localStorage.clear();
 });
 
@@ -63,8 +40,7 @@ afterEach(() => {
  * Texto CSS de las reglas que styled-components inyectó para un elemento
  * (jsdom no evalúa NINGÚN `@media`, así que un guard de
  * `prefers-reduced-motion` solo se puede atar inspeccionando el TEXTO de la
- * regla, nunca con `getComputedStyle`). Mismo helper que ya usan
- * `Contact.test.tsx`/`SectionBeam.test.tsx`.
+ * regla, nunca con `getComputedStyle`). Mismo helper que `Contact.test.tsx`.
  */
 function cssRuleTextFor(el: HTMLElement): string {
   const classes = Array.from(el.classList);
@@ -78,27 +54,6 @@ function cssRuleTextFor(el: HTMLElement): string {
     })
     .filter((text) => classes.some((cls) => text.includes(`.${cls}`)))
     .join("\n");
-}
-
-/** El campo de estrellas es el único contenedor `aria-hidden` con
- *  `FOOTER_STARS.length` hijos -- `SectionBeam` también es `aria-hidden`,
- *  pero monta 5 hijos fijos, nunca 24, así que este filtro los distingue sin
- *  depender de un índice de posición en el DOM. (`Logo` también se monta
- *  como `aria-hidden` -- decorativo, sin `title` -- en los DOS temas: no
- *  sirve como señal de "esto es de la rama oscura", por eso el filtro es por
- *  número de hijos y no por la mera presencia del atributo.) */
-function findStarsContainer(container: HTMLElement): HTMLElement | undefined {
-  return Array.from(container.querySelectorAll('[aria-hidden="true"]')).find(
-    (el) => el.children.length === FOOTER_STARS.length,
-  ) as HTMLElement | undefined;
-}
-
-/** `SectionBeam` es el único elemento del footer con `data-revealed` (lo
- *  escribe su propio `useReveal`, `SectionBeam.tsx`): sirve para detectar si
- *  se montó sin ambigüedad con `Logo`, que también es `aria-hidden` en los
- *  dos temas. */
-function findBeam(container: HTMLElement): HTMLElement | null {
-  return container.querySelector("[data-revealed]");
 }
 
 describe("Footer", () => {
@@ -190,17 +145,10 @@ describe("Footer", () => {
    */
   it("en tema oscuro SI muestra las columnas On Site y Discover, con sus 4+3 enlaces y sus anclas reales (D16)", async () => {
     window.localStorage.setItem("vti-theme", "dark");
-    const { container } = renderWithProviders(<Footer />);
-    const footerEl = container.querySelector("footer") as HTMLElement;
+    renderWithProviders(<Footer />);
 
-    // Espera al efecto de hidratación (ThemeProvider arranca siempre en
-    // "light" y se corrige a "dark" en un efecto tras montar). Desde
-    // 2026-08-07 (D6.3) el campo de estrellas ya NO sirve como señal de "el
-    // tema ya aplicó" -- se monta en los DOS temas -- así que la señal pasa a
-    // ser `FOOTER_DARK_BG` en el CSS inyectado del propio `<footer>`, que
-    // sigue siendo exclusivo de la rama oscura (D5).
     await waitFor(() => {
-      expect(cssRuleTextFor(footerEl)).toContain(FOOTER_DARK_BG);
+      expect(document.documentElement.dataset.theme).toBe("dark");
     });
 
     expect(screen.getByText(esCommon.Common.Nav.onSite)).toBeInTheDocument();
@@ -446,7 +394,6 @@ describe("Footer", () => {
    * `<a>` (`node_modules/next/dist/client/link.js:138`), así que nunca llega
    * al DOM -- por render, jsdom no tiene nada que leer, y el repo no mockea
    * `next/link` en ningún sitio para interceptar props. Mismo patrón que
-   * `footer.layers.test.ts` ("sin Math.random") y
    * `Hero.qa.test.tsx` ("candado de fuente"): leer el `.tsx` real con
    * `node:fs` y afirmar sobre su TEXTO, acotado al bloque de
    * `LEGAL_ROUTE_KEYS.map()` para no afirmar sobre cualquier `prefetch={false}`
@@ -460,7 +407,7 @@ describe("Footer", () => {
    * cita la cadena literal `prefetch={false}` en prosa. Sin despojar
    * comentarios antes de buscar, el assert pasaría en verde AUNQUE alguien
    * borrara la prop real -- por eso se despoja el comentario de bloque, igual
-   * que `footer.layers.test.ts`, antes de recortar el bloque.
+   * que otros candados de fuente, antes de recortar el bloque.
    */
   /*
    * Crítica externa #9, punto 1. El pie era la superficie ASIMÉTRICA de las
@@ -588,219 +535,6 @@ describe("Footer", () => {
       ).not.toBeInTheDocument();
     },
   );
-
-  describe("fondo y costura por tema (D17, y D6 de la spec 2026-08-07-footer-beam-estrellas-tema-claro-design.md)", () => {
-    it("en oscuro declara background-color con FOOTER_DARK_BG, position: relative, y no declara border-top (D5: sin cambios)", async () => {
-      window.localStorage.setItem("vti-theme", "dark");
-      const { container } = renderWithProviders(<Footer />);
-      const footerEl = container.querySelector("footer") as HTMLElement;
-
-      await waitFor(() => {
-        expect(cssRuleTextFor(footerEl)).toContain(FOOTER_DARK_BG);
-      });
-
-      const css = cssRuleTextFor(footerEl);
-      expect(css).toContain("position: relative");
-      expect(css).not.toContain("border-top");
-    });
-
-    /*
-     * SUSTITUYE al test que hasta esta entrega afirmaba que la rama clara
-     * "sí declara border-top": D6.4 lo retira -- ese borde era
-     * `neutral[100]`, exactamente el mismo color que `surfaceSunken` (el
-     * propio fondo del footer), 1.00:1 de contraste, invisible. D6.1 añade
-     * `position: relative`, sin el cual el haz y las estrellas (ahora
-     * montados también en claro) se anclarían fuera del footer.
-     */
-    it("en claro declara surfaceSunken, position: relative, y NO declara border-top (D6.1/D6.4)", () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const { container } = renderWithProviders(<Footer />);
-      const footerEl = container.querySelector("footer") as HTMLElement;
-
-      const css = cssRuleTextFor(footerEl);
-      // Sonda positiva: el selector SI ve reglas de este elemento.
-      expect(css).toContain("background-color:");
-      expect(css).toContain(themes.light.semantic.surfaceSunken);
-      expect(css).toContain("position: relative");
-      expect(css).not.toContain("border-top");
-      expect(css).not.toContain(FOOTER_DARK_BG);
-    });
-  });
-
-  describe("campo de estrellas (D9/D10, y D6.3 de la spec 2026-08-07-footer-beam-estrellas-tema-claro-design.md -- se monta en los DOS temas)", () => {
-    it.each([["light"], ["dark"]] as const)(
-      "en tema %s renderiza exactamente una estrella por entrada de FOOTER_STARS, dentro de un contenedor aria-hidden",
-      async (theme) => {
-        window.localStorage.setItem("vti-theme", theme);
-        const { container } = renderWithProviders(<Footer />);
-
-        await waitFor(() => {
-          expect(findStarsContainer(container)).toBeDefined();
-        });
-
-        const starsContainer = findStarsContainer(container) as HTMLElement;
-        expect(starsContainer).toHaveAttribute("aria-hidden", "true");
-        expect(starsContainer.children).toHaveLength(FOOTER_STARS.length);
-      },
-    );
-
-    it.each([["light"], ["dark"]] as const)(
-      "en tema %s la animación de titileo solo corre bajo no-preference y el bloque reduce fuerza animation: none (D8)",
-      async (theme) => {
-        window.localStorage.setItem("vti-theme", theme);
-        const { container } = renderWithProviders(<Footer />);
-
-        await waitFor(() => {
-          expect(findStarsContainer(container)).toBeDefined();
-        });
-
-        const starsContainer = findStarsContainer(container) as HTMLElement;
-        const firstStar = starsContainer.children[0] as HTMLElement;
-        const css = cssRuleTextFor(firstStar);
-
-        // Sonda positiva: el helper SI ve `animation:` bajo no-preference --
-        // si no la viera, el assert de ausencia de mas abajo pasaria por
-        // vacuidad.
-        expect(css).toContain("prefers-reduced-motion: no-preference");
-        expect(css).toContain("animation:");
-
-        const reduceLine = css
-          .split("\n")
-          .find(
-            (line) =>
-              line.includes("prefers-reduced-motion: reduce") &&
-              line.includes("animation:"),
-          );
-        expect(reduceLine).toBeDefined();
-        expect(reduceLine as string).toContain("animation: none");
-      },
-    );
-
-    /*
-     * Crítica externa #9, encargo transversal de tokens de movimiento: el
-     * titileo declaraba la palabra clave `ease-in-out`, la única curva del
-     * fichero fuera de `motion.easing` (regla 48 de `RULES.md`).
-     *
-     * Aquí SÍ vale un candado sobre el texto renderizado, a diferencia del
-     * caso que documenta `task/lessons.md` (2026-08-12, Task 19): allí el
-     * token resolvía al MISMO valor que el literal que sustituía, así que el
-     * CSS era indistinguible antes y después. `ease-in-out` y
-     * `motion.easing.standard` son textos DISTINTOS, así que la migración es
-     * observable en el CSS inyectado -- y la aserción de ausencia no es
-     * vacía: la sonda positiva de arriba ya comprueba que el helper ve la
-     * declaración `animation:` de verdad.
-     */
-    it.each([["light"], ["dark"]] as const)(
-      "en tema %s el titileo usa la curva de motion.easing.standard, no la palabra clave ease-in-out",
-      async (theme) => {
-        window.localStorage.setItem("vti-theme", theme);
-        const { container } = renderWithProviders(<Footer />);
-
-        await waitFor(() => {
-          expect(findStarsContainer(container)).toBeDefined();
-        });
-
-        const starsContainer = findStarsContainer(container) as HTMLElement;
-        const firstStar = starsContainer.children[0] as HTMLElement;
-        const animacion = cssRuleTextFor(firstStar)
-          .split("\n")
-          .find(
-            (line) =>
-              line.includes("prefers-reduced-motion: no-preference") &&
-              line.includes("animation:"),
-          );
-
-        expect(animacion).toBeDefined();
-        // Contra el token IMPORTADO (regla 38), nunca contra la cadena
-        // `cubic-bezier(...)` escrita a mano en el test.
-        expect(animacion as string).toContain(
-          themes[theme].motion.easing.standard,
-        );
-        expect(animacion as string).not.toContain("ease-in-out");
-      },
-    );
-
-    it("dos renders independientes producen el mismo marcado del campo de estrellas (D10: si viniera de Math.random(), diferirían)", async () => {
-      window.localStorage.setItem("vti-theme", "dark");
-
-      const first = renderWithProviders(<Footer />);
-      await waitFor(() => {
-        expect(findStarsContainer(first.container)).toBeDefined();
-      });
-      const firstHtml = (findStarsContainer(first.container) as HTMLElement)
-        .innerHTML;
-      first.unmount();
-
-      const second = renderWithProviders(<Footer />);
-      await waitFor(() => {
-        expect(findStarsContainer(second.container)).toBeDefined();
-      });
-      const secondHtml = (findStarsContainer(second.container) as HTMLElement)
-        .innerHTML;
-
-      expect(firstHtml.length).toBeGreaterThan(0);
-      expect(firstHtml).toBe(secondHtml);
-    });
-
-    /*
-     * Candado de D3/D4: el marcado de las 24 estrellas no puede ser
-     * IDENTICO entre temas (si lo fuera, `footerStarTint`/`footerStarGlow`
-     * no estarían resolviendo contra el tema activo). No comprueba colores
-     * concretos -- eso es responsabilidad de `footer.layers.test.ts`, contra
-     * los tokens reales -- solo que la salida DIFIERE.
-     */
-    it("el marcado del campo de estrellas difiere entre claro y oscuro (D3: dos tonalidades distintas)", async () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const light = renderWithProviders(<Footer />);
-      await waitFor(() => {
-        expect(findStarsContainer(light.container)).toBeDefined();
-      });
-      const lightHtml = (findStarsContainer(light.container) as HTMLElement)
-        .innerHTML;
-      light.unmount();
-
-      window.localStorage.setItem("vti-theme", "dark");
-      const dark = renderWithProviders(<Footer />);
-      await waitFor(() => {
-        expect(findStarsContainer(dark.container)).toBeDefined();
-      });
-      const darkHtml = (findStarsContainer(dark.container) as HTMLElement)
-        .innerHTML;
-
-      expect(lightHtml.length).toBeGreaterThan(0);
-      expect(lightHtml).not.toBe(darkHtml);
-    });
-  });
-
-  it("en oscuro monta el haz de costura (SectionBeam) -- sonda positiva de la ausencia de mas abajo", async () => {
-    window.localStorage.setItem("vti-theme", "dark");
-    const { container } = renderWithProviders(<Footer />);
-
-    await waitFor(() => {
-      expect(findBeam(container)).not.toBeNull();
-    });
-  });
-
-  /*
-   * SUSTITUYE al test que hasta esta entrega afirmaba que en claro NO se
-   * montaban el haz ni el campo de estrellas (D6.3 de la spec
-   * 2026-08-07-footer-beam-estrellas-tema-claro-design.md): las dos piezas
-   * pasan a montarse SIEMPRE. El test previo probaba la ausencia; este
-   * prueba la presencia, con el mismo par de finders.
-   */
-  it("en claro TAMBIÉN monta el haz de costura y el campo de 24 estrellas (D6.3)", () => {
-    // "light" es el tema por defecto del ThemeProvider (arranca ahí antes de
-    // cualquier efecto de hidratación), así que este render no necesita
-    // `waitFor`: si el haz/las estrellas dependieran todavía de `isDark`, ya
-    // estarían ausentes en este primer render sin esperar a nada.
-    window.localStorage.setItem("vti-theme", "light");
-    const { container } = renderWithProviders(<Footer />);
-
-    expect(findBeam(container)).not.toBeNull();
-    const starsContainer = findStarsContainer(container) as HTMLElement;
-    expect(starsContainer).toBeDefined();
-    expect(starsContainer.children).toHaveLength(FOOTER_STARS.length);
-  });
 
   /*
    * Task 9 (craft de interacción): footerLinkStyles (compartido por

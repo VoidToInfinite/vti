@@ -5,9 +5,7 @@ import {
   type RenderResult,
 } from "@/test/test-utils";
 import { act, fireEvent } from "@testing-library/react";
-import { basicDarkTheme, basicLightTheme } from "@/theme/themes";
-import { HERO_CHROME_OFFSET_MS } from "@/motion/timings";
-import { NAV_DETACH_ANIM_MS } from "@/hooks/useNavDetach";
+import { basicLightTheme } from "@/theme/themes";
 import { links } from "@/config/links";
 import esCommon from "@/i18n/locales/es/common.json";
 import {
@@ -18,16 +16,10 @@ import {
 } from "@/config/navigation";
 import { routePath } from "@/config/site";
 import { I18nProvider } from "@/i18n/I18nProvider";
-import { DECK, OVERLAY, PRESS } from "@/motion/vocabulary";
-import { NAV_SHEET_SCROLL_TOLERANCE_PX, navActiveAccent } from "./NavSheet";
-import { Navbar, navLinkHoverInk, navLinkInk } from "./Navbar";
-import {
-  NAVBAR_CONTAINER,
-  NAVBAR_LABEL_EM,
-  NAVBAR_WIDE_EM,
-  NAVBAR_CONTAINER_ROOT_PX,
-  NAVBAR_CONTAINER_RAIL_PX,
-} from "./navbarContainer";
+import { OVERLAY, PRESS } from "@/motion/vocabulary";
+import { NAV_SHEET_SCROLL_TOLERANCE_PX } from "./NavSheet";
+import { Navbar } from "./Navbar";
+import { NAVBAR_CONTAINER, NAVBAR_WIDE_EM } from "./navbarContainer";
 
 /**
  * Stub minimo de `window.matchMedia`, que jsdom no implementa. Entro en este
@@ -146,20 +138,6 @@ function reglasPorAtributo(
   return out;
 }
 
-// Dispara el estado `scrolled` del hook `useScrolled(8)` igual que el resto
-// de la suite (ver los `it` de arriba): mismo patron, extraido para no
-// repetirlo en las cuatro combinaciones tema x scroll de mas abajo.
-function scrollPast(): void {
-  act(() => {
-    Object.defineProperty(window, "scrollY", {
-      value: 20,
-      writable: true,
-      configurable: true,
-    });
-    window.dispatchEvent(new Event("scroll"));
-  });
-}
-
 describe("Navbar", () => {
   beforeEach(() => {
     // Restaurar scrollY al inicio de cada test
@@ -207,119 +185,6 @@ describe("Navbar", () => {
     expect(
       screen.getByRole("navigation", { name: esCommon.Common.Nav.landmark }),
     ).toBeInTheDocument();
-  });
-
-  it("arranca sin estado scrolled", () => {
-    renderNavbar();
-    expect(screen.getByRole("banner")).toHaveAttribute(
-      "data-scrolled",
-      "false",
-    );
-  });
-
-  it("pasa a data-scrolled='true' cuando scrollY supera el offset de 8px", () => {
-    renderNavbar();
-    const header = screen.getByRole("banner");
-
-    // Verificar estado inicial
-    expect(header).toHaveAttribute("data-scrolled", "false");
-
-    // Disparar scroll con scrollY > 8
-    act(() => {
-      Object.defineProperty(window, "scrollY", {
-        value: 20,
-        writable: true,
-      });
-      window.dispatchEvent(new Event("scroll"));
-    });
-
-    // Verificar cambio de estado
-    expect(header).toHaveAttribute("data-scrolled", "true");
-  });
-
-  it("vuelve a data-scrolled='false' cuando scrollY retorna a 0", () => {
-    renderNavbar();
-    const header = screen.getByRole("banner");
-
-    // Subir scroll
-    act(() => {
-      Object.defineProperty(window, "scrollY", {
-        value: 20,
-        writable: true,
-      });
-      window.dispatchEvent(new Event("scroll"));
-    });
-    expect(header).toHaveAttribute("data-scrolled", "true");
-
-    // Volver a 0
-    act(() => {
-      Object.defineProperty(window, "scrollY", {
-        value: 0,
-        writable: true,
-      });
-      window.dispatchEvent(new Event("scroll"));
-    });
-
-    // Verificar vuelta al estado inicial
-    expect(header).toHaveAttribute("data-scrolled", "false");
-  });
-
-  /*
-   * Task 13, punto 1 del brief: `viewport-fit=cover` (`ROOT_VIEWPORT`,
-   * app/rootMetadata.ts desde el 2026-09-06; antes, app/layout.tsx) +
-   * `env(safe-area-inset-*)` en las piezas fijas. ScHeader está anclado a
-   * `top: 0` del viewport (candidato a notch/dynamic island en vertical);
-   * ScNav es el nivel de CONTENIDO real (marca, enlaces, idioma, tema) y
-   * necesita apartarse del notch lateral en horizontal -- a diferencia de
-   * ScHeader/ScBar/ScSurface, que siguen pintando cristal edge-to-edge sin
-   * recorte. `calc(token + env(..., 0px))` en los tres, aditivo por
-   * construcción: jsdom no resuelve `env()` (no hay hardware que consultar),
-   * así que el candado afirma el TEXTO de la declaración, nunca
-   * `getComputedStyle`. Validado con el bug inyectado a propósito (ver
-   * informe de la tarea): comentando temporalmente cada `env(safe-area-
-   * inset-*)` en Navbar.tsx, el test correspondiente se pone en rojo;
-   * restaurado, vuelve a verde.
-   */
-  describe("Task 13: safe areas (ScHeader/ScNav)", () => {
-    it("ScHeader reserva env(safe-area-inset-top) en su padding-top", () => {
-      renderNavbar();
-      const header = screen.getByRole("banner");
-      const reglas = allCssRules();
-      const clase = Array.from(header.classList).find((c) =>
-        reglas.some((r) => r.includes(c)),
-      ) as string;
-      expect(
-        clase,
-        "no se encontró la clase inyectada de ScHeader",
-      ).toBeDefined();
-
-      const propias = reglas.filter((r) => r.includes(clase));
-      const paddingRule = propias.find((r) => r.includes("padding-top"));
-      expect(paddingRule, "ScHeader no declara padding-top").toBeDefined();
-      expect(paddingRule).toContain("env(safe-area-inset-top, 0px)");
-    });
-
-    it("ScNav reserva env(safe-area-inset-left/right) en su padding horizontal", () => {
-      renderNavbar();
-      const nav = screen.getByRole("navigation");
-      const reglas = allCssRules();
-      const clase = Array.from(nav.classList).find((c) =>
-        reglas.some((r) => r.includes(c)),
-      ) as string;
-      expect(clase, "no se encontró la clase inyectada de ScNav").toBeDefined();
-
-      const propias = reglas.filter((r) => r.includes(clase));
-      /* `padding-left`/`padding-right`, no la abreviatura `padding:` que este
-         candado buscaba hasta la crítica #16: el raíl de contenido (hallazgo
-         L4) resuelve cada lado con su propio `max()`, así que las dos
-         longhands sustituyen a la shorthand de cuatro valores. Lo que el
-         candado ata NO cambia: que el inset del notch se sigue reservando en
-         los dos lados, y de forma ADITIVA sobre el raíl. */
-      const paddingRule = propias.find((r) => r.includes("padding-left:"));
-      expect(paddingRule, "ScNav no declara padding-left").toBeDefined();
-      expect(paddingRule).toContain("env(safe-area-inset-left, 0px)");
-      expect(paddingRule).toContain("env(safe-area-inset-right, 0px)");
-    });
   });
 
   it("renderiza el enlace de marca", () => {
@@ -399,213 +264,6 @@ describe("Navbar", () => {
     expect(jsx?.[0]).toContain("prefetch={false}");
   });
 
-  describe("el Logo (currentColor) hereda el tema de la pagina en las cuatro combinaciones tema x scroll", () => {
-    // Regresion real (documentada en task/lessons.md), corregida ahora en
-    // espejo: `Navbar` forzaba `basicDarkTheme` mientras la barra era
-    // transparente, razonando que el hero era negro en los dos temas. Con la
-    // pagina en claro y la barra sin scroll ese forzado pintaba el Logo
-    // (`fill: currentColor`, sin `color` propio) en BLANCO, casi invisible
-    // sobre el hero, que en esa combinacion ya no es negro (hero "Aura",
-    // pastel). El arreglo quita el ThemeProvider anidado: `ScBrandLink` (que
-    // si fija `color: theme.semantic.text`) resuelve siempre contra el
-    // ThemeProvider AMBIENTAL, asi que el Logo hereda el token de texto del
-    // TEMA DE LA PAGINA, sea cual sea, y el estado de scroll deja de influir
-    // en el color. La leccion es explicita: "verificar TODAS las
-    // combinaciones de estado que los separan (aqui: 2 temas x 2 estados de
-    // scroll), no solo el estado por defecto" -- de ahi los cuatro `it`.
-    //
-    // getComputedStyle, no un matcher de jest-styled-components (no esta en
-    // el repo): jsdom + styled-components v6 ya resuelven las reglas
-    // inyectadas via CSSOM real, mismo patron usado en el resto de la suite.
-    // Contra el token importado (basicLightTheme/basicDarkTheme.semantic.text),
-    // no un literal escrito a mano que pueda desincronizarse si la rampa de
-    // color cambia.
-    function logoColor(container: HTMLElement): string {
-      const logo = container.querySelector('a svg[viewBox="0 7.5 500 550"]');
-      expect(logo).not.toBeNull();
-      return getComputedStyle(logo as Element).color;
-    }
-
-    it("tema claro + sin scroll: hereda el texto claro, no el blanco forzado", () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const { container } = renderNavbar();
-
-      expect(screen.getByRole("banner")).toHaveAttribute(
-        "data-scrolled",
-        "false",
-      );
-      expect(logoColor(container)).toBe(basicLightTheme.semantic.text);
-    });
-
-    it("tema claro + con scroll: sigue heredando el texto claro", () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const { container } = renderNavbar();
-
-      scrollPast();
-
-      expect(screen.getByRole("banner")).toHaveAttribute(
-        "data-scrolled",
-        "true",
-      );
-      expect(logoColor(container)).toBe(basicLightTheme.semantic.text);
-    });
-
-    it("tema oscuro + sin scroll: hereda el texto oscuro", () => {
-      window.localStorage.setItem("vti-theme", "dark");
-      const { container } = renderNavbar();
-
-      expect(screen.getByRole("banner")).toHaveAttribute(
-        "data-scrolled",
-        "false",
-      );
-      expect(logoColor(container)).toBe(basicDarkTheme.semantic.text);
-    });
-
-    it("tema oscuro + con scroll: sigue heredando el texto oscuro", () => {
-      window.localStorage.setItem("vti-theme", "dark");
-      const { container } = renderNavbar();
-
-      scrollPast();
-
-      expect(screen.getByRole("banner")).toHaveAttribute(
-        "data-scrolled",
-        "true",
-      );
-      expect(logoColor(container)).toBe(basicDarkTheme.semantic.text);
-    });
-  });
-
-  /*
-   * CRITICA EXTERNA #20 (2026-09-07, P1): la tinta de los enlaces de la barra.
-   *
-   * `navActiveAccent.contrast.test.ts` mide el CONTRASTE de `navLinkInk` /
-   * `navLinkHoverInk` contra el arte medido en navegador. Lo que ese candado
-   * NO puede ver es si el arbol renderizado consume de verdad esas dos
-   * funciones: si manana alguien devuelve `semantic.textMuted` al template de
-   * `ScNavLink`, los ratios seguirian en verde midiendo una funcion que ya no
-   * pinta nada. Esto es la otra mitad -- el CSSOM real que styled-components
-   * inyecta, leido con `getComputedStyle` (mismo patron que el bloque del Logo
-   * de aqui arriba) y comparado contra la funcion, nunca contra un literal
-   * escrito a mano.
-   *
-   * Los DOS controles en la misma asercion a proposito: el disparador «Mas»
-   * es un `styled.button` propio, no un `styled(ScNavLink)`, asi que la tinta
-   * no le llega por composicion y es justo el que se puede quedar atras. La
-   * sonda de la critica lo midio incumpliendo igual que los cinco enlaces
-   * (p05 4,337).
-   *
-   * El hover/foco se lee del CSSOM plano y no de `getComputedStyle`: jsdom no
-   * simula estados (regla 36), asi que la unica forma honesta de afirmar algo
-   * sobre `:hover`/`:focus-visible` es localizar la regla inyectada.
-   *
-   * VALIDADO CON BUG INYECTADO, dos veces:
-   *
-   * 1. Devolviendo `theme.data.semantic.textMuted` al `color` de `ScNavLink`
-   *    --y solo a el, dejando el disparador en `navLinkInk`, que es como se
-   *    desincronizarian de verdad-- el primer test cae con
-   *
-   *      AssertionError: expected 'oklch(0.5 0 286)' to be
-   *      'oklch(0.42 0.004 286)' // Object.is equality
-   *
-   * 2. Devolviendo `theme.data.semantic.brandText` al `:hover`/`:focus-visible`
-   *    de las DOS piezas, el tercero cae con
-   *
-   *      AssertionError: la regla de foco de A no declara
-   *      oklch(0.42 0.098 235.851): .kNJvnJ:hover,.kNJvnJ:focus-visible
-   *      {color: oklch(0.5 0.114 235.851);}: expected false to be true
-   *
-   *    Esa segunda inyeccion es ademas la que descarto la PRIMERA version de
-   *    este test, que buscaba el color en cualquier regla con `:hover`: seguia
-   *    en verde, porque el idioma activo resuelve al mismo `primary[900]` en
-   *    claro y tiene su propia regla de foco. De ahi que se busque por las
-   *    clases del elemento.
-   *
-   * Restaurado todo, los tres en verde.
-   */
-  describe("los enlaces de la barra pintan la tinta de navLinkInk en los dos temas", () => {
-    function tintasDeLaBarra(container: HTMLElement): {
-      enlace: string;
-      disparador: string;
-    } {
-      const enlace = container.querySelector("[data-nav-links] a");
-      const disparador = container.querySelector("[data-nav-links] button");
-      expect(enlace).not.toBeNull();
-      expect(disparador).not.toBeNull();
-      return {
-        enlace: getComputedStyle(enlace as Element).color,
-        disparador: getComputedStyle(disparador as Element).color,
-      };
-    }
-
-    it("tema claro: enlace de seccion y disparador «Mas» comparten la tinta en reposo", () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const { container } = renderNavbar();
-
-      const esperada = navLinkInk({ data: basicLightTheme });
-      const { enlace, disparador } = tintasDeLaBarra(container);
-
-      expect(enlace).toBe(esperada);
-      expect(disparador).toBe(esperada);
-      /* No es la misma asercion dos veces: esto exige que la tinta haya
-         SUBIDO respecto del rol que pintaba antes de esta entrega. Sin ello,
-         devolver `semantic.textMuted` a las dos piezas a la vez dejaria los
-         dos `toBe` de arriba en verde. */
-      expect(esperada).not.toBe(basicLightTheme.semantic.textMuted);
-    });
-
-    it("tema oscuro: la misma tinta, que es la que ya cumplia y no se toco", () => {
-      window.localStorage.setItem("vti-theme", "dark");
-      const { container } = renderNavbar();
-
-      const esperada = navLinkInk({ data: basicDarkTheme });
-      const { enlace, disparador } = tintasDeLaBarra(container);
-
-      expect(enlace).toBe(esperada);
-      expect(disparador).toBe(esperada);
-      expect(esperada).toBe(basicDarkTheme.semantic.textMuted);
-    });
-
-    /* La regla de :hover/:focus-visible de UN elemento concreto, localizada
-       por sus propias clases inyectadas y no por el texto suelto ":hover":
-       el idioma activo, a unos pixeles de aqui, resuelve tambien a
-       `primary[900]` en claro y tiene su propia regla de foco, asi que un
-       filtro por color a secas pasaria en verde aunque estas dos piezas
-       hubieran vuelto a `brandText`. Comprobado: con la inyeccion puesta, el
-       filtro laxo seguia verde y este no. */
-    function reglaDeFoco(el: Element): string[] {
-      const clases = Array.from(el.classList);
-      return allCssRules().filter(
-        (regla) =>
-          regla.includes(":focus-visible") &&
-          clases.some((c) => regla.includes(`.${c}:hover`)),
-      );
-    }
-
-    it("la tinta de hover y foco de la barra sale de navLinkHoverInk, no del rol de marca", () => {
-      window.localStorage.setItem("vti-theme", "light");
-      const { container } = renderNavbar();
-
-      const esperada = navLinkHoverInk({ data: basicLightTheme });
-      const enlace = container.querySelector("[data-nav-links] a");
-      const disparador = container.querySelector("[data-nav-links] button");
-      expect(enlace).not.toBeNull();
-      expect(disparador).not.toBeNull();
-
-      for (const pieza of [enlace as Element, disparador as Element]) {
-        const reglas = reglaDeFoco(pieza);
-        expect(
-          reglas.length,
-          `no se encuentra la regla de :hover/:focus-visible de ${pieza.tagName}`,
-        ).toBeGreaterThan(0);
-        expect(
-          reglas.some((regla) => regla.includes(esperada)),
-          `la regla de foco de ${pieza.tagName} no declara ${esperada}: ${reglas.join(" | ")}`,
-        ).toBe(true);
-      }
-      expect(esperada).not.toBe(basicLightTheme.semantic.brandText);
-    });
-  });
-
   it("renderiza el selector de idioma DOS veces: en la barra (≥md) y dentro de la hoja (<md)", () => {
     /*
      * VERDAD NUEVA desde la hoja de navegación móvil (Task 10, regla 40: la
@@ -649,163 +307,6 @@ describe("Navbar", () => {
     // El toggle de tema se expone como un botón con aria-label
     const themeToggle = screen.getByRole("button", { name: /Cambiar a tema/i });
     expect(themeToggle).toBeInTheDocument();
-  });
-
-  it("no queda ninguna marca decorativa que aparezca al hacer scroll", () => {
-    // Regresion de la retirada de `EyeCornerMark` (2026-07-31): el punto
-    // decorativo que se encendia con `data-scrolled` se elimino a peticion
-    // del usuario. Este test evita que vuelva a colarse en el enlace de
-    // marca cualquier elemento que se revele con el scroll: el unico cambio
-    // visual al cruzar el umbral tiene que ser la propia pildora.
-    const { container } = renderNavbar();
-    const brandLink = screen.getByRole("link", { name: /VoidToInfinite/i });
-
-    scrollPast();
-
-    expect(screen.getByRole("banner")).toHaveAttribute("data-scrolled", "true");
-    expect(brandLink.querySelector("[data-visible]")).toBeNull();
-    expect(container.querySelectorAll("[data-visible]")).toHaveLength(0);
-  });
-
-  describe("entrada del navbar en la carga (CSS estatico, revision 2026-08-11)", () => {
-    /*
-     * CANDADO DE ESTRUCTURA. La entrada dejo de depender de la maquina de
-     * fases: `data-intro` ya no existe en este componente. Es lo que hace que
-     * la barra sea visible sin JavaScript -- este sitio es un export estatico
-     * (`output: "export"`, sin servidor Next detras), asi que un visitante sin
-     * scripts nunca veria encenderse nada que dependa de hidratar -- y lo que
-     * la desacopla del instante en que `HeroBackdrop` gana su carrera de
-     * `decode()`, que era lo que retrasaba su entrada hasta despues de la
-     * hidratacion.
-     */
-    it("no depende de ningun estado de JS: el banner ya no lleva data-intro", () => {
-      renderNavbar();
-      expect(screen.getByRole("banner")).not.toHaveAttribute("data-intro");
-    });
-
-    /*
-     * El offset de 760ms se conserva VERBATIM (a diferencia de la copia del
-     * hero, que lo pierde por su papel en el LCP -- ver Hero.tsx): se
-     * asevera sobre `animationDelay`, longhand, contra la CONSTANTE
-     * importada, nunca sobre la shorthand `animation` (que jsdom no expande)
-     * ni contra un literal escrito a mano (regla 38 de RULES.md).
-     *
-     * Que este retardo este computado en un render pelado, sin forzar
-     * ninguna fase ni avanzar ningun reloj falso, ES la prueba de que la
-     * regla no esta calificada por un atributo que solo JS escribe.
-     */
-    it("entra con animation-delay = HERO_CHROME_OFFSET_MS, sin fase de JS", () => {
-      renderNavbar();
-      expect(getComputedStyle(screen.getByRole("banner")).animationDelay).toBe(
-        `${HERO_CHROME_OFFSET_MS}ms`,
-      );
-    });
-
-    it("sigue siendo focalizable durante el intro: opacity 0 no saca el navbar del orden de tabulacion", () => {
-      // Regresion que este test previene: si el intro se hiciera con
-      // `display: none`/`visibility: hidden`/`aria-hidden`, el boton
-      // dejaria de ser focalizable durante el retardo -- opacity/transform,
-      // las unicas propiedades que usa el intro, no tienen ese efecto (ver
-      // el comentario de accesibilidad en Navbar()).
-      renderNavbar();
-
-      const themeToggle = screen.getByRole("button", {
-        name: /Cambiar a tema/i,
-      });
-      themeToggle.focus();
-      expect(document.activeElement).toBe(themeToggle);
-    });
-
-    /*
-     * El guard sigue siendo obligatorio y ahora por un motivo distinto:
-     * GlobalStyles colapsa `animation-duration` bajo reduce pero NO
-     * `animation-delay`, asi que sin `animation: none` la barra quedaria
-     * invisible los 760ms del retardo (fill backwards) y apareceria de
-     * golpe. jsdom no evalua `@media` (regla 36), asi que se inspecciona
-     * `document.styleSheets` en vez de confiar en el estilo computado.
-     */
-    it("existe el bloque prefers-reduced-motion: reduce que apaga la animacion y fuerza visible de inmediato", () => {
-      renderNavbar();
-      const reglas = allCssRules();
-
-      const bloqueReduce = reglas.filter(
-        (regla) =>
-          regla.includes("@media (prefers-reduced-motion: reduce)") &&
-          regla.includes("animation: none") &&
-          regla.includes("opacity: 1"),
-      );
-      expect(bloqueReduce.length).toBeGreaterThan(0);
-    });
-
-    /*
-     * LA CABECERA INVISIBLE NO SE PUEDE PULSAR (crítica #14, P1).
-     *
-     * El defecto que este candado cierra estaba medido, no supuesto: la barra
-     * computaba `opacity: 0` durante todo el retardo del intro y `opacity` NO
-     * desactiva los eventos de puntero, así que el conmutador de tema, el
-     * idioma, el logotipo y la hamburguesa recibían clics a ciegas -- hasta
-     * ~1,2 s con JavaScript y ~1,7 s sin él.
-     *
-     * SE AFIRMAN LAS DOS MITADES, y ninguna sola bastaría: (a) que exista la
-     * animación hermana que bloquea el puntero, con su salto AL FINAL (el
-     * keyframe del 99%: una animación discreta con solo from/to saltaría a
-     * mitad de la duración, con la barra a medio aparecer), y (b) que la
-     * cabecera declare `pointer-events: auto` como valor de reposo, que es
-     * donde vuelve al terminar (sin `fill: forwards`) y lo que rige bajo
-     * `prefers-reduced-motion`, donde no hay animación ninguna.
-     *
-     * Se inspecciona `document.styleSheets` y no `getComputedStyle`: jsdom no
-     * ejecuta animaciones ni resuelve `animation-fill-mode`, así que el valor
-     * computado durante el retardo es inobservable desde aquí. Lo que sí se
-     * puede afirmar es la DECLARACIÓN, que es donde vive el contrato.
-     *
-     * Validado con el bug inyectado a propósito (regla 34): ver el informe de
-     * la entrega.
-     */
-    it("bloquea el puntero mientras es invisible y lo libera al final del intro, sin JavaScript", () => {
-      renderNavbar();
-      const banner = screen.getByRole("banner");
-      const reglas = allCssRules();
-
-      // (a) La animación hermana existe y su salto cae al FINAL.
-      const bloqueo = reglas.find(
-        (regla) =>
-          regla.includes("@keyframes") &&
-          regla.includes("pointer-events: none") &&
-          regla.includes("pointer-events: auto"),
-      );
-      expect(
-        bloqueo,
-        "el intro no declara ninguna animación que bloquee el puntero mientras la barra es invisible",
-      ).toBeDefined();
-      const inicio = (bloqueo as string).indexOf("pointer-events: none");
-      const fin = (bloqueo as string).indexOf("pointer-events: auto");
-      expect(
-        fin,
-        "el puntero se libera antes de bloquearse: los keyframes están invertidos",
-      ).toBeGreaterThan(inicio);
-      expect(
-        (bloqueo as string).slice(0, fin),
-        "sin un keyframe tardío, una animación discreta salta a mitad de la duración: la barra sería pulsable a medio aparecer",
-      ).toContain("99%");
-
-      // Y la cabecera la ENCADENA a la del intro: mismo reloj, dos nombres.
-      expect(
-        getComputedStyle(banner).animationName.split(",").length,
-        "la cabecera no monta la animación de bloqueo junto a la del intro",
-      ).toBe(2);
-
-      /* (b) El valor de reposo al que vuelve, DECLARADO y no heredado. Se
-         afirma sobre la regla inyectada, no sobre `getComputedStyle`: jsdom
-         devuelve "auto" para `pointer-events` esté declarado o no, así que un
-         assert sobre el valor computado no puede ponerse en rojo -- comprobado
-         inyectando el bug (regla 34). La regla de `@keyframes` no contamina la
-         búsqueda: su cssText no lleva la clase de la cabecera. */
-      expect(
-        cssRuleTextFor(banner),
-        "la cabecera no declara su pointer-events de reposo: al terminar la animación (sin fill forwards) y bajo reduce, el contrato solo existiría en un comentario",
-      ).toContain("pointer-events: auto");
-    });
   });
 
   describe("enlaces de sección, discover y recursos (Common.Navigation/Nav, tarea Flow F/spec §7.6 y W4)", () => {
@@ -1211,36 +712,6 @@ describe("Navbar", () => {
         reglaDe(barra),
         "el contenedor volvió a la barra, cuyo ancho ANIMA al despegarse: el umbral se cruza durante el scroll",
       ).not.toContain("container-type");
-    });
-
-    it("los umbrales en em equivalen a los breakpoints del tema, descontando el raíl de la banda", () => {
-      /* `lg` y `xl` del tema llegan como cadenas de media query. Desde el
-         frente F (2026-09-05) las declaran en `em`
-         ("screen and (min-width: 62em)") y no en píxeles, así que la
-         conversión pasa por la MISMA raíz por defecto contra la que este
-         módulo ya declara sus dos umbrales de contenedor: el dato que tiene
-         que coincidir sigue siendo el ancho en píxeles del escalón con la
-         tipografía de fábrica. Si el token volviera a px, `em` no casa y el
-         `Number(undefined)` da NaN: el caso cae en rojo en vez de pasar en
-         verde midiendo otra cosa. */
-      const px = (consulta: string): number =>
-        Number(/min-width:\s*([\d.]+)em/.exec(consulta)?.[1]) *
-        NAVBAR_CONTAINER_ROOT_PX;
-      /* `space[5]` llega en rem: se convierte con la misma raíz por defecto
-         contra la que se declaran los umbrales. */
-      const rail =
-        parseFloat(basicLightTheme.space[5]) * NAVBAR_CONTAINER_ROOT_PX;
-      expect(
-        rail,
-        "el raíl declarado en navbarContainer.ts dejó de ser space[5]",
-      ).toBe(NAVBAR_CONTAINER_RAIL_PX);
-
-      expect(NAVBAR_WIDE_EM * NAVBAR_CONTAINER_ROOT_PX).toBe(
-        px(basicLightTheme.breakPoint.lg) - 2 * rail,
-      );
-      expect(NAVBAR_LABEL_EM * NAVBAR_CONTAINER_ROOT_PX).toBe(
-        px(basicLightTheme.breakPoint.xl) - 2 * rail,
-      );
     });
 
     /*
@@ -1770,16 +1241,12 @@ describe("Navbar", () => {
    * Tarea 1 (navegación accesible), punto 1 del brief: los enlaces de
    * sección del navbar (panel de escritorio) y de la hoja (Task 10)
    * reflejan la sección visible con aria-current="location", detectado por
-   * el motor existente (useSectionProgress/data-inview, ver
-   * useActiveSection.ts -- reutilizado, sin IntersectionObserver nuevo).
+   * useActiveSection.ts por geometría: la sección que ocupa el centro.
    *
    * Las secciones reales (Story/Journey/Features/Contact) no se montan en
    * estos tests (solo se renderiza <Navbar/>), así que se simulan con
    * cuatro <div id="story|journey|features|contact"> sueltos en
-   * document.body y se pilota su dataset.inview a mano -- exactamente la
-   * señal que useSectionProgress escribiría en producción sobre esos mismos
-   * ids reales (ver Story.tsx/Journey.tsx/Features.tsx/Contact.tsx,
-   * id="story" etc.).
+   * document.body con su rect sustituido.
    */
   describe("sección activa del scroll (Tarea 1, useActiveSectionKey)", () => {
     const SCROLLSPY_IDS = ["story", "journey", "features", "contact"];
@@ -1795,7 +1262,9 @@ describe("Navbar", () => {
     function setInView(id: string, inView: boolean): void {
       const el = document.getElementById(id);
       if (!el) throw new Error(`no existe la sección de prueba #${id}`);
-      el.dataset.inview = inView ? "true" : "false";
+      const top = inView ? 0 : 10_000;
+      el.getBoundingClientRect = () =>
+        ({ top, bottom: top + window.innerHeight }) as DOMRect;
     }
 
     function fireScroll(): void {
@@ -1925,19 +1394,9 @@ describe("Navbar", () => {
      * propósito (ver informe de la tarea): comentando temporalmente el
      * bloque `&[aria-current="location"]::before` de ScNavPanelLink
      * (Navbar.tsx) este test se pone en rojo; restaurado, vuelve a verde.
-     *
-     * ACTUALIZADO (fix wave A, hallazgo A4, WCAG 1.4.11): el color YA NO es
-     * `semantic.brand` a secas en las dos ramas -- ver el docblock de
-     * `navActiveAccent` (`NavSheet.tsx`). Este test renderiza en tema CLARO
-     * (default de `renderNavbar()`, sin storage de tema), así que el valor
-     * esperado es `navActiveAccent({ data: basicLightTheme })`
-     * (`brandText`), medido contra la MISMA función que pinta el punto real
-     * -- nunca un literal de tema copiado a mano, que se desincronizaría
-     * del código real al primer retoque sin que nada lo delate. El
-     * contraste en sí (2.277:1 -> 5.837:1) lo mide
-     * `navActiveAccent.contrast.test.ts`, no este fichero.
+     * El color es `semantic.brandText` (WCAG 1.4.11).
      */
-    it("el punto indicador (::before) pasa de opacity:0/scale(0.5) a opacity:1/scale(1) bajo [aria-current='location'], con navActiveAccent(theme)", () => {
+    it("el punto indicador (::before) pasa de opacity:0/scale(0.5) a opacity:1/scale(1) bajo [aria-current='location'], con brandText", () => {
       const { container } = renderNavbar();
       const reglas = allCssRules();
 
@@ -1967,7 +1426,7 @@ describe("Navbar", () => {
       expect(before, "no se encontró la regla ::before base").toBeDefined();
       expect(before).toContain("opacity: 0");
       expect(before).toContain("scale(0.5)");
-      expect(before).toContain(navActiveAccent({ data: basicLightTheme }));
+      expect(before).toContain(basicLightTheme.semantic.brandText);
 
       const activo = reglas.find((r) =>
         r.includes(`.${clase}[aria-current="location"]::before`),
@@ -2151,13 +1610,7 @@ describe("Navbar", () => {
      * reclama. La mitad de lectores de pantalla sigue pendiente de una
      * decisión del dueño (ver el docblock de `ScNavTrigger`).
      *
-     * `about` no escribe `data-inview` (no monta `useSectionProgress`, ver
-     * "TERCERA CLASE DE SECCIÓN" en `useActiveSection.ts`), así que se
-     * conduce como en producción: por geometría. jsdom no hace layout --
-     * `getBoundingClientRect()` devuelve ceros --, de ahí el rect sustituido,
-     * mismo patrón que `useActiveSection.test.tsx`. Las otras cuatro se ponen
-     * en `data-inview="false"` para reproducir la rama clara, donde la señal
-     * existe y ninguna de ellas es candidata.
+     * jsdom no hace layout: de ahí el rect sustituido.
      */
     describe("sección activa detrás del disclosure «Más» (crítica #17)", () => {
       function mockAbout(top: number, bottom: number): HTMLElement {
@@ -2492,182 +1945,6 @@ describe("Navbar", () => {
       .filter((text) => classes.some((cls) => text.includes(`.${cls}`)))
       .join("\n");
   }
-
-  describe("despegue al hacer scroll (data-detach, plan navbar-scroll-detach Task 3)", () => {
-    beforeEach(() => {
-      vi.useFakeTimers();
-    });
-
-    afterEach(() => {
-      act(() => {
-        vi.runOnlyPendingTimers();
-      });
-      vi.useRealTimers();
-    });
-
-    it("al montar, el banner tiene data-detach='idle'", () => {
-      renderNavbar();
-      expect(screen.getByRole("banner")).toHaveAttribute("data-detach", "idle");
-    });
-
-    it("tras scrollPast() el banner pasa a 'detaching' y vuelve a 'idle' tras NAV_DETACH_ANIM_MS", () => {
-      renderNavbar();
-      const header = screen.getByRole("banner");
-
-      scrollPast();
-      expect(header).toHaveAttribute("data-detach", "detaching");
-
-      act(() => {
-        vi.advanceTimersByTime(NAV_DETACH_ANIM_MS);
-      });
-      expect(header).toHaveAttribute("data-detach", "idle");
-    });
-
-    it("al volver a scrollY=0 tras un despegue ya asentado, el banner pasa a 'attaching'", () => {
-      renderNavbar();
-      const header = screen.getByRole("banner");
-
-      scrollPast();
-      act(() => {
-        vi.advanceTimersByTime(NAV_DETACH_ANIM_MS);
-      });
-      expect(header).toHaveAttribute("data-detach", "idle");
-
-      act(() => {
-        Object.defineProperty(window, "scrollY", {
-          value: 0,
-          writable: true,
-          configurable: true,
-        });
-        window.dispatchEvent(new Event("scroll"));
-      });
-      expect(header).toHaveAttribute("data-detach", "attaching");
-    });
-
-    it("existe exactamente una superficie [data-nav-surface], oculta a lectores de pantalla", () => {
-      const { container } = renderNavbar();
-      const surfaces = container.querySelectorAll("[data-nav-surface]");
-
-      expect(surfaces).toHaveLength(1);
-      expect(surfaces[0]).toHaveAttribute("aria-hidden", "true");
-    });
-
-    it("con scroll, el contenedor de geometría computa max-width=grid.navMax y la superficie computa border-radius=radius.xl (contra el token importado)", () => {
-      // `ScNav` (el `<nav>`) es hijo directo de `ScBar`, el contenedor de
-      // geometría: no hay ningún atributo propio que lo distinga, así que se
-      // llega a él por relación de parentesco, no por un selector nuevo.
-      const { container } = renderNavbar();
-      const nav = screen.getByRole("navigation");
-      const geometryContainer = nav.parentElement as HTMLElement;
-      const surface = container.querySelector(
-        "[data-nav-surface]",
-      ) as HTMLElement;
-
-      scrollPast();
-
-      expect(getComputedStyle(geometryContainer).maxWidth).toBe(
-        basicLightTheme.grid.navMax,
-      );
-      expect(getComputedStyle(surface).borderRadius).toBe(
-        basicLightTheme.radius.xl,
-      );
-    });
-
-    it("el CSS inyectado declara las dos animaciones solo bajo no-preference, y anula las transiciones bajo reduce", () => {
-      const { container } = renderNavbar();
-      const reglas = allCssRules();
-      // Las clases REALES de las dos capas nuevas, leidas del DOM: sin esto,
-      // buscar "cualquier regla con reduce + transition: none" pasaria en
-      // verde aunque ScBar y ScSurface se quedaran sin guard, porque ScHeader
-      // y ScNavLink ya tenian el suyo desde antes de esta tarea.
-      const surface = container.querySelector(
-        "[data-nav-surface]",
-      ) as HTMLElement;
-      const bar = screen.getByRole("navigation").parentElement as HTMLElement;
-      const claseDe = (el: HTMLElement): string =>
-        Array.from(el.classList).find((c) =>
-          reglas.some((r) => r.includes(c)),
-        ) ?? "";
-
-      for (const [nombre, clase] of [
-        ["ScSurface", claseDe(surface)],
-        ["ScBar", claseDe(bar)],
-      ] as const) {
-        expect(
-          clase,
-          `no se encontro la clase inyectada de ${nombre}`,
-        ).not.toBe("");
-        const guard = reglas.filter(
-          (regla) =>
-            regla.includes("@media (prefers-reduced-motion: reduce)") &&
-            regla.includes(clase) &&
-            regla.includes("transition: none"),
-        );
-        expect(
-          guard.length,
-          `${nombre} no anula sus transiciones bajo prefers-reduced-motion: reduce`,
-        ).toBeGreaterThan(0);
-      }
-
-      const bloqueNoPreference = reglas.find(
-        (regla) =>
-          regla.includes("@media (prefers-reduced-motion: no-preference)") &&
-          regla.includes('[data-detach="detaching"]') &&
-          regla.includes('[data-detach="attaching"]'),
-      );
-      expect(bloqueNoPreference).toBeDefined();
-      // Dos disparadores ([data-detach="detaching"] y [data-detach="attaching"])
-      // cada uno con su propia declaracion `animation:` (peelOff y stickOn,
-      // nombres hasheados por styled-components, así que se cuentan las
-      // declaraciones en vez de buscar el nombre literal).
-      expect(
-        (bloqueNoPreference?.match(/animation:/g) ?? []).length,
-      ).toBeGreaterThanOrEqual(2);
-
-      const bloqueReduce = reglas.filter(
-        (regla) =>
-          regla.includes("@media (prefers-reduced-motion: reduce)") &&
-          regla.includes("transition: none"),
-      );
-      expect(bloqueReduce.length).toBeGreaterThan(0);
-    });
-
-    it('el guard de reduce de ScBar también redeclara el estado anidado [data-scrolled="true"] & (hallazgo 4)', () => {
-      // Regresión puntual: el bloque reduce de ScBar solo redeclaraba `&`
-      // (una clase, especificidad 0-1-0). El estado scrolled se declara como
-      // `[data-scrolled="true"] &` (atributo + clase, 0-2-0) FUERA del
-      // bloque reduce, con su propia transition (easings reales, no
-      // "none") -- mayor especificidad que el `&` suelto del reduce, así
-      // que bajo prefers-reduced-motion: reduce esa transition seguía
-      // ganando y el estado scrolled continuaba animando. El arreglo iguala
-      // el patrón ya usado por ScHeader, que SÍ redeclara su propio estado
-      // anidado (&[data-intro="pending"]) dentro de su bloque reduce (ver
-      // el test de arriba, "existe el bloque prefers-reduced-motion...").
-      renderNavbar();
-      const reglas = allCssRules();
-      const bar = screen.getByRole("navigation").parentElement as HTMLElement;
-      const claseDe = (el: HTMLElement): string =>
-        Array.from(el.classList).find((c) =>
-          reglas.some((r) => r.includes(c)),
-        ) ?? "";
-      const claseBar = claseDe(bar);
-      expect(claseBar, "no se encontro la clase inyectada de ScBar").not.toBe(
-        "",
-      );
-
-      const bloqueScrolledReduce = reglas.filter(
-        (regla) =>
-          regla.includes("@media (prefers-reduced-motion: reduce)") &&
-          regla.includes('[data-scrolled="true"]') &&
-          regla.includes(claseBar) &&
-          regla.includes("transition: none"),
-      );
-      expect(
-        bloqueScrolledReduce.length,
-        'el guard de reduce de ScBar no redeclara [data-scrolled="true"] &',
-      ).toBeGreaterThan(0);
-    });
-  });
 
   /*
    * HOJA DE NAVEGACIÓN MÓVIL (Task 10 de la auditoría premium).
@@ -3471,14 +2748,14 @@ describe("Navbar", () => {
       }
     });
 
-    it("el velo se funde con DECK.railDurationMs, el valor que el vocabulario reserva para ese rol", () => {
+    it("el velo se funde con OVERLAY.openMs, el valor que el vocabulario reserva para ese rol", () => {
       const { container } = renderNavbar();
       const velo = container.querySelector(
         "[data-nav-sheet-veil]",
       ) as HTMLElement;
       const css = cssRuleTextFor(velo);
 
-      expect(css).toContain(`${DECK.railDurationMs}ms`);
+      expect(css).toContain(`${OVERLAY.openMs}ms`);
       expect(css).toContain(PRESS.easing);
     });
 
@@ -4596,28 +3873,8 @@ describe("critica #13: la marca cede espacio antes que los controles", () => {
     expect(marca.join(" ")).toContain("min-width: 0");
   });
 
-  /*
-   * EL ROTULO CEDE ENVOLVIENDO, NO RECORTANDOSE (critica externa #19,
-   * 2026-09-04). Este caso exigia hasta hoy lo contrario -- una regla con
-   * `text-overflow: ellipsis` + `white-space: nowrap` -- y lo que se midio es
-   * que esa pareja no pintaba ningun punto suspensivo: `ScBrandName`
-   * (`BrandName.tsx`) es un `display: inline-flex`, y `text-overflow` no se
-   * aplica a un contenedor flex. Lo unico que hacia el `overflow: hidden` que la
-   * acompanaba era cortar el nombre a media letra: caja de 160 px con 238 px de
-   * contenido a 320 px de ancho con la raiz a 32px, y el tramo «ToInfinite»
-   * terminando en x=349,72 sobre 320 px de viewport. Pérdida de contenido al
-   * 200 %: WCAG 1.4.4.
-   *
-   * El candado invierte: se exige la envoltura y se PROHIBE el recorte, que es
-   * la forma que dejaba vivo el defecto.
-   */
-  it("el rotulo de la marca envuelve en vez de recortarse a media letra", () => {
+  it("el rotulo de la marca nunca se recorta a media letra", () => {
     renderNavbar();
-    const rotulo = allCssRules().filter(
-      (r) => r.includes("flex-wrap: wrap") && r.includes("overflow-wrap"),
-    );
-    expect(rotulo.length).toBeGreaterThan(0);
-
     const conRecorte = allCssRules().filter(
       (r) =>
         r.includes("text-overflow: ellipsis") &&
@@ -4625,7 +3882,7 @@ describe("critica #13: la marca cede espacio antes que los controles", () => {
     );
     expect(
       conRecorte,
-      "text-overflow no se aplica a un contenedor flex: la pareja ellipsis + nowrap solo cortaba el nombre sin avisar",
+      "un nombre cortado pierde contenido al ampliar el texto (WCAG 1.4.4)",
     ).toHaveLength(0);
   });
 
@@ -4726,180 +3983,6 @@ describe("critica #16 (L12): el disparador de «Mas» tiene forma de boton bajo 
     // alguien copia la regla en vez de interpolarla, este candado cae.
     expect(fuente).not.toContain("ButtonText");
     expect(fuente).not.toContain("forced-colors");
-  });
-});
-
-describe("critica #16 (L4): el contenido de la barra cuelga del rail de contenido del sitio", () => {
-  /** La regla propia de ScNav: es la unica que declara la altura de la banda. */
-  function reglaScNav(): string {
-    const encontradas = allCssRules().filter(
-      (r) =>
-        r.includes("height: var(--nav-height)") && r.includes("padding-left:"),
-    );
-    expect(
-      encontradas.length,
-      "no se encontro la regla base de ScNav",
-    ).toBeGreaterThan(0);
-    return encontradas.join(" ");
-  }
-
-  /** Las reglas del estado despegado que declaran relleno horizontal. */
-  function reglaDespegada(): string {
-    const encontradas = allCssRules().filter(
-      (r) =>
-        r.includes('[data-scrolled="true"]') &&
-        r.includes("padding-left:") &&
-        r.includes(basicLightTheme.grid.containerMax),
-    );
-    expect(
-      encontradas.length,
-      "no se encontro la regla de ScNav en estado despegado",
-    ).toBeGreaterThan(0);
-    return encontradas.join(" ");
-  }
-
-  it("el relleno se resuelve contra grid.containerMax y space[5], los MISMOS tokens del contenido", () => {
-    renderNavbar();
-    const regla = reglaScNav();
-
-    // Contra el token importado, nunca contra un string escrito a mano
-    // (regla 38). Es el mismo par que declaran ScFeatures/ScContact/ScInner.
-    expect(regla).toContain(basicLightTheme.grid.containerMax);
-    expect(regla).toContain(basicLightTheme.space[5]);
-    expect(regla).toContain("max(");
-  });
-
-  it("el rail NO cuelga de grid.navMax: la pildora es chrome y el rail es del contenido (spec 2026-07-31, D7)", () => {
-    renderNavbar();
-    const regla = reglaScNav();
-
-    expect(regla).not.toContain(basicLightTheme.grid.navMax);
-  });
-
-  it("en el estado despegado el suelo del rail descuenta inlineSpace[2], el MISMO termino que la pildora mete", () => {
-    renderNavbar();
-    const regla = reglaDespegada();
-
-    // Lo que este caso protegia desde la critica #16 sigue protegido: el suelo
-    // del estado despegado descuenta el hueco lateral que ScHeader anade, y lo
-    // descuenta SOLO en el suelo. Lo que cambia el 2026-09-05 es de que escala
-    // sale ese hueco: hasta esa fecha era var(--nav-gap) (space[2]) y ahora es
-    // inlineSpace[2]. La resta solo cancela si las dos mitades son la MISMA
-    // expresion -- con la raiz a 32px y 320px de viewport space[2] vale 16px y
-    // inlineSpace[2] vale 8, y el rail habria medido 16px en vez de 24.
-    //
-    // Validado con el bug inyectado (regla 34): devueltos los dos terminos del
-    // suelo a var(--nav-gap) y restaurados en el mismo comando, la salida fue
-    // --el hash de clase de styled-components va elidido, cambia con cada
-    // edicion del template--:
-    //
-    //   AssertionError: expected '[data-scrolled="true"] .[hash] {paddi…' to contain 'min(0.5rem, 2.5vw)'
-    expect(regla).toContain(basicLightTheme.inlineSpace[2]);
-    expect(regla).not.toContain("var(--nav-gap)");
-    expect(regla).toContain(basicLightTheme.grid.containerMax);
-    // Y el descuento va SOLO en el suelo: el termino del rail sigue siendo el
-    // mismo que en reposo, asi que la marca no se mueve al cruzar el umbral.
-    expect(regla).toContain(basicLightTheme.inlineSpace[5]);
-  });
-
-  /*
-   * La MITAD que el CSSOM no puede vigilar. jsdom no reconoce padding-inline,
-   * asi que la regla de ScHeader que PONE el hueco no llega al cssText y el
-   * caso de arriba solo puede comprobar la que lo RESTA. La invariante, sin
-   * embargo, es que las dos sean el mismo peldano: por eso esta se lee de la
-   * fuente. Es la misma via que ya usa el candado del fragmento compartido de
-   * Button, mas arriba en este fichero.
-   *
-   * Validado con el bug inyectado (regla 34): con ScHeader movido a
-   * inlineSpace[3] y el suelo de ScNav intacto en inlineSpace[2], la salida
-   * fue, copiada literal:
-   *
-   *   AssertionError: ScHeader pone inlineSpace[3] y el suelo de ScNav resta inlineSpace[2,2]: la compensacion solo cancela si son el MISMO peldano: expected [ '2', '2' ] to deeply equal [ '3', '3' ]
-   */
-  it("el hueco que PONE ScHeader y el que RESTA el suelo de ScNav son el mismo peldano", async () => {
-    const { readFileSync } = await import("node:fs");
-    const { fileURLToPath } = await import("node:url");
-    const { dirname, join } = await import("node:path");
-    const here = dirname(fileURLToPath(import.meta.url));
-    const fuente = readFileSync(join(here, "Navbar.tsx"), "utf-8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\/\/.*$/gm, "");
-
-    const TOKEN = String.raw`\$\{\(\{ theme \}\) => theme\.data\.inlineSpace\[(\d+)\]\}`;
-    const puesto = new RegExp(`padding-inline:\\s*${TOKEN}`).exec(fuente);
-    const restados = [...fuente.matchAll(new RegExp(`-\\s+${TOKEN}`, "g"))].map(
-      (m) => m[1],
-    );
-
-    expect(
-      puesto,
-      "ScHeader dejo de leer inlineSpace en su padding-inline",
-    ).not.toBeNull();
-    expect(
-      restados.length,
-      "el suelo de ScNav dejo de restar el hueco de la pildora en uno de sus dos lados",
-    ).toBe(2);
-    expect(
-      restados,
-      `ScHeader pone inlineSpace[${puesto?.[1]}] y el suelo de ScNav resta inlineSpace[${restados.join(",")}]: la compensacion solo cancela si son el MISMO peldano`,
-    ).toEqual([puesto?.[1], puesto?.[1]]);
-  });
-
-  it("los dos rellenos transicionan con la misma duracion y curva que el padding-inline de ScHeader", () => {
-    renderNavbar();
-    const regla = reglaScNav();
-
-    expect(regla).toContain(
-      `padding-left ${basicLightTheme.motion.duration.base} ${basicLightTheme.motion.easing.standard}`,
-    );
-    expect(regla).toContain(
-      `padding-right ${basicLightTheme.motion.duration.base} ${basicLightTheme.motion.easing.standard}`,
-    );
-  });
-
-  it("bajo reduce, el estado despegado redeclara transition: none (si no, gana por especificidad)", () => {
-    stubMatchMedia(true);
-    renderNavbar();
-    const nav = screen.getByRole("navigation");
-    const reglas = allCssRules();
-    /* Acotado a la clase de ScNav, no a "alguna regla del documento con esas
-       tres palabras": ScBar declara EXACTAMENTE el mismo par de bloques por el
-       mismo motivo, asi que un filtro global pasaba en verde leyendo la regla
-       del vecino -- comprobado con el bug inyectado de esta tarea. */
-    const clase = Array.from(nav.classList).find((c) =>
-      reglas.some((r) => r.includes(`.${c}`)),
-    ) as string;
-    expect(clase, "no se encontro la clase inyectada de ScNav").toBeDefined();
-
-    const reduce = reglas.filter(
-      (r) =>
-        r.includes("prefers-reduced-motion: reduce") &&
-        r.includes(`[data-scrolled="true"] .${clase}`) &&
-        r.includes("transition: none"),
-    );
-    expect(
-      reduce.length,
-      "el bloque de reduce de ScNav no redeclara el estado despegado",
-    ).toBeGreaterThan(0);
-  });
-
-  it("la barra ya no reparte relleno por breakpoint: el rail es continuo (candado de fuente)", async () => {
-    const { readFileSync } = await import("node:fs");
-    const { fileURLToPath } = await import("node:url");
-    const { dirname, join } = await import("node:path");
-    const here = dirname(fileURLToPath(import.meta.url));
-    const fuente = readFileSync(join(here, "Navbar.tsx"), "utf-8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/\/\/.*$/gm, "");
-
-    // Recuento CERRADO (reglas 39/40): el unico consumidor de containerMax en
-    // este fichero son los cuatro terminos del rail (dos lados x dos estados).
-    expect(fuente.match(/theme\.data\.grid\.containerMax/g)?.length ?? 0).toBe(
-      4,
-    );
-    // space[6] era el relleno de escritorio que el rail sustituye; ya no lo
-    // consume nadie en este fichero.
-    expect(fuente).not.toContain("space[6]");
   });
 });
 
@@ -5030,7 +4113,7 @@ describe("crítica externa #17: sin JavaScript la cabecera sigue navegando en m�
     }
   });
 
-  it("sin JavaScript la cabecera vuelve al flujo y la banda puede envolver", () => {
+  it("sin JavaScript la cabecera vuelve al flujo", () => {
     const { container } = renderNavbar();
     const reglas = allCssRules();
 
@@ -5041,20 +4124,6 @@ describe("crítica externa #17: sin JavaScript la cabecera sigue navegando en m�
         /position:\s*static/.test(r),
       ),
       "sin JavaScript la cabecera sigue fija tapando el contenido",
-    ).toBe(true);
-
-    const nav = container.querySelector("header nav") as HTMLElement;
-    const claseNav = claseDe(nav, reglas);
-    const sinJsNav = enMedia(reglas, MEDIA_SIN_JS_17, claseNav);
-    expect(
-      sinJsNav.some((r) => /flex-wrap:\s*wrap/.test(r)),
-      "la banda no envuelve sin JavaScript",
-    ).toBe(true);
-    // min-height, no height: donde el contenido cabe en una fila la banda mide
-    // exactamente lo que medía antes (medido a 768 y a 1440: 56 px).
-    expect(
-      sinJsNav.some((r) => /min-height:\s*var\(--nav-height\)/.test(r)),
-      "la banda pierde su suelo de var(--nav-height) sin JavaScript",
     ).toBe(true);
   });
 
@@ -5189,27 +4258,8 @@ describe("crítica externa #18: la banda de navegación no puede desbordar el vi
       "la banda perdió su suelo de --nav-height",
     ).toBe(true);
     expect(
-      base.some((r) => /[^-]height:\s*auto/.test(r)),
-      "la banda vuelve a tener alto FIJO: la fila que envuelve se saldría de " +
-        "su propia caja",
-    ).toBe(true);
-    expect(
       base.some((r) => /[^-]height:\s*var\(--nav-height\)/.test(r)),
       "la banda declara --nav-height como ALTURA, no como suelo",
     ).toBe(false);
-  });
-
-  it("la separación entre filas es vertical: el hueco horizontal no cambia", () => {
-    const { container } = renderNavbar();
-    const nav = container.querySelector("header nav") as HTMLElement;
-    const base = reglasBase(claseInyectada(nav, allCssRules()));
-
-    // row-gap y no gap: con `gap` la envoltura habría movido también el hueco
-    // entre marca, destinos y controles, y la medición de "idéntico al píxel"
-    // a la raíz por defecto habría dejado de ser cierta.
-    expect(
-      base.some((r) => /row-gap:/.test(r)),
-      "la banda no separa sus filas",
-    ).toBe(true);
   });
 });

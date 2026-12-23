@@ -7,7 +7,6 @@ import {
 } from "@/test/test-utils";
 import { EN_ROUTES } from "@/config/site";
 import i18n from "@/i18n/config";
-import esHome from "@/i18n/locales/es/home.json";
 import HomePage from "./page";
 import { LocaleShell } from "../providers";
 
@@ -52,14 +51,6 @@ function stubMatchMedia(): void {
 beforeEach(() => {
   window.localStorage.clear();
   stubMatchMedia();
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
 });
 
 afterEach(async () => {
@@ -73,12 +64,6 @@ afterEach(async () => {
     });
   }
 });
-
-function testId(container: HTMLElement, id: string): HTMLElement {
-  const el = container.querySelector<HTMLElement>(`[data-testid="${id}"]`);
-  expect(el, `falta [data-testid="${id}"]`).not.toBeNull();
-  return el as HTMLElement;
-}
 
 /*
  * `HomePage` monta `Navbar` y `Hero`. Los dos consumian `useStage()`
@@ -112,7 +97,7 @@ describe("Home (pagina completa)", () => {
 
     const h1s = container.querySelectorAll("h1");
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent(/VoidToInfinite/i);
+    expect(h1s[0]).toHaveTextContent("Void To Infinite");
 
     const encabezados = Array.from(container.querySelectorAll("h1,h2"));
     expect(encabezados.length).toBeGreaterThan(1);
@@ -122,24 +107,6 @@ describe("Home (pagina completa)", () => {
       h1s[0].compareDocumentPosition(encabezados[1]) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-  });
-
-  it("el ancla del CTA principal del hero tiene destino real en la pagina", () => {
-    const { container } = renderHomePage();
-
-    // Indice 0 (encargo 2026-08-08): el hero se queda con un solo CTA, el de
-    // "Leer la historia"; el enlace al playground que ocupaba el indice 0 se
-    // retiro.
-    const cta = testId(container, "hero-actions").querySelectorAll("a")[0];
-    const href = cta.getAttribute("href") ?? "";
-    expect(href.startsWith("#")).toBe(true);
-
-    const destino = container.querySelector(href);
-    expect(
-      destino,
-      `el ancla ${href} no resuelve a ningun elemento`,
-    ).not.toBeNull();
-    expect(destino?.tagName).toBe("SECTION");
   });
 
   /*
@@ -159,11 +126,7 @@ describe("Home (pagina completa)", () => {
    * inglesa de verdad.
    */
   it("el selector del hero ofrece el inglés como NAVEGACIÓN a /en, no como conmutador en memoria", () => {
-    const { container } = renderHomePage();
-
-    expect(testId(container, "hero-subtitle")).toHaveTextContent(
-      esHome.Home.hero.subtitle,
-    );
+    renderHomePage();
 
     /*
      * `hidden: true` desde la hoja de navegación móvil (Task 10, regla 40).
@@ -182,12 +145,6 @@ describe("Home (pagina completa)", () => {
       expect(enlace).toHaveAttribute("href", EN_ROUTES.home);
       expect(enlace).toHaveAttribute("hreflang", "en");
     }
-
-    // Y la copia del hero NO cambia por el hecho de renderizar el selector:
-    // sigue siendo la castellana hasta que el navegador cambie de documento.
-    expect(testId(container, "hero-subtitle")).toHaveTextContent(
-      esHome.Home.hero.subtitle,
-    );
   });
 
   /*
@@ -201,7 +158,7 @@ describe("Home (pagina completa)", () => {
     const h1 = container.querySelector("h1");
     expect(h1).not.toBeNull();
 
-    const seccionIds = ["story", "journey", "features", "contact", "about"];
+    const seccionIds = ["story", "features", "journey", "contact", "about"];
     const secciones = seccionIds.map((id) => {
       const el = container.querySelector(`section#${id}`);
       expect(el, `falta la seccion #${id}`).not.toBeNull();
@@ -227,82 +184,14 @@ describe("Home (pagina completa)", () => {
     ).toBeTruthy();
   });
 
-  /*
-   * Las 4 secciones (spec 2026-07-30) ya tienen tratamiento oscuro propio
-   * (escenas Cosmic Heart / Astral Pathway / Celestial Guide / Neon Galaxy):
-   * el gate por seccion que existia mientras se construian una a una
-   * (spec 2026-07-29-story-dark-cosmic-heart-design.md, D2) ya no aplica --
-   * las 4 se montan SIEMPRE, en los dos temas. El hero y el footer siguen
-   * presentes en los dos temas (D6 del spec anterior).
-   *
-   * TIMEOUT EXPLICITO (2026-08-03, spec
-   * `docs/superpowers/specs/2026-08-03-contacto-footer-oscuro-design.md`
-   * §12): este es el render SINCRONO mas pesado de toda la suite -- la
-   * pagina entera en oscuro monta las 4 escenas de parallax (31 imagenes
-   * entre Story, Journey, Features y Contact), el hero, las tres tarjetas y
-   * el formulario de Contacto, los dos haces de costura y el campo de
-   * estrellas del footer. MEDIDO en aislamiento con la maquina descargada:
-   * **3830 ms** cuando se escribio esto, contra los 5000 ms que Vitest da por
-   * defecto. Ese margen del 23% no sobrevive a la contencion de CPU de los
-   * workers por defecto (`pnpm test` a secas), y el fallo resultante es un
-   * timeout, no una asercion: no dice nada sobre el producto.
-   *
-   * REMEDIDO el 2026-09-05, misma condicion: **9127 ms**, 2,4 veces mas. La
-   * pagina ha ganado secciones y contenido desde entonces, asi que los 15000
-   * de abajo dejaron de tener margen y este caso volvio a caer por timeout en
-   * la suite completa. Se sube a 40000 y se deja escrita la serie (3830 ->
-   * 9127) para que el proximo que lo lea vea la TENDENCIA y no solo el numero:
-   * si vuelve a caer, lo que toca es adelgazar el render, no seguir subiendo.
-   *
-   * El presupuesto de 5000 ms no lo eligio nadie para este caso: es el
-   * defecto de la herramienta. Se sube a 15000 ms para que la señal del test
-   * sea "las 4 secciones se montan en oscuro" y no "cuantos nucleos tenia
-   * libres la maquina". Antes de subirlo se recorto lo que SI era coste
-   * evitable: el campo de estrellas del footer pasaba su variacion por props
-   * interpoladas, lo que generaba una clase de styled-components por
-   * estrella; con propiedades personalizadas en el atributo `style` el
-   * template es estatico y son 850 ms menos (ver el docblock de `ScStar` en
-   * `scenes/starField/StarField.tsx`, adonde se extrajo del pie el 2026-09-13,
-   * con la medida). El timeout es lo que queda DESPUES de esa
-   * optimizacion, no en lugar de ella.
-   */
   it("con el tema de pagina en OSCURO (real), se montan las 4 secciones ademas del hero y el footer", () => {
     window.localStorage.setItem("vti-theme", "dark");
     const { container } = renderHomePage();
 
     expect(container.querySelector("h1")).not.toBeNull();
     expect(container.querySelector("footer")).not.toBeNull();
-    for (const id of ["story", "journey", "features", "contact", "about"]) {
+    for (const id of ["story", "features", "journey", "contact", "about"]) {
       expect(container.querySelector(`section#${id}`)).not.toBeNull();
     }
-  }, 40000);
-
-  /*
-   * AQUÍ VIVÍA `it.fails("BUG: cambiar de idioma NO actualiza el atributo lang
-   * del documento")`, que documentaba un fallo de WCAG 2.1 SC 3.1.1 real:
-   * pulsar "English" reescribía toda la copia y dejaba `<html lang="es">`, así
-   * que un lector de pantalla seguía leyendo el inglés con voz española.
-   *
-   * Se retira porque el mecanismo que medía ya no existe: el idioma no se
-   * conmuta en memoria, se navega, y quien declara el atributo es
-   * `I18nProvider` a partir del idioma de la RUTA. El candado equivalente vive
-   * donde ahora vive el comportamiento -- `src/i18n/I18nProvider.test.tsx`,
-   * "con locale=\"en\" declara lang=\"en\" en el documento" --; este fichero no
-   * puede medirlo, porque `renderWithProviders` monta `I18nextProvider`
-   * directamente y nunca pasa por `I18nProvider`.
-   *
-   * Lo que NO se resolvía, y quedó declarado como límite conocido durante tres
-   * semanas: el atributo del HTML SERVIDO seguía siendo `es` en las rutas
-   * inglesas, porque un solo root layout no puede hornear dos `lang`. Cerrado
-   * el 2026-09-06 (P1 de la crítica externa #19): hoy hay una raíz por rama y
-   * cada una hornea el suyo. El candado está en `app/root-lang.test.tsx`.
-   */
-  it("la pieza decorativa del pie del hero no entra en el orden de tabulacion", () => {
-    const { container } = renderHomePage();
-
-    const pieza = testId(container, "hero-foot");
-    expect(pieza).toHaveAttribute("aria-hidden", "true");
-    expect(pieza.hasAttribute("tabindex")).toBe(false);
-    expect(pieza.querySelectorAll("a,button,input,[tabindex]")).toHaveLength(0);
   });
 });

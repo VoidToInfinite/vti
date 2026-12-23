@@ -7,8 +7,6 @@ import styled, { css } from "styled-components";
 import { backToTopClearance } from "@/components/layout/BackToTop/BackToTop";
 import { BrandName } from "@/components/layout/Brand/BrandName";
 import { focusNavAnchorTarget } from "@/components/layout/Navbar/navAnchorFocus";
-import { SectionBeam } from "@/components/scenes/sectionBeam/SectionBeam";
-import { StarField } from "@/components/scenes/starField/StarField";
 import { Logo } from "@/components/ui/Logo/Logo";
 import { Typography } from "@/components/ui/Typography/Typography";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
@@ -16,80 +14,12 @@ import { EMAIL_ADDRESS, links } from "@/config/links";
 import { navGroupsFor, navLocale } from "@/config/navigation";
 import { LEGAL_ROUTE_KEYS, routePath } from "@/config/site";
 import { PRESS } from "@/motion/vocabulary";
-import { useTheme } from "@/theme/ThemeProvider";
-import { FOOTER_DARK_BG } from "./footer.layers";
 
-/*
- * Footer (spec 2026-07-28-landing-v2-secciones-design.md §7.5, D6, mockup
- * `Landing v2.dc.html` L240-291): a diferencia de las 4 secciones de
- * `HomeSections`, este componente vive en LOS DOS TEMAS -- el encargo del
- * usuario (§1) es "tema oscuro: solo hero y footer", así que el footer NO
- * puede desaparecer en oscuro. El bloque de marca, la columna "Resources"
- * (enlaces externos, ninguno depende de las secciones) y la barra inferior
- * (copyright + legales) no dependen de qué secciones estén montadas: viven en
- * los dos temas sin condición.
- *
- * D16 (spec 2026-08-03-contacto-footer-oscuro-design.md): las columnas
- * "Explore" y "Discover" vuelven a montarse SIEMPRE, revirtiendo a propósito
- * la decisión anterior de este mismo fichero -- que las ocultaba en oscuro
- * porque eran "anclas a las 4 secciones de tema claro ... que en oscuro no
- * existen". Esa premisa quedó obsoleta antes que el propio gate: `HomeSections`
- * (`HomeSections.tsx:17-26`) dejó de condicionar el montaje de
- * Story/Journey/Features/Contact por tema -- las 4 se montan SIEMPRE -- y
- * cada una declara su `id` en las dos ramas (comprobado con grep, no de
- * memoria: `Story.tsx:363,482`, `Journey.tsx:479,634`, `Features.tsx:702,788`,
- * `Contact.tsx:425,455`). Las anclas del footer nunca llegaron a estar
- * "muertas" en la página real.
- *
- * D17: el fondo oscuro pasa a `FOOTER_DARK_BG` (casi negro del mockup,
- * `footer.layers.ts`).
- *
- * D9/D10: el footer estrena `useReveal` SOLO para su costura -- lo trae el
- * propio `SectionBeam` -- y un campo de 24 estrellas titilantes precalculadas
- * (`footer.layers.ts`, D10: tabla de constantes, no `Math.random()`, para no
- * romper la hidratación de este `output: 'export'`). El CONTENIDO del footer
- * (enlaces, copyright) sigue SIN reveal: el footer está debajo del pliegue
- * final de la página y no usa `useReveal`/`IntersectionObserver` para su
- * contenido, a diferencia de las 4 secciones de tema claro. Lo que sí
- * necesita saber cuándo se le mira es el haz, por el mismo motivo que D8 de
- * la spec: dibujarlo al montar lo dejaría ya dibujado mucho antes de que
- * nadie llegase a verlo.
- *
- * Desde 2026-08-07 (spec `2026-08-07-footer-beam-estrellas-tema-claro-design.md`,
- * D3/D4/D5/D6/D7 -- este fichero es el flujo B de esa entrega; el haz lo
- * adapta el flujo A en `sectionBeam.*`), la rama clara DEJA de ser "sin haz
- * ni estrellas": las dos piezas se montan SIEMPRE (D6.3) y su tonalidad en
- * claro se resuelve por estrella con `footerStarTint`/`footerStarGlow`
- * (`footer.layers.ts`, D3/D4), sin tocar un solo píxel de la rama oscura
- * (D5, candado byte a byte en `footer.layers.test.ts`). El `border-top` de
- * la rama clara se retira (D6.4): en las DOS ramas la frontera con lo que
- * viene detrás la marca el haz, no un borde sólido -- en oscuro porque ya lo
- * decidía D17, en claro porque ese borde era `neutral[100]`, exactamente el
- * mismo color que `semantic.surfaceSunken` (el propio fondo del footer, tras
- * el ajuste del usuario del commit `74458b2`) -- 1.00:1 de contraste,
- * invisible.
- */
-
-/*
- * `position: relative` SIN CONDICIÓN (D6.1): sin él, el haz
- * (`position: absolute; top: 0`) y el campo de estrellas
- * (`position: absolute; inset: 0`), que ahora se montan en los DOS temas,
- * se anclarían al primer ancestro posicionado que hubiera más arriba -- o al
- * viewport -- y aparecerían fuera del footer. `$dark` sigue decidiendo el
- * fondo -- y AHORA SOLO eso (D6.5): el `border-top` que llevaba la rama
- * clara desapareció (D6.4, ver el docblock de cabecera de este fichero).
- */
-const ScFooter = styled.footer<{ $dark: boolean }>`
+const ScFooter = styled.footer`
   position: relative;
-
-  ${({ $dark, theme }) =>
-    $dark
-      ? css`
-          background-color: ${FOOTER_DARK_BG};
-        `
-      : css`
-          background-color: ${theme.data.semantic.surfaceSunken};
-        `}
+  z-index: 4;
+  border-top: 1px solid ${({ theme }) => theme.data.semantic.border};
+  background: ${({ theme }) => theme.data.semantic.bg};
 `;
 
 /* Grid de columnas ≥ md (spec: "grid de columnas ≥ md / apilado debajo").
@@ -151,10 +81,7 @@ const ScFooter = styled.footer<{ $dark: boolean }>`
  * midiendo lo mismo.
  */
 const ScInner = styled.div`
-  max-width: ${({ theme }) => theme.data.grid.containerMax};
-  margin-inline: auto;
-  padding: ${({ theme }) => theme.data.space[7]}
-    ${({ theme }) => theme.data.inlineSpace[5]}
+  padding: ${({ theme }) => theme.data.space[7]} var(--m)
     ${({ theme }) => theme.data.space[5]};
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -164,7 +91,6 @@ const ScInner = styled.div`
 
   @media ${({ theme }) => theme.data.breakPoint.md} {
     grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
-    padding-inline: ${({ theme }) => theme.data.inlineSpace[5]};
   }
 `;
 
@@ -404,10 +330,7 @@ const ScFooterNavLink = styled(Link)`
  * después).
  */
 const ScBottomBar = styled.div`
-  max-width: ${({ theme }) => theme.data.grid.containerMax};
-  margin-inline: auto;
-  padding: 0 ${({ theme }) => theme.data.inlineSpace[5]}
-    ${({ theme }) => theme.data.space[5]};
+  padding: 0 var(--m) ${({ theme }) => theme.data.space[5]};
   /*
    * HUECO DEL BOTÓN «VOLVER ARRIBA» (crítica #12). Medido a 390x844 en tema
    * oscuro: el botón flotante (44x44, fijo al filo inferior derecho) tapaba los
@@ -437,7 +360,6 @@ const ScBottomBar = styled.div`
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
-    padding-inline: ${({ theme }) => theme.data.inlineSpace[6]};
     /*
      * DESDE md VUELVE AL RELLENO DE SIEMPRE, y no es una excepción cosmética:
      * el solape solo existe cuando la barra está CENTRADA. Con align-items:
@@ -496,19 +418,10 @@ export function Footer(): ReactElement {
      pie apuntaban a la home castellana. */
   const locale = navLocale(i18n.language);
   const navGroups = navGroupsFor(i18n.language);
-  const { themeName } = useTheme();
   const year = new Date().getFullYear();
-  const isDark = themeName === "dark";
 
   return (
-    <ScFooter $dark={isDark}>
-      <SectionBeam />
-      {/* Campo de 24 estrellas titilantes (D9/D10; en los dos temas desde D6.3
-          de la spec 2026-08-07-footer-beam-estrellas-tema-claro-design.md).
-          Vive en `scenes/starField` desde el 2026-09-13, cuando `About` pasó a
-          llevar el mismo fondo: es la misma pieza en los dos sitios. */}
-      <StarField />
-
+    <ScFooter>
       <ScInner>
         <ScBrandCol>
           <ScBrandRow>

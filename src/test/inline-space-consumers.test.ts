@@ -187,30 +187,14 @@ const EXTENSIONES = new Set([".ts", ".tsx"]);
  * desapercibido. Retirar una raíz entera lo tumba: sin `src/theme` el barrido
  * cae a 83.
  */
-const MINIMO_FICHEROS_BARRIDOS = 95;
+const MINIMO_FICHEROS_BARRIDOS = 78;
 
 /**
  * Suelo de consumidores REALES del token (atadura de extensión, dirección 2:
- * que la ley no se cumpla porque nadie usa el token). El 2026-09-05 son 19
- * ficheros de producción, y el suelo se deja en 18.
- *
- * CÓMO SE CUENTAN, escrito para que la próxima revisión no tenga que deducirlo
- * ni fiarse de esta cifra: son los ficheros que devuelve `ficherosEscaneados()`
- * --las tres raíces, sin `.test.ts(x)`-- cuya fuente, con los comentarios ya
- * despojados, casa la expresión regular de `inlineSpace` seguido de corchete.
- * Es el mismo cómputo que ejecuta el caso "el token tiene consumidores
- * REALES", así que la cifra se puede releer sin instrumento propio: se sube el
- * suelo a 999 y el mensaje del rojo los lista uno a uno. Hasta esta fecha aquí
- * ponía "son 20", uno de más: el revisor adversarial de la ola R lo replicó
- * con esta misma lógica y le dieron 19. Los 19 son las seis piezas de
- * `layout/` (Footer, LanguageSelector, Navbar, NavSheet, SkipLink,
- * ThemeToggle), `legalPage.parts.tsx`, las nueve de `sections/` (About,
- * Contact, Features, Hero, Journey, journey.deck, NotFound, Story,
- * story.deck) y tres primitivos de `ui/` (Button, Card, Input). Añadir
- * `src/theme` al barrido no mueve esta cifra: los tokens DECLARAN
- * `inlineSpace`, no lo indexan.
+ * que la ley no se cumpla porque nadie usa el token). Son 10 ficheros desde la
+ * landing E: sus secciones miden sus márgenes con `--m`, no con este token.
  */
-const MINIMO_CONSUMIDORES = 18;
+const MINIMO_CONSUMIDORES = 10;
 
 interface ExcepcionDeclarada {
   /** Ruta relativa a la raíz del repo, con `/`. */
@@ -259,30 +243,6 @@ const EXCEPCIONES: readonly ExcepcionDeclarada[] = [
     apariciones: 1,
     motivo:
       "ScList: mismo motivo que ScTocList, con el marcador de vinetas en vez del numero.",
-  },
-  {
-    fichero: "src/components/sections/Journey/Journey.tsx",
-    propiedad: "padding-inline-end",
-    peldano: 5,
-    apariciones: 1,
-    motivo:
-      "ScStepsAndQuote: el termino no es aire, es la reserva del ancho de la figura decorativa (JOURNEY_FIGURE_WIDTH mas su hueco), y solo existe desde el breakpoint xl, donde el viewport es ancho y los dos valores coinciden de todas formas.",
-  },
-  {
-    fichero: "src/components/sections/Story/story.deck.tsx",
-    propiedad: "padding-inline-end",
-    peldano: 5,
-    apariciones: 1,
-    motivo:
-      "ScDeck: el sumando central de la geometria del rail es el ANCHO REAL de la diana de la marca (24 px de WCAG 2.5.8), no aire. Acotarlo reservaria menos canal del que el rail ocupa al 200 % de texto. Los otros dos sumandos, que si son aire, leen inlineSpace.",
-  },
-  {
-    fichero: "src/components/sections/Journey/journey.deck.tsx",
-    propiedad: "padding-inline-end",
-    peldano: 5,
-    apariciones: 1,
-    motivo:
-      "ScJourneyDeck: gemelo declarado del deck de Story (deuda 'Decks Story/Journey gemelos', RULES.md), mismo reparto y mismo motivo.",
   },
 ];
 
@@ -607,9 +567,8 @@ describe("ataduras del barrido: la ley no puede pasar por vacuidad", () => {
     for (const esperada of [
       "src/components/layout/Footer/Footer.tsx",
       "src/components/legal/legalPage.parts.tsx",
-      "src/components/scenes/sectionBeam/SectionBeam.tsx",
+      "src/components/scenes/materia/Paper.tsx",
       "src/components/sections/Contact/Contact.tsx",
-      "src/components/ui/Card/Card.tsx",
       "src/theme/GlobalStyles.tsx",
       "app/opengraph-image.tsx",
     ]) {
@@ -647,17 +606,10 @@ describe("ataduras del barrido: la ley no puede pasar por vacuidad", () => {
     ).toBeGreaterThanOrEqual(MINIMO_CONSUMIDORES);
 
     for (const esperado of [
-      "src/components/layout/Footer/Footer.tsx",
       "src/components/layout/Navbar/Navbar.tsx",
       "src/components/layout/Navbar/NavSheet.tsx",
       "src/components/legal/legalPage.parts.tsx",
-      "src/components/sections/About/About.tsx",
-      "src/components/sections/Hero/Hero.tsx",
-      "src/components/sections/Story/Story.tsx",
-      "src/components/sections/Features/Features.tsx",
-      "src/components/sections/Journey/Journey.tsx",
       "src/components/sections/NotFound/NotFoundContent.tsx",
-      "src/components/ui/Card/Card.tsx",
     ]) {
       expect(relativas, `${esperado} dejo de consumir inlineSpace`).toContain(
         esperado,

@@ -63,15 +63,9 @@ import type { NavItem } from "@/config/navigation";
  * `<h2 id="<key>-title">` al que ese `<section>` apunta con `aria-labelledby`
  * (verificado leyendo `Story.tsx`, `Journey.tsx`, `Features.tsx` y
  * `Contact.tsx`, no de memoria). El titular parece el destino "fino" y sería
- * el equivalente exacto del `<h3>` que ya usan las tarjetas -- y es la opción
- * INCORRECTA aquí, por una razón medida y ya pagada en este repo: en la rama
- * OSCURA ese `<h2>` vive dentro de una diapositiva del deck, y las
- * diapositivas en reposo son `visibility: hidden` (lección del 2026-08-12,
- * hallazgo A1 de la fix wave A). Un elemento con `visibility: hidden` NO es
- * focalizable: el `focus()` se descartaría en silencio y el defecto volvería,
- * ahora de forma intermitente -- según en qué diapositiva estuviera el deck
- * en ese instante --, que es peor que no arreglarlo. El `<section>` está
- * siempre visible en las dos ramas.
+ * el equivalente exacto del `<h3>` que ya usan las tarjetas; se enfoca el
+ * `<section>` porque está siempre visible, y un titular podría no estarlo: un
+ * elemento con `visibility: hidden` no es focalizable y el fallo es silencioso.
  *
  * Además es el elemento que el propio fragmento de la URL identifica (foco y
  * URL dicen lo mismo) y, al llevar nombre accesible por `aria-labelledby`,

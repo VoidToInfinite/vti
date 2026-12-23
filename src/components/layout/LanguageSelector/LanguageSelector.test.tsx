@@ -240,7 +240,8 @@ describe("LanguageSelector", () => {
     function setInView(id: string): void {
       const el = document.getElementById(id);
       if (!el) throw new Error(`no existe la sección de prueba #${id}`);
-      el.dataset.inview = "true";
+      el.getBoundingClientRect = () =>
+        ({ top: 0, bottom: window.innerHeight }) as DOMRect;
       act(() => {
         window.dispatchEvent(new Event("scroll"));
       });
@@ -366,15 +367,11 @@ describe("LanguageSelector", () => {
       });
     }
 
-    /** Sección de PRIMER NIVEL con su `rect` mockeado y su `data-inview`: la
-     *  primera cosa la necesita `captureReadingAnchor` (que barre
-     *  `section[id]`) y la segunda el scrollspy que decide el fragmento. Sin
-     *  las dos, las dos mitades del componente no hablarían de la misma
-     *  sección y el refinamiento se abstendría por su propia regla. */
+    /** Sección de primer nivel con su `rect` sustituido: de él salen el fragmento
+     *  y el punto de lectura. */
     function mountSection(id: string, top: number, height: number): void {
       const el = document.createElement("section");
       el.id = id;
-      el.dataset.inview = "true";
       el.getBoundingClientRect = (): DOMRect =>
         ({
           top,

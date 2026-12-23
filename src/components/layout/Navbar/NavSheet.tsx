@@ -19,7 +19,7 @@ import { IconButton } from "@/components/ui/IconButton/IconButton";
 import { VisuallyHidden } from "@/components/ui/VisuallyHidden/VisuallyHidden";
 import { navGroupsFor, type NavGroup, type NavItem } from "@/config/navigation";
 import { useActiveSectionKey } from "@/hooks/useActiveSection";
-import { DECK, OVERLAY, PRESS } from "@/motion/vocabulary";
+import { OVERLAY, PRESS } from "@/motion/vocabulary";
 import { focusNavAnchorTarget } from "./navAnchorFocus";
 
 /*
@@ -308,7 +308,7 @@ const ScBurger = styled.svg`
  * `ScNavSheet`), así que no se apilan dos `backdrop-filter` -- caro en GPU y
  * de resultado impredecible entre motores.
  *
- * Duración: `DECK.railDurationMs` (200 ms), el valor que el vocabulario ya
+ * Duración: `OVERLAY.openMs` (200 ms), el valor que el vocabulario ya
  * reserva para el fade de una capa de presentación. El velo es más lento que
  * la hoja a propósito: la hoja es el objeto que el usuario está mirando y
  * llega antes; el fondo cede después.
@@ -334,8 +334,8 @@ const ScSheetVeil = styled.div`
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity ${DECK.railDurationMs}ms ${PRESS.easing},
-    visibility ${DECK.railDurationMs}ms ${PRESS.easing};
+    opacity ${OVERLAY.openMs}ms ${PRESS.easing},
+    visibility ${OVERLAY.openMs}ms ${PRESS.easing};
 
   &[data-open="true"] {
     opacity: 1;
@@ -345,7 +345,7 @@ const ScSheetVeil = styled.div`
        meter, pero sí un frame de captura de puntero que se perdería.
        (Regla 23: nada de comillas invertidas dentro de un comentario de
        template, cierran el literal y rompen el build.) */
-    transition: opacity ${DECK.railDurationMs}ms ${PRESS.easing};
+    transition: opacity ${OVERLAY.openMs}ms ${PRESS.easing};
   }
 
   /* Desde md la hoja entera deja de existir visualmente, SIN desmontarse:
@@ -666,7 +666,7 @@ const ScSheetFade = styled.div`
     transparent
   );
   opacity: 0;
-  transition: opacity ${DECK.railDurationMs}ms ${PRESS.easing};
+  transition: opacity ${OVERLAY.openMs}ms ${PRESS.easing};
 
   [data-sheet-clipped="true"] & {
     opacity: 1;
@@ -799,69 +799,6 @@ const ScSheetList = styled.ul`
   list-style: none;
 `;
 
-/*
- * Fila. `min-height: 44px` es el suelo táctil AA que ya usan
- * `ScLanguageButton`, `ScNavTrigger` y `ScBrandLink`; `display: flex` gana al
- * `a { display: block }` global por especificidad de clase.
- *
- * El hover cambia SOLO color y fondo (dos propiedades de pintado), así que no
- * necesita guardarse tras `PRESS.hoverGuard`: ese guard existe para los
- * hovers que MUEVEN, que en un dispositivo táctil se quedan enganchados tras
- * el toque. El press (`:active`, `PRESS.activeScale`) sí se declara sin
- * guard, igual que en el resto de controles del sitio: es la primitiva que
- * funciona igual de bien con dedo que con ratón.
- */
-
-/**
- * Color del punto indicador de sección activa (fix wave A, hallazgo A4,
- * WCAG 1.4.11 Non-text Contrast -- revisión final de rama). Antes
- * `semantic.brand` en las DOS ramas, en las DOS superficies (`ScSheetRow`
- * aquí, `ScNavPanelLink` en `Navbar.tsx`). Medido con `contrastRatio`/
- * `contrastRatioOverAlpha` (`src/theme/tokens/contrast.ts`, mismas
- * funciones que ya usa `LanguageSelector.contrast.test.ts`, Task 33) contra
- * los fondos REALES sobre los que pinta el punto:
- *
- *   TEMA CLARO (semantic.brand = primary[500]):
- *     hoja (semantic.surface, superficie OPACA)              2.277:1  <- incumple 3:1
- *     panel (glass.bg 68% compuesto sobre semantic.bg)        2.247:1  <- incumple 3:1
- *   TEMA OSCURO (semantic.brand = primary[400]):
- *     hoja (semantic.surface, superficie OPACA)               6.428:1  ya pasaba
- *     panel (glass.bg 68% compuesto sobre semantic.bg)        9.381:1  ya pasaba
- *
- * Es la MISMA familia de hallazgo que la Task 33 ya corrigió para el idioma
- * activo del navbar (`languageAccent`, `LanguageSelector.tsx`): introducido
- * por la Task 1 (navegación accesible), ANTERIOR a la Task 33, cuyo barrido
- * de contraste no llegó a este indicador porque entonces no existía ningún
- * candado de contraste sobre él -- el punto es el ÚNICO signo visual de
- * sección activa (los docblocks de `ScSheetRow`/`ScNavPanelLink` declaran a
- * propósito que no se toca `color` ni `font-weight` del texto), mide 4px y
- * es un indicador de estado, así que el umbral que aplica es el de
- * componentes de interfaz/objetos gráficos (3:1), no el de texto (4.5:1).
- *
- * Resolución POR RAMA (`theme.data.isLight`), mismo precedente que
- * `languageAccent` (`LanguageSelector.tsx`) y `ctaGradientMidStop`
- * (`BrandName.tsx`, las dos de Task 33): en claro sube a
- * `semantic.brandText` (`primary[800]`) -- 5.837:1 hoja / 5.758:1 panel, los
- * dos con margen de sobra sobre 3:1 (de hecho también sobre el 4.5:1 de
- * texto, aunque el indicador solo necesite 3:1 por no ser texto). En oscuro
- * NO cambia (`semantic.brand`, ya pasaba de sobra).
- *
- * Se define aquí (no en `Navbar.tsx`) y se exporta porque `Navbar.tsx` ya
- * importa de este módulo (`NavSheet`/`NavSheetTrigger`/`useNavSheet`) --
- * añadir un símbolo más a esa misma importación no crea ninguna dependencia
- * circular nueva, mientras que la importación en el sentido contrario sí la
- * crearía. Exportada como función nombrada (no ternario inline), mismo
- * motivo que `languageAccent`/`ctaGradientMidStop`: así el candado de
- * contraste (`navActiveAccent.contrast.test.ts`) importa y mide la MISMA
- * función que pinta el punto real en las DOS superficies, contra los tokens
- * importados, nunca contra un literal copiado.
- */
-export function navActiveAccent(theme: DefaultTheme): string {
-  return theme.data.isLight
-    ? theme.data.semantic.brandText
-    : theme.data.semantic.brand;
-}
-
 const ScSheetRow = styled.a`
   display: flex;
   align-items: center;
@@ -928,7 +865,7 @@ const ScSheetRow = styled.a`
     height: ${({ theme }) => theme.data.space[2]};
     flex: none;
     border-radius: ${({ theme }) => theme.data.radius.full};
-    background: ${({ theme }) => navActiveAccent(theme)};
+    background: ${({ theme }) => theme.data.semantic.brandText};
     opacity: 0;
     transform: scale(0.5);
     transition:

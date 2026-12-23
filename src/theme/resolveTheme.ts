@@ -88,8 +88,8 @@ export const THEME_ATTRIBUTE = "data-theme";
  * casi blanca sobre una página casi negra.
  */
 export const THEME_COLORS: Readonly<Record<ThemeName, string>> = {
-  light: "#FAFAFA",
-  dark: "#280739",
+  light: "#F6F1FC",
+  dark: "#171033",
 };
 
 /**
@@ -416,7 +416,7 @@ export function buildThemeBootstrapScript(
     // familia de fallo silencioso que costo la leccion del 2026-08-17. Fuera
     // de la home el bucle recorre un array vacio y no inyecta nada.
     `try{var pn=window.location.pathname;` +
-    `var home=(pn==="/"||pn==="/index.html");` +
+    `var home=(pn==="/"||pn==="/index.html"||pn==="/en"||pn==="/en.html");` +
     `var pl=${preloadsLiteral};var p=home?(pl[theme]||[]):[];` +
     `for(var i=0;i<p.length;i++){` +
     `var l=document.createElement("link");` +

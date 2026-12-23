@@ -25,7 +25,7 @@ describe("color primitives", () => {
 
   it("la luminosidad decrece de 50 a 1100", () => {
     const l = (s: string) => Number(s.slice(6).split(" ")[0]);
-    expect(l(color.primary[50])).toBeGreaterThan(l(color.primary[1100]));
+    expect(l(color.error[50])).toBeGreaterThan(l(color.error[1100]));
   });
 
   it("escalera de luminosidad es exacta en todos los pasos", () => {
@@ -36,55 +36,29 @@ describe("color primitives", () => {
       0.985, 0.96, 0.92, 0.86, 0.78, 0.737, 0.66, 0.53, 0.5, 0.42, 0.32, 0.22,
     ];
 
-    // Verifica en primary
     STEPS.forEach((step, i) => {
-      const parsed = parseOklch(color.primary[step]);
-      expect(parsed.l).toBe(expectedL[i]);
-    });
-
-    // Verifica en neutral (comparten escalera)
-    STEPS.forEach((step, i) => {
-      const parsed = parseOklch(color.neutral[step]);
+      const parsed = parseOklch(color.error[step]);
       expect(parsed.l).toBe(expectedL[i]);
     });
   });
 
-  /*
-   * Cinco rampas, no seis: `success` se retiró en la crítica externa #14
-   * (2026-09-02) por cero consumidores en todo el repo — ver el docblock de
-   * `color` en `color.ts`. Las tres tablas de este fichero (hues y las dos de
-   * croma pico) se actualizan en el mismo cambio en vez de dejar una clave
-   * que resolvería a `undefined`: como `hues` está tipado contra
-   * `keyof typeof color`, reintroducir la rampa sin volver aquí rompe el
-   * typecheck, que es exactamente la propiedad que se quiere conservar.
-   */
   it("cada rampa de hue usa su ancla en todos los pasos", () => {
-    const hues: Record<
-      keyof typeof color,
-      number | { value: number; neutral: boolean }
-    > = {
-      primary: 235.851,
-      secondary: 311.928,
+    const hues: Record<keyof typeof color, number> = {
       warning: 70,
       error: 12,
-      neutral: 286,
     };
 
     for (const [rampName, expectedHue] of Object.entries(hues)) {
       const ramp = color[rampName as keyof typeof color];
       STEPS.forEach((step) => {
         const parsed = parseOklch(ramp[step]);
-        const hueValue =
-          typeof expectedHue === "number" ? expectedHue : expectedHue.value;
-        expect(parsed.h).toBe(hueValue);
+        expect(parsed.h).toBe(expectedHue);
       });
     }
   });
 
   it("croma en paso 500 es exactamente el pico para cada rampa de hue", () => {
     const peakChromas: Record<string, number> = {
-      primary: 0.158,
-      secondary: 0.259,
       warning: 0.16,
       error: 0.24,
     };
@@ -98,8 +72,6 @@ describe("color primitives", () => {
 
   it("croma en paso 500 es el máximo de la rampa", () => {
     const peakChromas: Record<string, number> = {
-      primary: 0.158,
-      secondary: 0.259,
       warning: 0.16,
       error: 0.24,
     };

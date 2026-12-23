@@ -58,14 +58,6 @@ function descriptionContent(): string | null {
 beforeEach(() => {
   window.localStorage.clear();
   stubMatchMedia();
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
   for (const meta of Array.from(
     document.head.querySelectorAll('meta[name="description"]'),
   )) {

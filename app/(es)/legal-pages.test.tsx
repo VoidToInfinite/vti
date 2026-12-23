@@ -75,21 +75,6 @@ function renderRuta(ui: ReactElement) {
 describe("rutas legales", () => {
   beforeEach(() => {
     window.localStorage.clear();
-    // Cada documento legal monta el `Footer` de la home (ver
-    // `PrivacyDocument.tsx` y `LegalNoticeDocument.tsx`), que desde 2026-08-07 (D6.3 de la spec
-    // `2026-08-07-footer-beam-estrellas-tema-claro-design.md`) monta
-    // `SectionBeam` SIEMPRE, no solo en oscuro -- y `SectionBeam` usa
-    // `useReveal`, que llama a `IntersectionObserver`, ausente en jsdom.
-    // Mismo stub que ya usan `Footer.test.tsx`/`Contact.test.tsx`/
-    // `SectionBeam.test.tsx` para el mismo motivo.
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor() {}
-        observe(): void {}
-        disconnect(): void {}
-      },
-    );
   });
 
   afterEach(() => {

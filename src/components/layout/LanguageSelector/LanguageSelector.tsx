@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent, type ReactElement } from "react";
 import { useTranslation } from "react-i18next";
-import styled, { type DefaultTheme } from "styled-components";
+import styled from "styled-components";
 import { LOCALES, resolveRoute, routePath, type Locale } from "@/config/site";
 import {
   isMountedBranchEffective,
@@ -18,186 +18,9 @@ import { useActiveSectionKey } from "@/hooks/useActiveSection";
 import { FRAGMENT_LANDING_SETTLE_MS } from "@/hooks/useFragmentLanding";
 import { PRESS } from "@/motion/vocabulary";
 import { useTheme } from "@/theme/ThemeProvider";
+import { materia } from "@/theme/tokens/materia";
 
 const LANGUAGES = LOCALES;
-
-/*
- * Color del idioma ACTIVO (Task 33, gate F4, hallazgo del evaluador
- * independiente 2026-08-12): antes `theme.data.semantic.brand`
- * (`palette.primary[500]`) en las DOS ramas de tema. Medido con
- * `contrastRatio` contra el fondo REAL de la barra en sus dos estados
- * (transparente sobre el hero -- `AURA_SURFACE`/`EYE_SURFACE` -- y con
- * cristal -- `glass.bg` compuesto sobre `semantic.bg`/`semantic.surface`/
- * el void del hero, `contrastRatioOverAlpha`), describe "Task 33" en
- * `LanguageSelector.contrast.test.ts`:
- *
- *   TEMA CLARO (semantic.brand = primary[500]):
- *     transparente (sobre AURA_SURFACE)         1.915:1  <- incumple AA
- *     cristal (peor de los 3 fondos probados)    2.162:1  <- incumple AA
- *   TEMA OSCURO (semantic.brand = primary[400]):
- *     transparente (sobre EYE_SURFACE)          10.641:1  ya pasaba
- *     cristal (peor de los 3 fondos probados)    8.271:1  ya pasaba
- *
- * El evaluador midió el pixel real en tema claro sin scroll: #01B7FF sobre
- * #EBE8F9, 1,89:1 -- coincide con el 1.915:1 de `contrastRatio` contra
- * `AURA_SURFACE` (primary[500] resuelve a #02B7FF, un redondeo de un dígito
- * hex). Tema oscuro nunca incumplió: `semantic.onBrand` no aplica aquí --
- * este es texto sobre el propio fondo de la barra, no sobre un botón sólido.
- *
- * Resolución POR RAMA (`theme.data.isLight`), precedente Task 26
- * (`accentColor`, `Features.tsx`): en claro sube a `semantic.brandText`
- * (`primary[800]`, el MISMO rol que ya usan el kicker de marca y el CTA de
- * Features sobre `surface` en este sitio -- no un paso de `palette` suelto)
- * -- 4.909:1 transparente / 5.540-5.837:1 con cristal, los cuatro casos con
- * margen sobre AA. En oscuro NO cambia (`semantic.brand`, `primary[400]`):
- * ya pasaba.
- *
- * Se exporta como función nombrada (no ternario inline) para que
- * `LanguageSelector.contrast.test.ts` importe y mida la MISMA función que
- * pinta el botón real, y para que TAMBIÉN gobierne `:hover`/`:focus-visible`
- * (ver `ScLanguageButton`, más abajo): antes de esta tarea el hover usaba
- * `semantic.brand` sin condición de `$active`, así que pasar el cursor por
- * CUALQUIER botón -- activo o no -- en tema claro mostraba el mismo
- * primary[500] que incumplía AA.
- *
- * ## EL 4,909:1 DE ARRIBA ES CONTRA UN TOKEN PLANO; SOBRE EL ARTE REAL SON
- * 4,7 (crítica externa #16, medido 2026-09-03) -- pasa AA, con margen fino
- *
- * Aquella cifra de la Task 33 se calculó con `contrastRatio` contra
- * `AURA_SURFACE`, es decir contra el color con el que este repo NOMBRA el
- * fondo del hero en claro. El fondo real no es plano: es arte pintado, y bajo
- * la caja del enlace hay una distribución de píxeles, no un valor. Medido en
- * navegador real (1440x900, tema claro, `scrollY` 0, animaciones pausadas con
- * `document.getAnimations()`, tinta nominal `oklch(0.5 0.114 235.851)` =
- * rgb(0,108,155) resuelta por canvas 1x1, texto puesto en transparente para
- * muestrear SOLO el fondo bajo la caja de 66x44 del enlace):
- *
- *   evaluador de la #16      p05 4,70   mediana 4,75   mínimo 4,66   0 % < 4,5
- *   re-medición de esta ola  p05 4,71   mediana 4,75   mínimo 4,70   0 % < 4,5
- *
- * Las dos medidas coinciden dentro de 0,04, y la diferencia tiene explicación:
- * la re-medición se tomó DESPUÉS de que el raíl de la barra (hallazgo L4 de la
- * misma crítica, `Navbar.tsx`) moviera este control unos 112 px hacia el
- * centro a 1440, así que muestrea un trozo de arte ligeramente distinto. El
- * inactivo («English», rgb(99,99,99)) da 4,81-4,97 y el tema oscuro
- * 10,44-10,62 en los dos enlaces: ninguno de esos dos casos está cerca del
- * umbral.
- *
- * QUÉ SIGNIFICA: el control pasa AA (4,5:1) en el peor píxel de su caja, con
- * un margen de 0,16-0,25 -- fino pero real, y con el 0 % de los píxeles por
- * debajo del umbral. NO SE CAMBIA EL COLOR en esta entrega: subir el margen
- * exige oscurecer más la tinta activa sobre un fondo de marca, y eso es una
- * decisión de diseño del dueño, no una corrección de defecto.
- *
- * MÉTODO, escrito porque un evaluador de la misma crítica midió 4,24-4,38 en
- * esta misma pieza y esa cifra NO vale: muestreó por CLÚSTER DE GLIFO, es
- * decir, tomando los píxeles que el texto pinta. A 14 px, la mayoría de esos
- * píxeles son antialiasing -- mezclas parciales de tinta y fondo -- así que lo
- * que mide ese método es el suavizado del renderizador, no el contraste entre
- * la tinta y su fondo. WCAG 1.4.3 compara el color del TEXTO con el color del
- * FONDO; el fondo se muestrea con el texto retirado, que es lo que hacen las
- * dos filas de la tabla de arriba. Quien vuelva a medir esta pieza: retira la
- * tinta (`color` y `-webkit-text-fill-color` en transparente, y el subrayado
- * con ellos), captura la caja del enlace y compara la distribución del fondo
- * contra la tinta nominal.
- *
- * ## LOS DOS ENLACES BAJAN A 3,4:1 CUANDO EL ARTE PASA POR DEBAJO DE LA BARRA
- * (crítica externa #20, 2026-09-07, P1; y una segunda banda, en tema CLARO,
- * que esa crítica no vio y esta entrega midió)
- *
- * Todo lo de arriba mide esta pieza en el SITIO donde carga: sobre el hero, y
- * sobre los tres fondos que el cristal de la barra puede componer. Lo que
- * ninguna de las dos rondas midió es la barra FIJA con la página desplazada,
- * que es la mitad de la vida de este control: el arte de las secciones sigue
- * pasando por debajo, y lo que hay detrás del texto deja de ser el hero o un
- * token para ser el píxel que toque en ese instante.
- *
- * MEDIDO CON SONDA PROPIA sobre el build servido de `ecf55bc` (Chrome real sin
- * ventana, 1440x900, `deviceScaleFactor: 1`, tema fijado en `localStorage`
- * antes de cargar, SIN `prefers-reduced-motion` -- con la preferencia activa el
- * arte no se desplaza y la banda no existe), con el método de arriba: fondo
- * capturado con la tinta apagada, caja de LÍNEA (`Range.getClientRects`)
- * erosionada 2 px, p05 de la distribución. 240 mediciones en oscuro (120
- * posiciones por enlace, paso de 100 px y de 25 px en la banda mala) y 174 en
- * claro:
- *
- *   TEMA OSCURO, banda y = 9.275-9.750 (Contacto)   37 de 240 mediciones < 4,5
- *     «English» neutral/400  peor p05 3,400 en y=9.450   100 % de la caja < 4,5
- *     «Español» primary/400  peor p05 3,436 en y=9.425   100 % de la caja < 4,5
- *     peor fondo medido bajo cualquiera de las dos cajas: L = 0,10446
- *   TEMA CLARO, banda y = 4.900-5.200 (Contacto)    12 de 174 mediciones < 4,5
- *     «Español» primary/800  peor p05 3,488 en y=4.925    64 % de la caja < 4,5
- *     «English» neutral/800  peor p05 4,904 (no incumple en ninguna posición)
- *     peor fondo medido bajo cualquiera de las dos cajas: L = 0,58110
- *
- * El p05 de 3,400 reproduce el 3,41 que la crítica midió en y = 9.280, y el
- * 3,436 su 3,61: la banda es la misma. LO QUE AÑADE ESTA MEDICIÓN es la banda
- * CLARA, que nadie había mirado y que incumple igual.
- *
- * PALANCA ELEGIDA: la TINTA, un escalón (claro) o dos (oscuro) más lejos del
- * peor fondo medido. Se exige AA contra ese peor fondo y contra la caja de LOS
- * DOS enlaces, no contra la que a cada uno le tocó en el barrido: el arte se
- * desplaza y el parche oscuro que hoy pasa bajo «Español» pasará mañana bajo
- * «English» -- por eso «English» en claro también sube aunque su peor medición
- * cumpla.
- *
- *   TEMA CLARO (fondo medido L = 0,58110)   TEMA OSCURO (L = 0,10446)
- *     activo   primary/800  3,509  ->        activo   primary/400  3,444  ->
- *              primary/900  4,956                     primary/200  5,372
- *     inactivo neutral/800  3,606  ->        inactivo neutral/400  3,393  ->
- *              neutral/900  5,090                     neutral/200  5,362
- *
- * En oscuro NO basta el escalón 300 y por eso se van dos: `neutral/300` da
- * 4,439 y `primary/300` 4,460 contra ese mismo fondo, las dos por debajo de
- * 4,5 -- rozar el umbral con 0,06 de déficit es incumplirlo.
- *
- * POR QUÉ NO LA OTRA PALANCA (dar a la barra un fondo que no dependa de lo que
- * pase por debajo). Es la que arreglaría de raíz toda la cabecera de una vez
- * -- estos dos enlaces, los de sección y la marca --, y por eso mismo no es de
- * este fichero: ese fondo lo declara `ScSurface` en `Navbar.tsx`, con
- * `backdrop-filter` (el cristal que el repo declara como rasgo de diseño).
- * Hacerlo opaco retiraría ese efecto en toda la barra, que es una decisión de
- * diseño del dueño y no una corrección de defecto. Queda escrito en el informe
- * de la entrega como lo que es: la alternativa que cierra la familia entera.
- *
- * LOS DOS ESCALONES SALEN DE `palette` Y NO DE UN ROL, a diferencia de la Task
- * 33. No es un descuido: los roles de este tema (`text`, `textMuted`,
- * `textSubtle`, `brand`, `brandText`) están auditados contra los fondos PLANOS
- * del sistema (`semantic.bg`/`surface`), y aquí el fondo no es plano ni es un
- * token -- es arte medido en navegador. Ningún rol de la rama oscura cae en el
- * escalón que ese fondo exige (`text` es neutral/50, `textMuted` neutral/300 y
- * `brandText` primary/300, y los dos últimos no llegan). El precedente de
- * tomar el escalón medido en vez del rol vive dos declaraciones más abajo, en
- * el color del enlace inactivo, desde el 2026-08-14.
- *
- * SI EL ARTE O EL FONDO DE LA BARRA CAMBIAN, ESTA MEDICIÓN CADUCA: las cifras
- * de arriba viven también en el censo (`scripts/check-text-contrast.mjs`,
- * filas `header/*`), que es donde el gate las vigila.
- */
-export function languageAccent(theme: DefaultTheme): string {
-  return theme.data.isLight
-    ? theme.data.palette.primary[900]
-    : theme.data.palette.primary[200];
-}
-
-/**
- * Tinta del idioma INACTIVO, y por qué es una función exportada como su
- * hermana de arriba: para que `LanguageSelector.contrast.test.ts` mida la
- * MISMA función que pinta el enlace en vez de una copia del literal.
- *
- * Aquí vivía un ternario dentro del template de `ScLanguageButton`
- * (`palette.neutral[800]` en claro, `semantic.textSubtle` en oscuro). El
- * porqué de aquellos dos valores sigue escrito en el comentario de esa
- * declaración; lo que cambia el 2026-09-07 es el escalón, por la medición del
- * docblock de `languageAccent`: los dos suben un peldaño (claro) o dos
- * (oscuro) para pasar AA sobre el peor fondo que la cabecera llega a tener
- * encima, no solo sobre el que tenía al cargar.
- */
-export function languageInactiveInk(theme: DefaultTheme): string {
-  return theme.data.isLight
-    ? theme.data.palette.neutral[900]
-    : theme.data.palette.neutral[200];
-}
 
 /*
  * EL CONTROL VUELVE A EXISTIR SIN JAVASCRIPT (2026-08-18) — se retira el
@@ -225,7 +48,8 @@ export function languageInactiveInk(theme: DefaultTheme): string {
 const ScLanguageSelector = styled.div`
   display: inline-flex;
   align-items: center;
-  gap: ${({ theme }) => theme.data.space[1]};
+  border-radius: ${({ theme }) => theme.data.radius.full};
+  background: ${materia.track};
 `;
 
 /*
@@ -259,7 +83,7 @@ const ScLanguageButton = styled(Link)<{ $active: boolean }>`
   min-width: 44px;
   padding: ${({ theme }) => theme.data.space[1]}
     ${({ theme }) => theme.data.inlineSpace[2]};
-  border-radius: ${({ theme }) => theme.data.radius.md};
+  border-radius: ${({ theme }) => theme.data.radius.full};
   /* El peldaño bodySm, y no un 0.875rem a mano (crítica externa #15, hallazgo
      C6): el literal que había aquí resolvía EXACTAMENTE al peldaño, así que el
      CSS renderizado no distinguía los dos casos -- solo la fuente los separa
@@ -272,7 +96,7 @@ const ScLanguageButton = styled(Link)<{ $active: boolean }>`
      template (lección reincidente de task/lessons.md, 2026-07-31 y
      2026-08-16). */
   font-size: ${({ theme }) => theme.data.type.scale.bodySm.size};
-  font-weight: ${({ $active }) => ($active ? 700 : 400)};
+  font-weight: 700;
   /* INACTIVO: un escalon por debajo de textSubtle SOLO en claro (QA §6, item
      41, 2026-08-14). Medido sobre pixel pintado con el selector encima del
      arte del hero -- que es donde vive al cargar, antes de que el navbar pase
@@ -295,10 +119,8 @@ const ScLanguageButton = styled(Link)<{ $active: boolean }>`
 
      La jerarquia activo/inactivo NO depende de este color: la dan el peso
      (700 contra 400) y el subrayado, los dos declarados justo aqui debajo. */
-  color: ${({ theme, $active }) =>
-    $active ? languageAccent(theme) : languageInactiveInk(theme)};
-  text-decoration: ${({ $active }) => ($active ? "underline" : "none")};
-  text-underline-offset: 0.2em;
+  background: ${({ $active }) => ($active ? materia.ink : "transparent")};
+  color: ${({ $active }) => ($active ? materia.inverse : materia.ink)};
   cursor: pointer;
   /* Task 13, punto 2 del brief: elimina el retardo de doble-tap. */
   touch-action: manipulation;
@@ -318,9 +140,8 @@ const ScLanguageButton = styled(Link)<{ $active: boolean }>`
       ${({ theme }) => theme.data.motion.easing.standard},
     transform ${PRESS.durationMs}ms ${PRESS.easing};
 
-  &:hover,
-  &:focus-visible {
-    color: ${({ theme }) => languageAccent(theme)};
+  &:hover:not([aria-current]) {
+    background: ${materia.edge};
   }
 
   /* Press (Task 9): único feedback táctil de este control -- el hover de

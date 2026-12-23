@@ -39,14 +39,6 @@ beforeEach(() => {
       removeEventListener: vi.fn(),
     })),
   );
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      observe(): void {}
-      unobserve(): void {}
-      disconnect(): void {}
-    },
-  );
 });
 
 afterEach(() => {
