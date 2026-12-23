@@ -130,7 +130,7 @@ Esto no es una declaración de intenciones: es descriptivamente cierto del propi
 
 ## 9. Recorrido del visitante y preguntas sin responder
 
-Orden real del DOM desde el 2026-12-22: **Hero → Story → Features → Journey → Contact → About**.
+Orden real del DOM desde el 2026-12-22: **Hero → Story → Features → Journey → Contact**. «¿Qué es VoidToInfinite?» salió de la portada el 2026-12-23 y es la página `/que-es` (`/en/what-is`), enlazada desde la barra, la hoja móvil y el pie.
 
 - **Hero:** solo la marca, `VOID · TO · INFINITE`, cada palabra en una materia. La promesa, la línea descriptiva y el CTA «Leer la historia» abren Story.
 - **Story:** la mejor pieza de escritura del sitio; responde el «por qué» existe VoidToInfinite.
