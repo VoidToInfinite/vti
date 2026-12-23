@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { navLocale } from "@/config/navigation";
 import { routePath } from "@/config/site";
 import styled from "styled-components";
+import { skinImage } from "@/components/scenes/materia/materia.styles";
 import { Button } from "@/components/ui/Button/Button";
 import { Typography } from "@/components/ui/Typography/Typography";
 
@@ -148,6 +149,15 @@ const ScMain = styled.main`
    reenvía `className` a `ScTypography` (`Typography.tsx`: el componente
    desestructura `className` y lo pasa explícito), así que esta capa solo
    añade el color, sin reimplementar tamaño/peso/interlineado. */
+/** La figura de papel de «Aprende»: enlaza la 404 con la portada. */
+const ScFigure = styled.div`
+  flex: none;
+  width: 6.5rem;
+  aspect-ratio: 523 / 1156;
+  background-size: 100% 100%;
+  ${skinImage("aprende-figura")}
+`;
+
 const ScTitle = styled(Typography)`
   font-family: ${({ theme }) => theme.data.type.fontPaper};
 `;
@@ -179,6 +189,7 @@ export function NotFoundContent(): ReactElement {
           `as` explícito -- `variant="h1"` ya resuelve por defecto al
           elemento `<h1>` real (`defaultElement`, `Typography.tsx`), mismo
           heading semántico que antes. */}
+      <ScFigure aria-hidden="true" />
       <ScTitle variant="h1">{t("notFound.title")}</ScTitle>
       <ScMessage variant="body">{t("notFound.message")}</ScMessage>
       {/*
