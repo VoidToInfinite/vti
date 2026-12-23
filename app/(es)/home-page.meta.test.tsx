@@ -5,7 +5,6 @@ import { SITE } from "@/config/site";
 import i18n from "@/i18n/config";
 import esCommon from "@/i18n/locales/es/common.json";
 import enCommon from "@/i18n/locales/en/common.json";
-import { TITLE_SEPARATOR } from "@/seo/metadata";
 import HomePage from "./page";
 
 /*
@@ -76,23 +75,17 @@ describe("home: el título del documento sigue al idioma", () => {
   it("en español la pestaña dice el título de la home, con la marca", () => {
     renderWithProviders(<HomePage />);
 
-    expect(document.title).toBe(
-      `${esCommon.Common.Meta.home.title}${TITLE_SEPARATOR}${SITE.name}`,
-    );
+    expect(document.title).toBe(esCommon.Common.Meta.home.title);
     // El mismo texto que el HTML estático hornea vía `SITE.homeTitle`: en
     // castellano, build y cliente tienen que coincidir exactamente.
-    expect(document.title).toBe(
-      `${SITE.homeTitle}${TITLE_SEPARATOR}${SITE.name}`,
-    );
+    expect(document.title).toBe(SITE.homeTitle);
   });
 
   it("al pasar a inglés la pestaña cambia de idioma, sin rastro del castellano", async () => {
     renderWithProviders(<HomePage />);
     await cambiarIdioma("en");
 
-    expect(document.title).toBe(
-      `${enCommon.Common.Meta.home.title}${TITLE_SEPARATOR}${SITE.name}`,
-    );
+    expect(document.title).toBe(enCommon.Common.Meta.home.title);
     expect(document.title).not.toContain(SITE.homeTitle);
   });
 

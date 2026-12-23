@@ -6,7 +6,6 @@ import i18n from "@/i18n/config";
 import esCommon from "@/i18n/locales/es/common.json";
 import enCommon from "@/i18n/locales/en/common.json";
 import { DocumentMeta } from "./DocumentMeta";
-import { TITLE_SEPARATOR } from "./metadata";
 
 /*
  * Candado del punto de montaje (crítica externa #8, 2026-08-17). Verifica lo
@@ -69,9 +68,7 @@ describe("DocumentMeta", () => {
       />,
     );
 
-    expect(document.title).toBe(
-      `${esCommon.Common.Meta.home.title}${TITLE_SEPARATOR}${SITE.name}`,
-    );
+    expect(document.title).toBe(esCommon.Common.Meta.home.title);
     expect(descriptionContent()).toBe(esCommon.Common.Meta.home.description);
   });
 
@@ -84,9 +81,7 @@ describe("DocumentMeta", () => {
     );
     await cambiarIdioma("en");
 
-    expect(document.title).toBe(
-      `${enCommon.Common.Meta.home.title}${TITLE_SEPARATOR}${SITE.name}`,
-    );
+    expect(document.title).toBe(enCommon.Common.Meta.home.title);
     expect(document.title).not.toContain(esCommon.Common.Meta.home.title);
     expect(descriptionContent()).toBe(enCommon.Common.Meta.home.description);
   });
@@ -145,7 +140,9 @@ describe("Common.Meta.home (es) y SITE no pueden divergir", () => {
    * que existe, que no es el castellano copiado y que no está vacío.
    */
   it("el inglés existe, tiene texto y no es el castellano sin traducir", () => {
-    expect(enCommon.Common.Meta.home.title.trim().length).toBeGreaterThan(0);
+    expect(enCommon.Common.Meta.home.title).toMatch(
+      new RegExp(`^${SITE.name}: \\S`),
+    );
     expect(enCommon.Common.Meta.home.description.trim().length).toBeGreaterThan(
       0,
     );
