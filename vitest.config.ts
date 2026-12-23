@@ -9,6 +9,9 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     css: false,
+    // Desde Vitest 4, `vi.spyOn` sobre algo ya espiado devuelve el mismo mock
+    // con las llamadas del test anterior: se restauran antes de cada test.
+    restoreMocks: true,
     /*
      * Los worktrees de git que los agentes crean DENTRO del repo
      * (`.claude/worktrees/<nombre>/`) son copias completas del árbol, con sus
@@ -51,10 +54,7 @@ export default defineConfig({
     // (`localStorage.getItem` throws) silently wins over jsdom's working
     // implementation. Disabling it lets jsdom provide `window.localStorage`
     // as expected. See ThemeProvider.tsx, which reads localStorage on mount.
-    poolOptions: {
-      forks: { execArgv: ["--no-experimental-webstorage"] },
-      threads: { execArgv: ["--no-experimental-webstorage"] },
-    },
+    execArgv: ["--no-experimental-webstorage"],
   },
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
