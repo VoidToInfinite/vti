@@ -592,6 +592,8 @@ describe("LanguageSelector", () => {
         expect(parseReadingOffset("", "#journey")).toBeNull();
         // Una URL la puede escribir cualquiera: lo que no encaja se ignora
         // entero, nunca se recorta para que quepa.
+        // Un apartado legal más corto que la pantalla.
+        expect(parseReadingOffset("?read=-4.5", "#resumen")?.ratio).toBe(-4.5);
         expect(parseReadingOffset("?read=hola", "#journey")).toBeNull();
         expect(parseReadingOffset("?read=12", "#journey")).toBeNull();
       });
@@ -733,6 +735,24 @@ describe("LanguageSelector", () => {
 
         const [, en] = screen.getAllByRole("link");
         expect(en).toHaveAttribute("href", "/en#journey");
+        fireEvent.click(en);
+        expect(assignMock).not.toHaveBeenCalled();
+      });
+
+      it("en una página legal lleva al apartado que se está leyendo, y arriba del todo a la página", () => {
+        pathnameMock.current = ROUTES_BY_LOCALE.es.privacy;
+        mountSection("derechos", 200, 300);
+        setScrollY(5362);
+        renderWithProviders(<LanguageSelector />);
+
+        const [, en] = screen.getAllByRole("link");
+        fireEvent.click(en);
+        expect(assignMock).toHaveBeenCalledWith(
+          "/en/privacy?read=-0.6667#derechos",
+        );
+
+        assignMock.mockClear();
+        setScrollY(0);
         fireEvent.click(en);
         expect(assignMock).not.toHaveBeenCalled();
       });
@@ -1233,6 +1253,14 @@ describe("LanguageSelector", () => {
    * bloque `&:active` de `ScLanguageButton` el primer test de este bloque se
    * pone en rojo; restaurado, vuelve a verde.
    */
+  it("con colores forzados, el idioma activo se distingue por el subrayado", () => {
+    renderWithProviders(<LanguageSelector />);
+    const reglas = reglasDe(screen.getAllByRole("link")[0]);
+    expect(
+      reglas.filter((r) => r.includes("(forced-colors: active)")).join(""),
+    ).toMatch(/\[aria-current\]\s*\{[^}]*text-decoration: underline/);
+  });
+
   describe(":active (Task 9, vocabulary.PRESS)", () => {
     it("declara :active con transform: scale(PRESS.activeScale) y transition de transform con PRESS.durationMs/PRESS.easing", () => {
       renderWithProviders(<LanguageSelector />);

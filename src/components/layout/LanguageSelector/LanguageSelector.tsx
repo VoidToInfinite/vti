@@ -153,6 +153,12 @@ const ScLanguageButton = styled(Link)<{ $active: boolean }>`
     transform: scale(${PRESS.activeScale});
   }
 
+  @media (forced-colors: active) {
+    &[aria-current] {
+      text-decoration: underline;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
 
@@ -299,6 +305,8 @@ export const READING_OFFSET_PARAM = "read";
  */
 const READING_OFFSET_DECIMALS = 4;
 
+const READING_OFFSET_MAX = 10;
+
 /**
  * Fracción del alto de la sección que el lector tiene por encima del borde
  * superior del viewport, o `null` si el ancla no permite calcularla.
@@ -330,10 +338,9 @@ export interface ReadingOffset {
  * Se valida campo a campo y se descarta en silencio lo que no encaje, por el
  * mismo motivo que `parseStoredPosition` (`useReloadLanding.ts`) valida lo que
  * saca de `sessionStorage`: una URL la puede escribir cualquiera a mano, y
- * entre la escritura y la lectura cabe un despliegue con otro formato. Una
- * fracción fuera de [−1, 1] no es un desplazamiento dentro de una sección, así
- * que no se recorta: se ignora entera y la carga se comporta como cualquier
- * otra con fragmento.
+ * entre la escritura y la lectura cabe un despliegue con otro formato. El tope
+ * es amplio porque un apartado legal puede medir mucho menos que la pantalla, y
+ * entonces su fracción pasa de 1; `readingOffsetTarget` ya acota el destino.
  */
 export function parseReadingOffset(
   search: string,
@@ -344,7 +351,8 @@ export function parseReadingOffset(
   const raw = new URLSearchParams(search).get(READING_OFFSET_PARAM);
   if (raw === null || raw === "") return null;
   const ratio = Number(raw);
-  if (!Number.isFinite(ratio) || Math.abs(ratio) > 1) return null;
+  if (!Number.isFinite(ratio) || Math.abs(ratio) > READING_OFFSET_MAX)
+    return null;
   return { id, ratio };
 }
 
@@ -810,6 +818,11 @@ function refinedLanguageHref(
   return languageHref(path, sectionId, ratio);
 }
 
+/** Las páginas legales no tienen sección activa: se mide al pulsar. */
+function legalSection(): string | null {
+  return window.scrollY > 0 ? (captureReadingAnchor()?.id ?? null) : null;
+}
+
 /**
  * El único punto donde este componente navega por su cuenta, y solo para
  * añadir al destino algo que el `href` no puede llevar: el punto de lectura,
@@ -943,7 +956,11 @@ export function LanguageSelector(): ReactElement {
             href={languageHref(path, active ? null : readingSection)}
             onClick={(event) => {
               if (active) return;
-              handleLanguageClick(event, path, readingSection);
+              handleLanguageClick(
+                event,
+                path,
+                routeKey === "home" ? readingSection : legalSection(),
+              );
             }}
             prefetch={false}
             hrefLang={lng}
