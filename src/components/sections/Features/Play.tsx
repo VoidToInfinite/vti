@@ -21,7 +21,7 @@ import {
   LEVEL_LAYERS,
 } from "./features.layers";
 import { inlineSpace, space } from "@/theme/tokens/space";
-import { wide } from "@/theme/tokens/grid";
+import { grid, wide } from "@/theme/tokens/grid";
 
 const ScLevel = styled.article`
   --u: calc(100vw / 900);
@@ -106,12 +106,12 @@ const ScWord = styled.h3`
 
   margin: 0;
   color: ${materiaInk.cream};
-  font: 400 ${type.canvas.play} / 1 ${type.fontPixel};
+  font: 400 ${type.canvas.play} / ${type.leading.poster} ${type.fontPixel};
   ${pixelShadow}
 `;
 
 const ScBox = styled.div`
-  max-width: max(34rem, calc(600 * var(--s)));
+  max-width: max(${grid.box}, calc(600 * var(--s)));
   padding: ${space[2]} ${inlineSpace[3]};
   ${pixelBox}
 

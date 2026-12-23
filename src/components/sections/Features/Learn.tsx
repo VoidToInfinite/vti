@@ -52,7 +52,7 @@ const ScLearn = styled.article`
 const ScWord = styled.h3`
   margin: 0 0 0 -0.04em;
   color: ${materia.ink};
-  font: 800 ${type.canvas.learn} / 1 ${type.fontPaper};
+  font: 800 ${type.canvas.learn} / ${type.leading.poster} ${type.fontPaper};
   letter-spacing: -0.035em;
 `;
 
@@ -63,7 +63,7 @@ const ScBody = styled.p`
 `;
 
 const ScSheet = styled.div`
-  max-width: max(34rem, calc(700 * var(--s)));
+  max-width: max(${grid.box}, calc(700 * var(--s)));
   margin: ${space[6]} calc(-1 * ${space[2]}) 0;
   padding: 11% 9% 12% 18%;
   color: ${materia.ink};
@@ -142,7 +142,7 @@ const ScNote = styled.li<{ $sheet: number }>`
 
 const ScNoteTitle = styled.h3`
   margin: 0;
-  font: 700 ${type.canvas.note} / 1.12 ${type.fontPaper};
+  font: 700 ${type.canvas.note} / ${type.leading.note} ${type.fontPaper};
 `;
 
 const ScNoteBody = styled.p`

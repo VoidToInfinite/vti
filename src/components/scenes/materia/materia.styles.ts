@@ -141,9 +141,11 @@ export const hyphenated = css`
   }
 `;
 
-/** Marco de cuadro de diálogo de videojuego. */
+/** Marco de cuadro de diálogo de videojuego. `--frame` es su grosor: lo leen
+ *  las piezas que se colocan respecto al borde. */
 export const pixelBox = css`
-  border: 24px solid transparent;
+  --frame: 24px;
+  border: var(--frame) solid transparent;
   background: var(--e-card) padding-box;
   color: var(--e-ink);
   image-rendering: pixelated;

@@ -104,7 +104,7 @@ const ScTitle = styled.h1`
   align-items: flex-start;
   margin: 0;
   padding: ${BAR} var(--m) ${space[4]};
-  font: 400 ${type.canvas.posterLead} / 1.15 ${type.fontPrint};
+  font: 400 ${type.canvas.posterLead} / ${type.leading.print} ${type.fontPrint};
   overflow-wrap: normal;
   text-shadow: ${outline};
   ${clearPlates}
@@ -252,7 +252,7 @@ const ScKit = styled.div`
 
 const ScKitTitle = styled.h2`
   margin: 0 0 ${space[2]};
-  font: 400 ${type.canvas.posterKit} / 1.2 ${type.fontPrint};
+  font: 400 ${type.canvas.posterKit} / ${type.leading.kit} ${type.fontPrint};
 `;
 
 const ScStatus = styled.p`

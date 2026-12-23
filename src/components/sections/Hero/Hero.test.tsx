@@ -35,6 +35,15 @@ describe("Hero", () => {
     },
   );
 
+  it("con la letra ampliada, una pantalla de escritorio conserva el alto de la portada", () => {
+    renderWithProviders(<Hero />);
+    const css = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .map((rule) => rule.cssText)
+      .filter((rule) => rule.includes("height: var(--hero)"));
+    expect(css.join("\n")).toContain("(min-width: 1024px)");
+  });
+
   it("«Infinite» crece hacia la izquierda si el lector amplía el espaciado", () => {
     renderWithProviders(<Hero />);
     const style = getComputedStyle(screen.getByText("Infinite"));

@@ -1,6 +1,10 @@
 /** Punto en que la portada pasa a su composición de escritorio. */
 export const wide = "@media (min-width: 64em)";
 
+/** Pantalla de escritorio, también con la letra ampliada: la usa el dibujo de
+ *  la portada, que no depende de la letra. */
+export const stage = "@media (min-width: 64em), (min-width: 1024px)";
+
 /** Punto en que el cartel de «¿Qué es…?» pasa a dos columnas de texto. */
 export const medium = "@media (min-width: 40em)";
 
@@ -22,5 +26,7 @@ export const grid = {
   measure: "34em",
   /** Medida del texto que comparte el ancho con una figura. */
   column: "27em",
+  /** Cuadro de texto: formulario, notas de Aprende y diálogo de Juega. */
+  box: "34rem",
   prose: "56ch",
 } as const;

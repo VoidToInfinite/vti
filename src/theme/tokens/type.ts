@@ -67,6 +67,15 @@ export const type = {
     posterKit: poster(37, "clamp(1.75rem, 5.2vw, 2.5rem)"),
     contact: poster(82, "min(2.6rem, 12.4vw, (100vw - 2 * var(--m)) / 6.95)"),
   },
+  /** Interlineado de los rótulos, según su letra y su cuerpo. */
+  leading: {
+    poster: 1,
+    title: 1.02,
+    quote: 1.1,
+    note: 1.12,
+    print: 1.15,
+    kit: 1.2,
+  },
   reading: {
     text: narrowReading(18),
     lead: narrowReading(20),

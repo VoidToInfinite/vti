@@ -11,7 +11,7 @@ export interface MateriaColors {
   readonly body: string;
   /** Acento de lectura: enlaces y titulares menores. */
   readonly violet: string;
-  /** Papel. */
+  /** Papel. Se publica como `--c-bg`, no como variable de la portada. */
   readonly paper: string;
   /** Texto sobre ink. */
   readonly inverse: string;
@@ -93,9 +93,11 @@ export const materiaInk = {
   bone: "oklch(0.968 0.005 275.0)",
 } as const;
 
-type MateriaRole = keyof MateriaColors;
+type MateriaRole = Exclude<keyof MateriaColors, "paper">;
 
-const roles = Object.keys(materiaLight) as MateriaRole[];
+const roles = Object.keys(materiaLight).filter(
+  (role) => role !== "paper",
+) as MateriaRole[];
 
 function cssName(role: MateriaRole): string {
   return `--e-${role.toLowerCase()}`;

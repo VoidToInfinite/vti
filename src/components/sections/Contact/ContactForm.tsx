@@ -12,13 +12,14 @@ import { Button } from "@/components/ui/Button/Button";
 import { Field, Input } from "@/components/ui/Input/Input";
 import { EMAIL_ADDRESS, links } from "@/config/links";
 import { STORAGE_KEYS } from "@/config/storage";
+import { grid } from "@/theme/tokens/grid";
 import { motion } from "@/theme/tokens/motion";
 
 const ScForm = styled.form`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.data.space[4]};
-  max-width: 34rem;
+  max-width: ${grid.box};
   margin-top: ${({ theme }) => theme.data.space[5]};
 `;
 

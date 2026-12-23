@@ -45,7 +45,7 @@ export const ScPaperTitle = styled.h2`
   max-width: 9.5em;
   margin: 0;
   color: ${materia.ink};
-  font: 800 ${type.canvas.title} / 1.02 ${type.fontPaper};
+  font: 800 ${type.canvas.title} / ${type.leading.title} ${type.fontPaper};
   letter-spacing: -0.02em;
   text-wrap: balance;
 

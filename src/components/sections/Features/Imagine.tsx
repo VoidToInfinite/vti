@@ -107,7 +107,7 @@ const ScCopy = styled.div`
  * con el texto ampliado. Si aun así no cabe, se parte en vez de recortarse. */
 const ScWord = styled.h3`
   margin: 0 0 0 -0.03em;
-  font: 400 ${type.canvas.imagine} / 1.15 ${type.fontPrint};
+  font: 400 ${type.canvas.imagine} / ${type.leading.print} ${type.fontPrint};
 
   ${wide} {
     white-space: nowrap;
@@ -160,7 +160,7 @@ const ScStatement = styled.div`
   p {
     position: relative;
     color: ${materiaInk.bone};
-    font: 400 ${type.canvas.statement} / 1.15 ${type.fontPrint};
+    font: 400 ${type.canvas.statement} / ${type.leading.print} ${type.fontPrint};
     ${clearPlates}
   }
 

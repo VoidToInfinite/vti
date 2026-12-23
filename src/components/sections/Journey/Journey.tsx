@@ -61,7 +61,7 @@ const ScSign = styled.div`
 const ScTitle = styled.h2`
   max-width: 9em;
   margin: 0;
-  font: 400 ${type.canvas.pixelTitle} / 1 ${type.fontPixel};
+  font: 400 ${type.canvas.pixelTitle} / ${type.leading.poster} ${type.fontPixel};
   text-wrap: balance;
   ${pixelLabel}
 `;
@@ -69,7 +69,7 @@ const ScTitle = styled.h2`
 const ScQuote = styled.blockquote`
   margin: 1em 0 0;
   color: ${materia.ink};
-  font: 400 ${type.canvas.quote} / 1.1 ${type.fontPixel};
+  font: 400 ${type.canvas.quote} / ${type.leading.quote} ${type.fontPixel};
 `;
 
 /** En estrecho el mapa se vuelve ruta vertical: el mar sigue debajo. */
@@ -116,7 +116,7 @@ const ScStop = styled.li`
   & + &::before {
     content: "";
     position: absolute;
-    top: calc(-2.5rem - 24px);
+    top: calc(-2.5rem - var(--frame));
     left: 50%;
     height: 2.5rem;
     border-left: 6px dotted ${materiaInk.cream};
@@ -134,14 +134,14 @@ const ScStop = styled.li`
     left: calc(var(--x) * var(--s));
     width: calc(280 * var(--s));
     padding: 0 0.4em 0.4em;
-    border-width: 16px;
+    --frame: 16px;
     border-image-width: 20px;
     font-size: ${type.canvas.stop};
 
     & + &::before {
       display: block;
-      top: calc((var(--ay) - var(--y)) * var(--s) - 16px);
-      left: calc((var(--ax) - var(--x)) * var(--s) - 16px);
+      top: calc((var(--ay) - var(--y)) * var(--s) - var(--frame));
+      left: calc((var(--ax) - var(--x)) * var(--s) - var(--frame));
       width: calc(27 * var(--s));
       height: calc(33 * var(--s));
       border: 0;
@@ -153,7 +153,7 @@ const ScStop = styled.li`
   h3 {
     margin: 0 0 0.15em;
     color: ${materia.violet};
-    font: 400 ${type.canvas.label} / 1 ${type.fontPixel};
+    font: 400 ${type.canvas.label} / ${type.leading.poster} ${type.fontPixel};
   }
 `;
 

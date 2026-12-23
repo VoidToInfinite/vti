@@ -50,7 +50,7 @@ const ScColumns = styled.div`
 const ScTitle = styled.h2`
   margin: 0;
   color: ${materia.ink};
-  font: 800 ${type.canvas.contact} / 1 ${type.fontPaper};
+  font: 800 ${type.canvas.contact} / ${type.leading.poster} ${type.fontPaper};
   letter-spacing: -0.035em;
   ${clearPlates}
   ${hyphenated}
@@ -66,7 +66,7 @@ const ScTitleLead = styled.span`
 
 const ScTitleObject = styled.span`
   color: ${materia.accent};
-  font: 400 1.07em / 1.15 ${type.fontPrint};
+  font: 400 1.07em / ${type.leading.print} ${type.fontPrint};
   letter-spacing: 0;
   ${clearPlates}
 `;

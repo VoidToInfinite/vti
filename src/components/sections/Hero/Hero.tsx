@@ -11,7 +11,7 @@ import {
 import { materia, materiaInk } from "@/theme/tokens/materia";
 import { type } from "@/theme/tokens/type";
 import { HERO_LAYERS, HERO_STRIP_LAYERS } from "./hero.layers";
-import { enlarged, wide } from "@/theme/tokens/grid";
+import { enlarged, stage } from "@/theme/tokens/grid";
 
 /** Alto que ocupa la barra flotante sobre la portada en pantallas estrechas. */
 const NARROW_BAR = "4.75rem";
@@ -28,7 +28,7 @@ const ScHero = styled.section`
     ${leaves}
   }
 
-  ${wide} {
+  ${stage} {
     --u: var(--s);
 
     height: var(--hero);
@@ -55,7 +55,7 @@ const ScArt = styled.div`
     }
   }
 
-  ${wide} {
+  ${stage} {
     top: min(84 * var(--s), 5.25rem);
     left: 0;
     width: 100%;
@@ -63,19 +63,19 @@ const ScArt = styled.div`
     [data-kind="backdrop"] {
       margin-top: 0;
     }
-  }
 
-  ${wide} and (min-aspect-ratio: 17/10) {
-    [data-kind="figure"] {
-      scale: 0.86;
-      transform-origin: calc((540 - var(--x)) * var(--u))
-        calc(-1 * var(--y) * var(--u));
+    @media (min-aspect-ratio: 17/10) {
+      [data-kind="figure"] {
+        scale: 0.86;
+        transform-origin: calc((540 - var(--x)) * var(--u))
+          calc(-1 * var(--y) * var(--u));
+      }
     }
-  }
 
-  ${wide} and (min-aspect-ratio: 19/10) {
-    [data-kind="figure"] {
-      scale: 0.77;
+    @media (min-aspect-ratio: 19/10) {
+      [data-kind="figure"] {
+        scale: 0.77;
+      }
     }
   }
 `;
@@ -123,7 +123,7 @@ const ScVoid = styled(ScWord)`
   top: calc(142 * var(--s));
   left: 0;
   color: ${materia.ink};
-  font: 800 calc(196 * var(--s)) / 1 ${type.fontPaper};
+  font: 800 calc(196 * var(--s)) / ${type.leading.poster} ${type.fontPaper};
   letter-spacing: -0.03em;
 `;
 
@@ -132,7 +132,7 @@ const ScTo = styled(ScWord)`
   left: calc(524 * var(--s));
   width: calc(392 * var(--s));
   color: ${materiaInk.bone};
-  font: 400 calc(156 * var(--s)) / 1.15 ${type.fontPrint};
+  font: 400 calc(156 * var(--s)) / ${type.leading.print} ${type.fontPrint};
 `;
 
 /* Con el espaciado de texto ampliado (WCAG 1.4.12) la palabra desborda su
@@ -145,7 +145,7 @@ const ScInfinite = styled(ScWord)`
   left: calc(924 * var(--s));
   width: calc(516 * var(--s));
   color: ${materiaInk.cream};
-  font: 400 calc(188 * var(--s)) / 1 ${type.fontPixel};
+  font: 400 calc(188 * var(--s)) / ${type.leading.poster} ${type.fontPixel};
   --q: calc(4 * var(--s));
   ${pixelShadow}
 
