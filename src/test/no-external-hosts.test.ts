@@ -29,7 +29,7 @@ import { fileURLToPath } from "node:url";
  * propiedad del código actual, no del candado: el candado no lo habría
  * detectado si dejara de serlo. Ahora escanea las dos raíces del código de
  * aplicación real de este repo: `src/` y `app/` (rutas del App Router,
- * metadata técnica -- `sitemap.ts`/`robots.ts`/`opengraph-image.tsx` -- y
+ * metadata técnica -- `sitemap.ts`/`robots.ts` -- y
  * sus tests).
  *
  * `next/font/google` (import real en `app/RootDocument.tsx`, `Hanken_Grotesk`/

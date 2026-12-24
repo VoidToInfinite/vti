@@ -12,9 +12,8 @@ import type { ThemeName } from "./themes";
 export const THEME_ATTRIBUTE = "data-theme";
 
 /**
- * Color de la barra del navegador por tema. Los dos hex son EXACTAMENTE los
- * que `app/opengraph-image.tsx` ya documenta y usa para estos MISMOS
- * primitivos (conversión oklch → OKLab → sRGB lineal → sRGB con gamma, con las
+ * Color de la barra del navegador por tema. Los dos hex son la
+ * conversión real de sus primitivos (oklch → OKLab → sRGB lineal → sRGB con gamma, con las
  * matrices de `src/theme/tokens/contrast.ts`), no un hex elegido a ojo:
  * claro = `semanticLight.bg` (`color.neutral[50]`), oscuro = `semanticDark.bg`
  * (`color.secondary[1100]`).

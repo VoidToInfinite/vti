@@ -292,7 +292,7 @@ const DECLARACION =
  * Lee el valor que empieza en `inicio` hasta el final de la declaración,
  * respetando anidamiento. Un `;` cierra una declaración CSS; una `,` de nivel
  * cero cierra la propiedad de un objeto de estilo de JavaScript (`padding:
- * "80px",` en `app/opengraph-image.tsx`), que no es CSS pero comparte el
+ * "80px",`), que no es CSS pero comparte el
  * nombre; una `}` de nivel cero cierra el bloque. Ninguna de las tres puede
  * aparecer dentro de un `calc()`, un `min()` o un `${...}` sin estar anidada.
  */
@@ -570,7 +570,7 @@ describe("ataduras del barrido: la ley no puede pasar por vacuidad", () => {
       "src/components/scenes/materia/Paper.tsx",
       "src/components/sections/Contact/Contact.tsx",
       "src/theme/GlobalStyles.tsx",
-      "app/opengraph-image.tsx",
+      "app/RootDocument.tsx",
     ]) {
       expect(relativas, `el barrido no ve ${esperada}`).toContain(esperada);
     }

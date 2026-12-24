@@ -40,7 +40,7 @@ describe("familia color-literal: que cuenta como color escrito a mano", () => {
             true,
         );
         expect(familia.appliesTo("src/theme/resolveTheme.ts")).toBe(true);
-        expect(familia.appliesTo("app/opengraph-image.tsx")).toBe(true);
+        expect(familia.appliesTo("app/RootDocument.tsx")).toBe(true);
         // Sin guia, el mensaje de fallo mandaria al lector a la regla
         // equivocada (la 48, que es de movimiento).
         expect(FAMILY_GUIDANCE["color-literal"]).toMatch(/regla 17/);
@@ -137,7 +137,7 @@ describe("familia spacing-literal: que cuenta como espaciado escrito a mano", ()
         expect(espaciado.appliesTo("src/theme/tokens/space.ts")).toBe(false);
         // Cualquier otro fichero si se mira, `app/` incluido.
         expect(espaciado.appliesTo("src/theme/GlobalStyles.tsx")).toBe(true);
-        expect(espaciado.appliesTo("app/opengraph-image.tsx")).toBe(true);
+        expect(espaciado.appliesTo("app/RootDocument.tsx")).toBe(true);
         // Sin guia, el mensaje de fallo mandaria al lector a la regla
         // equivocada (la 48, que es de movimiento; esta es de la 17).
         expect(FAMILY_GUIDANCE["spacing-literal"]).toMatch(/regla 17/);
@@ -170,7 +170,6 @@ describe("familia spacing-literal: que cuenta como espaciado escrito a mano", ()
         // -- VisuallyHidden.tsx:40.
         ["margin: -1px;", "1px"],
         // Objeto de estilo JS: la forma con guion y la camelCase, las dos
-        // -- opengraph-image.tsx:76 y :88.
         ['padding: "80px",', "80px"],
         ['marginRight: "28px",', "28px"],
         // Variantes de guion que el repo no escribe hoy, cubiertas por el

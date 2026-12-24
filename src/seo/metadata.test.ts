@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import type { Metadata } from "next";
 import {
@@ -190,6 +192,18 @@ describe("buildMetadata — contrato H2 (openGraph y twitter completos en TODAS 
       ).toEqual([esperada]);
     },
   );
+});
+
+describe("imagen Open Graph", () => {
+  it("el fichero que se sirve es un PNG con las medidas declaradas", () => {
+    const png = readFileSync(join(process.cwd(), "app", OG_IMAGE_PATH));
+
+    expect(png.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect({
+      width: png.readUInt32BE(16),
+      height: png.readUInt32BE(20),
+    }).toEqual(OG_IMAGE_SIZE);
+  });
 });
 
 describe("buildMetadata — título", () => {

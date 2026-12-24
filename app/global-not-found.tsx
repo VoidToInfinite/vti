@@ -73,7 +73,7 @@ import { ROOT_METADATA, ROOT_VIEWPORT } from "./rootMetadata";
  * `metadataBase` SE DECLARA AQUI EXPLICITAMENTE, y es nuevo del 2026-09-06:
  * hasta ahora lo HEREDABA de `app/layout.tsx`. Una 404 que renderiza su propio
  * documento no tiene layout padre del que heredar nada, asi que sin este
- * `...ROOT_METADATA` la imagen de `app/opengraph-image.tsx` saldria con una URL
+ * `...ROOT_METADATA` la imagen de `app/opengraph-image.png` saldria con una URL
  * relativa (o con el `localhost` por defecto de Next). Es el mismo valor que
  * exportan las dos raices de idioma.
  *
@@ -95,7 +95,7 @@ import { ROOT_METADATA, ROOT_VIEWPORT } from "./rootMetadata";
  * Medido en `out/404.html` el 2026-09-03: la 404 emite `og:title`,
  * `og:description`, `og:image` (con sus cuatro metas de tipo y tamano) y las
  * siete de `twitter:*`. La causa es la convencion de fichero
- * `app/opengraph-image.tsx`, que vive en el MISMO segmento raiz que esta
+ * `app/opengraph-image.png`, que vive en el MISMO segmento raiz que esta
  * ruta y por tanto tambien la cubre: Next crea el bloque Open Graph para
  * colgar de el la imagen y lo completa con el `title` y la `description` de
  * arriba. Queda escrito como hecho medido; cerrarlo (si es que debe

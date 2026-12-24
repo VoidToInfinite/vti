@@ -20,8 +20,8 @@ import { SITE } from "@/config/site";
  * la home.
  *
  * `metadataBase` es lo único que las páginas hijas HEREDAN de verdad y
- * necesitan. Es la base con la que Next resuelve a URL absoluta la imagen que
- * genera `app/opengraph-image.tsx`; sin ella, `og:image` saldría con una ruta
+ * necesitan. Es la base con la que Next resuelve a URL absoluta la imagen
+ * `app/opengraph-image.png`; sin ella, `og:image` saldría con una ruta
  * relativa que ningún rastreador puede seguir.
  *
  * La metadata de la portada (`buildMetadata({ routeKey: "home" })`) vivía en el
@@ -68,8 +68,7 @@ export const ROOT_METADATA: Metadata = {
  * no hay nada que pueda duplicar. La etiqueta la CREA y la posee el script de
  * arranque (`buildThemeBootstrapScript`), antes del primer pintado y ya con el
  * tema resuelto, y `ThemeProvider` actualiza esa única etiqueta en cada cambio
- * real de tema. El porqué completo, con la traza y los dos hex —los mismos que
- * documenta `app/opengraph-image.tsx` para estos mismos primitivos— vive en el
+ * real de tema. El porqué completo, con la traza y los dos hex, vive en el
  * docblock de `THEME_COLORS` (`src/theme/resolveTheme.ts`).
  *
  * COSTE DECLARADO: sin JavaScript no hay `theme-color` y la barra queda en el
