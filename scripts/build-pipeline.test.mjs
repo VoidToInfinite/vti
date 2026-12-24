@@ -247,7 +247,8 @@ describe("vercel.json redirige las dos URLs retiradas con 301", () => {
  *   `application/octet-stream`, y los rastreadores de Facebook, LinkedIn o X
  *   descartan una vista previa sin `Content-Type` de imagen. Que el fichero ES
  *   un PNG está verificado en el build: firma `89 50 4E 47 0D 0A 1A 0A` y IHDR
- *   de 1200x630.
+ *   de 1200x630. Regla retirada el 2026-12-24: la imagen es ya un fichero
+ *   con extensión, `/opengraph-image.png`, y no la necesita.
  * - `.webp`: no llevan hash en el nombre, así que `immutable` mentiría. 30 días
  *   con `stale-while-revalidate` de 7: se sirve la copia al instante y se
  *   revalida en segundo plano. En producción salían con `max-age=0`.
@@ -269,11 +270,6 @@ describe("vercel.json redirige las dos URLs retiradas con 301", () => {
  * DELANTE del primer `handle`.
  */
 const CABECERAS = [
-    {
-        src: "/opengraph-image",
-        key: "Content-Type",
-        value: "image/png",
-    },
     {
         src: "/(.*)\\.webp",
         key: "Cache-Control",

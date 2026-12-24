@@ -33,8 +33,8 @@
  * `app/icon.svg` sigue siendo el icono de las pestañas de los navegadores que
  * leen SVG: es el máster, no un derivado.
  *
- * COMO RASTERIZA. Con `ImageResponse` de `next/og`, el mismo motor que ya
- * genera `app/opengraph-image.tsx` (Satori + resvg en WebAssembly, empaquetados
+ * COMO RASTERIZA. Con `ImageResponse` de `next/og`, el motor de
+ * imágenes de Next (Satori + resvg en WebAssembly, empaquetados
  * dentro de `next`). Así no entra ninguna dependencia nueva al repo, y la
  * salida es determinista: el mismo máster con la misma versión de `next`
  * produce los mismos bytes en Windows y en Linux.

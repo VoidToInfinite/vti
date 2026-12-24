@@ -20,13 +20,14 @@ import {
 export const TITLE_SEPARATOR = " · ";
 
 /**
- * Ruta de la imagen Open Graph que genera `app/opengraph-image.tsx`.
+ * Ruta de la imagen Open Graph, `app/opengraph-image.png`: la portada en
+ * oscuro, sin barra ni botones. Si la portada cambia, hay que rehacerla.
  *
  * Se declara aquí, EXPLÍCITAMENTE, corrigiendo la decisión D4 original de la
  * spec ("no declarar `openGraph.images`, ya la inyecta la convención de
  * fichero"). D4 se apoyaba en una verificación incompleta: se comprobó que la
  * imagen sobrevivía al reemplazo de H2 en una página del MISMO segmento que
- * el fichero de imagen (`app/page.tsx` junto a `app/opengraph-image.tsx`), y
+ * el fichero de imagen (`app/page.tsx` junto al `opengraph-image`), y
  * se generalizó a las rutas anidadas sin volver a medir.
  *
  * Medido en el build real de esta entrega, que es lo que la corrige: el HTML
@@ -43,9 +44,9 @@ export const TITLE_SEPARATOR = " · ";
  * absoluta; sin él, `og:image` saldría relativa y ningún rastreador la
  * seguiría.
  */
-export const OG_IMAGE_PATH = "/opengraph-image";
+export const OG_IMAGE_PATH = "/opengraph-image.png";
 
-/** Dimensiones reales del PNG que emite `app/opengraph-image.tsx`. */
+/** Dimensiones reales de `app/opengraph-image.png`. */
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 /**

@@ -793,11 +793,7 @@ const FAMILIES = [
         // LO QUE ESTA FAMILIA SIGUE SIN VER, declarado ahora en vez de dejar
         // que el silencio lo tape:
         //  - La forma camelCase de un objeto de estilo JS (`borderRadius:
-        //    "8px"`, `app/opengraph-image.tsx`): la regex pide el nombre CSS
-        //    con guion. Hoy hay exactamente una en el repo, y ademas es de las
-        //    que pueden desincronizarse en silencio (8px es `radius.md` byte a
-        //    byte). Se deja anotado y no sancionado: cerrarlo pide tocar un
-        //    fichero de otro dominio.
+        //    "8px"`, sin usos hoy): la regex pide el nombre CSS con guion.
         //  - El `calc()` MULTILINEA (`Features.tsx`, ScCardSurface): abre en
         //    un renglon y reparte sus operandos en los siguientes, sin
         //    `border-radius` en la linea del literal. Mismo limite de motor
@@ -864,8 +860,7 @@ const FAMILIES = [
         // `margin` y `gap` con TODAS sus variantes de guion
         // (`padding-block`, `margin-inline-start`, `row-gap`, `column-gap`,
         // `scroll-padding`...) mas la forma camelCase de un objeto de estilo
-        // JS (`marginRight`), que existe en un solo fichero del repo
-        // (`app/opengraph-image.tsx`) y habria quedado fuera por accidente.
+        // JS (`marginRight`).
         // Son las tres propiedades que consumen la escala `space` -- censo del
         // docblock de `space[10]`, tercera revision: los once peldanos se leen
         // desde `gap`, `padding` y `margin` y de ningun otro sitio.
@@ -1072,8 +1067,8 @@ const FAMILIES = [
         // solo peldano de rampa reescrito como literal `oklch()`; lo que hay
         // es arte, casi siempre verbatim de un mockup, y de ahi que todo lo
         // sancionado abajo lo este como composicion propia y no como olvido
-        // de migrar. La UNICA excepcion a esa lectura son los siete
-        // hexadecimales de `resolveTheme.ts` y `app/opengraph-image.tsx`, que
+        // de migrar. La UNICA excepcion a esa lectura son los
+        // hexadecimales de `resolveTheme.ts`, que
         // SI son conversiones fijadas de tokens concretos: van sancionados
         // aparte y con su riesgo escrito, porque son los que pueden
         // desincronizarse en silencio.
@@ -1415,29 +1410,8 @@ const ALLOWLIST = [
         anchors: [{ snippet: "padding: 0 0.25em;", lines: [426] }],
         reason: 'Termino con definicion emergente de las paginas legales (ScTerm, el `abbr` con borde y cursor de ayuda): el relleno horizontal esta en `em` a proposito, porque tiene que escalar con el tamano del texto QUE LO CONTIENE -- el mismo termino aparece dentro de un parrafo de cuerpo y dentro de un elemento de lista, y un peldano de `space` en rem lo dejaria demasiado suelto en uno y demasiado apretado en el otro. La escala `space` es absoluta por diseno (rem sobre la raiz), asi que no hay peldano que exprese "un cuarto de la altura de MI texto". Mismo criterio con el que `font-size-literal` exime `1em`: una medida relativa al contexto no es una eleccion dentro de la escala.',
     },
-    {
-        family: "spacing-literal",
-        file: "app/opengraph-image.tsx",
-        anchors: [
-            { snippet: 'padding: "80px",', lines: [76] },
-            { snippet: 'marginRight: "28px",', lines: [88] },
-        ],
-        reason: "Lienzo de la imagen Open Graph: un PNG de 1200x630 px generado en build por Satori (`ImageResponse`), no una pieza de la interfaz. Ahi no hay tema ni styled-components -- el arbol se declara con objetos de estilo JS en pixeles absolutos y no puede leer `theme.data.space`, y la escala en rem no significaria nada en un lienzo sin raiz tipografica de documento. Ademas los dos valores estan elegidos contra el LIENZO (80px de margen de seguridad sobre 1200x630 y 28px de separacion del logotipo), no contra el ritmo vertical del sitio: 80px no es ningun peldano de la escala (space[8] son 4rem = 64px, space[9] son 6rem = 96px).",
-    },
 
     // ---- landing E (2026-12-22)
-    {
-        family: "color-literal",
-        file: "app/opengraph-image.tsx",
-        anchors: [
-            { snippet: 'const BG_FROM = "#150B3A";' },
-            { snippet: 'const BG_TO = "#171033";' },
-            { snippet: 'const BRAND = "#B79BFF";' },
-            { snippet: 'const TEXT = "#F3EEFF";' },
-            { snippet: 'const TEXT_SUBTLE = "#C9BEEA";' },
-        ],
-        reason: "Conversion a hexadecimal de materiaDark/materiaLight (materia.ts): ni Satori ni la meta theme-color leen variables CSS.",
-    },
     {
         family: "z-index-literal",
         file: "src/components/layout/Footer/Footer.tsx",

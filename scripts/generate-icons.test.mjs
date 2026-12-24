@@ -97,21 +97,15 @@ describe("app/icon.svg, el máster", () => {
         expect(firstShape).toMatch(/fill="url\(#[\w-]+\)"/);
     });
 
-    /* Regla 41: la paleta del icono es la de la imagen Open Graph, y esa
-       invariante cruza dos ficheros. */
-    it("usa la paleta de la imagen Open Graph: degradado de fondo y glifo", () => {
-        const og = read("app/opengraph-image.tsx").toString();
-        const constant = (name) =>
-            og
-                .match(new RegExp(`const ${name} = "(#\\w+)"`))?.[1]
-                ?.toUpperCase();
+    /* materiaDark.canvas, .paper e .ink (`materia.ts`) convertidos a hex. */
+    it("usa la paleta de marca: degradado de fondo y glifo", () => {
         const stops = [...svg.matchAll(/stop-color="(#\w+)"/g)].map((m) =>
             m[1].toUpperCase(),
         );
         const glyph = svg.match(/<g\b[^>]*\bfill="(#\w+)"/)?.[1]?.toUpperCase();
 
-        expect(stops).toEqual([constant("BG_FROM"), constant("BG_TO")]);
-        expect(glyph).toBe(constant("TEXT"));
+        expect(stops).toEqual(["#150B3A", "#171033"]);
+        expect(glyph).toBe("#F3EEFF");
     });
 });
 

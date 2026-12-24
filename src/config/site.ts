@@ -120,8 +120,7 @@ export const SITE = {
   homeTitle: "VoidToInfinite: proyecto creativo de diseño y tecnología",
   /* Acentos corregidos el 2026-08-05: decía "imaginacion", "travesia" y
      "como". Esta cadena NO es solo interna -- es la `<meta name="description">`
-     y el `og:description` de la home, el subtítulo de la imagen Open Graph
-     (`app/opengraph-image.tsx`), la `description` de su nodo `WebPage` y la
+     y el `og:description` de la home, la `description` de su nodo `WebPage` y la
      de `Organization` en el JSON-LD, así que las faltas se leían en el
      resultado de búsqueda y en cada vista previa compartida.
 

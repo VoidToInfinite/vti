@@ -15,11 +15,6 @@
             },
             "continue": true
         },
-        {
-            "src": "/opengraph-image",
-            "headers": { "Content-Type": "image/png" },
-            "continue": true
-        },
         { "handle": "filesystem" },
         { "src": "/en/(.*)", "status": 404, "dest": "/en/404" }
     ]
