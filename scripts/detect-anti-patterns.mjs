@@ -1389,6 +1389,15 @@ const ALLOWLIST = [
         ],
         reason: "FRAGMENT_LANDING_SETTLE_MS (200): tope de espera de la correccion de scroll al aterrizar en un fragmento cuando los dos frames del camino normal no llegan (pestana oculta). Su docblock ya lo declara 'una constante de seguridad, de la misma familia que HERO_DECODE_TIMEOUT_MS', y razona el unico vinculo aritmetico que si tiene: es el DOBLE de THEME_ANCHOR_SETTLE_MS, porque cubre mas trabajo. Que coincida con motion.duration.base es casualidad de valor, no derivacion -- y sancionarlo por procedencia es precisamente dejar esa distincion escrita.",
     },
+    {
+        family: "duration-const",
+        file: "src/motion/smoothWheel.ts",
+        anchors: [
+            { snippet: "export const SMOOTH_WHEEL_MS = 1200;", lines: [2] },
+            { snippet: "export const WHEEL_GESTURE_MS = 400;", lines: [5] },
+        ],
+        reason: "Ajustes de la rueda, no transiciones de interfaz: SMOOTH_WHEEL_MS (1200) es lo que tarda la pagina en asentarse tras un giro y WHEEL_GESTURE_MS (400) separa un gesto del siguiente. Son los valores de vti-dyon y ninguno pertenece a la escala de motion.duration, que mide la respuesta de un control.",
+    },
     // ---- spacing-literal: lo que queda del censo que abrio la familia
     // (critica externa #18, 2026-09-04). Nacio con DIEZ lineas: cuatro
     // excepciones de verdad y seis `clamp()`, de los cuales CINCO se

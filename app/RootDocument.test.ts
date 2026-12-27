@@ -172,6 +172,7 @@ describe("app/RootDocument.tsx — anti-flash de tema (Task 9, mecanismo Task 31
       scriptTag?.[0],
       "el script de arranque dejó de recibir las precargas del hero",
     ).toContain("HERO_PRELOADS");
+    expect(scriptTag?.[0]).toContain("SMOOTH_WHEEL_SCRIPT");
   });
 });
 

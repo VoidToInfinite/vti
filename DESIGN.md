@@ -61,7 +61,9 @@ Bajo `enlarged` (`max-width: 17em`, 320 px con la letra al 200 %) el texto se pa
 
 ## 6. Movimiento
 
-Solo parallax, solo CSS y solo `translate`: `drifts` (la capa se mueve mientras cruza la pantalla) y `leaves` (la portada se va a distintas velocidades). Van dentro de `prefers-reduced-motion: no-preference` y de `@supports (animation-timeline: view())`. Sin soporte, la página se ve completa y quieta; no hay alternativa en JavaScript porque el movimiento es decorativo.
+**La rueda desliza la página.** Cada giro la mueve durante 1200 ms con una salida exponencial en vez de un salto (`src/motion/smoothWheel.ts`, script en línea del `<head>`, sin dependencias). El toque, el teclado, la barra de scroll, el zoom, el scroll lateral, las cajas con scroll propio, la hoja de navegación abierta y `prefers-reduced-motion` siguen siendo del navegador, y cualquier otra entrada lo detiene. Decisión del dueño (2026-12-27): sustituye a la D1 de la spec del 2026-08-04, que prohibía interceptar la rueda. El destino es el mismo que sin el script: no hay anclas ni topes.
+
+Lo demás es solo parallax, solo CSS y solo `translate`: `drifts` (la capa se mueve mientras cruza la pantalla) y `leaves` (la portada se va a distintas velocidades). Van dentro de `prefers-reduced-motion: no-preference` y de `@supports (animation-timeline: view())`. Sin soporte, la página se ve completa y quieta; no hay alternativa en JavaScript porque el movimiento es decorativo.
 
 Nada se oculta a la espera de una animación. `scroll-snap` sigue prohibido (regla 19 de `RULES.md`).
 
