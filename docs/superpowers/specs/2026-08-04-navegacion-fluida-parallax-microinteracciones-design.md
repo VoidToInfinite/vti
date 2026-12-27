@@ -70,6 +70,8 @@ Ninguno. Las cuatro secciones claras solo tienen `useReveal` con `once: true` (u
 
 ### D1 — El scroll del usuario NO se secuestra
 
+> **Sustituida el 2026-12-27 por decisión del dueño** en lo que toca a la rueda: ahora desliza la página (`DESIGN.md` §6). `scroll-snap` sigue prohibido.
+
 La sensación de «navegar lentamente observando cada detalle» se consigue con **movimiento ligado al progreso de scroll**, nunca interceptando la rueda ni con una librería de scroll suavizado ni con `scroll-snap`. Este repo ya pagó esa lección: `GlobalStyles.tsx:52-70` documenta la retirada de `scroll-snap-type: y proximity` porque, con anclas del tamaño del viewport, degeneraba en `mandatory` y producía tirones de hasta 240 px, a veces en contra del gesto. Cualquier mecanismo que vuelva a decidir por el usuario cuánto avanza su rueda reproduce ese fallo con otro nombre.
 
 Lo que sí se hace: que cada sección tenga algo que mirar mientras pasa. Un fondo que se desplaza a distinta velocidad que el texto, una entrada que se resuelve con calma y un cierre que devuelve las piezas a su sitio hacen que el mismo recorrido de rueda se perciba más lento y más habitado.
